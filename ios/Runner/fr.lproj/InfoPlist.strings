@@ -1,0 +1,2 @@
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Votre choix modifie uniquement les publicités affichées. TrackFollows ne partage jamais vos données Instagram : les fichiers sont analysés sur votre appareil.";
