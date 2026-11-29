@@ -5,6 +5,9 @@
 	<!-- Publisher app ID. Debug ads still use Google's sample ad units. -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2951563150255051~4063741732</string>
+	<!-- Only Apple's built-in HTTPS encryption is used, so builds skip the export compliance question. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
