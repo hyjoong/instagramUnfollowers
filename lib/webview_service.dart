@@ -8,6 +8,7 @@ import 'file_handler.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'dart:io';
 import 'ads/admob_config.dart';
 import 'l10n/app_locale.dart';
@@ -43,6 +44,17 @@ class WebViewService {
     // 로컬 알림 플러그인 초기화
     _initializeNotifications();
 
+    // 웹 분석 기록이 앱 버전별로 나뉘도록 플랫폼과 버전을 웹에 알려 줍니다.
+    String appVersion = '';
+    try {
+      final info = await PackageInfo.fromPlatform();
+      appVersion = '${info.version}+${info.buildNumber}';
+    } catch (_) {}
+    final contextScript = appContextScript(
+      Platform.isIOS ? 'ios' : 'android',
+      appVersion,
+    );
+
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
@@ -63,6 +75,7 @@ class WebViewService {
           onPageFinished: (String url) async {
             _rememberWebLocale(url);
             // 페이지 로딩 완료 후 Flutter 식별자 재설정
+            await controller?.runJavaScript(contextScript);
             await controller?.runJavaScript('''
               if (!window.isFlutterWebView) {
                 window.isFlutterWebView = true;
@@ -178,6 +191,20 @@ class WebViewService {
     if (Platform.isIOS) {
       // iOS에서는 별도 설정이 필요하지 않음
     }
+  }
+
+  /// `window.trackFollowsContext`를 채우는 스크립트입니다. 웹 분석 기록은 이 값으로
+  /// 앱 플랫폼과 버전을 구분합니다. 버전 형식이 이상하면 버전은 넣지 않습니다.
+  static String appContextScript(String platform, String appVersion) {
+    final safePlatform = platform == 'ios' ? 'ios' : 'android';
+    final validVersion =
+        RegExp(r'^\d+(\.\d+){0,3}(\+[0-9A-Za-z.-]+)?$').hasMatch(appVersion) &&
+            appVersion.length <= 40;
+    final context = <String, String>{
+      'platform': safePlatform,
+      if (validVersion) 'appVersion': appVersion,
+    };
+    return 'window.trackFollowsContext = ${jsonEncode(context)};';
   }
 
   /// `<input accept>` 값(".zip", "application/json" 등)을 파일 선택 창 확장자 목록으로 바꿉니다.
