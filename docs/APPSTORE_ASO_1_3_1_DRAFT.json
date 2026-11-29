@@ -1,0 +1,82 @@
+{
+  "en-US": {
+    "name": "Unfollowers - TrackFollows",
+    "subtitle": "Who Unfollowed Me? No Login",
+    "keywords": "instagram,ig,insta,follower,tracker,followers,check,following,back,mutual,lost,analyzer,unfollow"
+  },
+  "es-MX": {
+    "name": "Dejó de seguir - TrackFollows",
+    "subtitle": "Quién no me sigue en Insta",
+    "keywords": "instagram,ig,seguidores,dejaron,unfollowers,unfollow,mutuos,seguidos,ver,app,perdidos,revisar"
+  },
+  "es-ES": {
+    "name": "Dejó de seguir - TrackFollows",
+    "subtitle": "Quién no me sigue en Insta",
+    "keywords": "instagram,ig,seguidores,dejaron,unfollowers,unfollow,mutuos,seguidos,ver,app,perdidos,revisar"
+  },
+  "pt-BR": {
+    "name": "Deixou de seguir: TrackFollows",
+    "subtitle": "Quem não me segue no Insta",
+    "keywords": "instagram,ig,seguidores,deixaram,unfollowers,unfollow,mútuos,seguindo,ver,app,perdidos,fantasmas"
+  },
+  "de-DE": {
+    "name": "Wer folgt mir nicht zurück",
+    "subtitle": "Entfolgt & Follower-Check",
+    "keywords": "instagram,ig,insta,unfollower,unfollow,trackfollows,gegenseitig,abonnenten,tracker,analyse,zurueck"
+  },
+  "fr-FR": {
+    "name": "Désabonnés: Qui ne me suit pas",
+    "subtitle": "Abonnés Insta, sans connexion",
+    "keywords": "instagram,ig,unfollowers,unfollow,désabonné,abonnements,mutuels,retour,suivi,tracker,trackfollows"
+  },
+  "ja": {
+    "name": "フォロー解除確認 - TrackFollows",
+    "subtitle": "リムられた人・片思いをチェック",
+    "keywords": "インスタ,instagram,リムーブ,リム,相互,フォロワー,アンフォロー,解除,確認,チェッカー,unfollow,ig,フォロー外し"
+  },
+  "ru": {
+    "name": "Кто отписался - TrackFollows",
+    "subtitle": "Взаимные подписки в Инсте",
+    "keywords": "инстаграм,instagram,инста,отписки,отписчики,подписчики,невзаимные,unfollowers,unfollow,анализ,ig"
+  },
+  "tr": {
+    "name": "Takip Etmeyenler: TrackFollows",
+    "subtitle": "Takipten çıkanları gör",
+    "keywords": "instagram,ig,insta,unfollow,unfollowers,karşılıklı,takipçi,analiz,geri,etmeyen,kim,çıkanlar,girişsiz"
+  },
+  "id": {
+    "name": "Cek Unfollow - TrackFollows",
+    "subtitle": "Siapa yang tidak follow back",
+    "keywords": "instagram,ig,insta,unfollowers,followers,mutual,pengikut,tracker,analisis,gratis,akun,lacak"
+  },
+  "ar-SA": {
+    "name": "من ألغى متابعتي - TrackFollows",
+    "subtitle": "من لا يتابعني · بدون تسجيل",
+    "keywords": "انستقرام,انستغرام,instagram,الغى,إلغاء,متابعة,المتابعين,متابعين,unfollow,unfollowers,متبادل,تحليل,ig"
+  },
+  "it": {
+    "name": "Chi non mi segue più",
+    "subtitle": "Unfollowers senza login",
+    "keywords": "instagram,ig,insta,unfollow,follower,seguaci,reciproci,smesso,seguire,tracker,analisi,trackfollows"
+  },
+  "nl-NL": {
+    "name": "Wie volgt mij niet terug",
+    "subtitle": "Ontvolgers zien, zonder login",
+    "keywords": "instagram,ig,insta,unfollowers,unfollow,volgers,ontvolgd,wederzijds,tracker,analyse,app,trackfollows"
+  },
+  "pl": {
+    "name": "Kto mnie nie obserwuje",
+    "subtitle": "Unfollowers bez logowania",
+    "keywords": "instagram,ig,insta,unfollow,obserwujący,przestał,obserwować,wzajemne,obserwujących,trackfollows"
+  },
+  "vi": {
+    "name": "Ai bỏ theo dõi - TrackFollows",
+    "subtitle": "Xem ai không follow lại bạn",
+    "keywords": "instagram,ig,insta,unfollow,unfollowers,followers,hủy,kiểm,tra,check,mutual,người"
+  },
+  "th": {
+    "name": "ใครเลิกติดตาม - TrackFollows",
+    "subtitle": "ดูคนไม่ฟอลกลับ ไม่ต้องล็อกอิน",
+    "keywords": "instagram,ig,ไอจี,อันฟอล,ฟอลโลว์,ผู้ติดตาม,unfollow,unfollowers,เช็ค,ติดตามกลับ"
+  }
+}

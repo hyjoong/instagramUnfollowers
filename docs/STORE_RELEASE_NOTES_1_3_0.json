@@ -1,0 +1,39 @@
+{
+  "_comment": "1.3.0 (45) release notes. appStore keys are App Store Connect locales; play keys are Play Console language tags. de uses Sie to match the app and web.",
+  "appStore": {
+    "ko": "15개 언어를 지원합니다. 기기 언어에 맞춰 자동으로 표시되며, 설정에서 언제든 바꿀 수 있습니다.\n휴대폰 설정의 앱별 언어와도 연동됩니다.",
+    "en-US": "TrackFollows now supports 15 languages. It follows your device language, and you can change it anytime in Settings.\nYour choice also stays in sync with the app language in your phone's settings.",
+    "ja": "15言語に対応しました。端末の言語で自動表示され、設定からいつでも変更できます。\n端末設定のアプリごとの言語とも連動します。",
+    "de": "Die App ist jetzt in 15 Sprachen verfügbar. Sie folgt der Sprache Ihres Geräts, und Sie können sie jederzeit in den Einstellungen ändern.\nIhre Auswahl wird auch mit der App-Sprache in den Systemeinstellungen abgeglichen.",
+    "es-ES": "Ahora disponible en 15 idiomas. La app usa el idioma de tu dispositivo y puedes cambiarlo cuando quieras en Ajustes.\nTu elección también se sincroniza con el idioma de la app en los ajustes del sistema.",
+    "fr-FR": "L’application est désormais disponible en 15 langues. Elle suit la langue de votre appareil, et vous pouvez la changer à tout moment dans les Réglages.\nVotre choix est aussi synchronisé avec la langue de l’app dans les réglages du système.",
+    "pt-BR": "Agora disponível em 15 idiomas. O app segue o idioma do seu dispositivo, e você pode mudá-lo quando quiser nos Ajustes.\nSua escolha também fica sincronizada com o idioma do app nas configurações do sistema.",
+    "ru": "Теперь приложение доступно на 15 языках. Оно использует язык вашего устройства, а изменить его можно в любой момент в настройках.\nВаш выбор также синхронизируется с языком приложения в настройках системы.",
+    "ar": "يدعم التطبيق الآن 15 لغة. يتبع لغة جهازك، ويمكنك تغييرها في أي وقت من الإعدادات.\nكما يتزامن اختيارك مع لغة التطبيق في إعدادات النظام.",
+    "tr": "Uygulama artık 15 dilde kullanılabilir. Cihazınızın dilini izler ve dili istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.\nSeçiminiz sistem ayarlarındaki uygulama diliyle de eşitlenir.",
+    "vi": "Ứng dụng hiện hỗ trợ 15 ngôn ngữ. Ứng dụng tự dùng ngôn ngữ của thiết bị và bạn có thể đổi bất cứ lúc nào trong Cài đặt.\nLựa chọn của bạn cũng được đồng bộ với ngôn ngữ ứng dụng trong cài đặt hệ thống.",
+    "th": "รองรับ 15 ภาษาแล้ว แอปจะแสดงตามภาษาของอุปกรณ์ และคุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า\nตัวเลือกของคุณจะซิงค์กับภาษาของแอปในการตั้งค่าระบบด้วย",
+    "id": "Kini tersedia dalam 15 bahasa. Aplikasi mengikuti bahasa perangkat Anda, dan Anda bisa mengubahnya kapan saja di Pengaturan.\nPilihan Anda juga disinkronkan dengan bahasa aplikasi di pengaturan sistem.",
+    "ms": "Kini tersedia dalam 15 bahasa. Aplikasi mengikut bahasa peranti anda, dan anda boleh menukarnya bila-bila masa dalam Tetapan.\nPilihan anda juga disegerakkan dengan bahasa aplikasi dalam tetapan sistem.",
+    "it": "L'app è ora disponibile in 15 lingue. Segue la lingua del dispositivo e puoi cambiarla in qualsiasi momento nelle Impostazioni.\nLa tua scelta resta sincronizzata anche con la lingua dell'app nelle impostazioni di sistema.",
+    "nl": "De app is nu beschikbaar in 15 talen. De app volgt de taal van je apparaat en je kunt die altijd wijzigen in Instellingen.\nJe keuze wordt ook gesynchroniseerd met de app-taal in de systeeminstellingen.",
+    "pl": "Aplikacja jest teraz dostępna w 15 językach. Korzysta z języka urządzenia, a zmienić go możesz w dowolnej chwili w Ustawieniach.\nTwój wybór jest też synchronizowany z językiem aplikacji w ustawieniach systemu.",
+    "zh-Hans": "现已支持 15 种语言。应用会跟随设备语言显示，你也可以随时在设置中更改。\n你的选择还会与系统设置中的应用语言保持同步。",
+    "zh-Hant": "現已支援 15 種語言。App 會依裝置語言顯示，你也可以隨時在設定中更改。\n你的選擇也會與系統設定中的 App 語言保持同步。",
+    "el": "Η εφαρμογή είναι πλέον διαθέσιμη σε 15 γλώσσες. Ακολουθεί τη γλώσσα της συσκευής σας και μπορείτε να την αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις.\nΗ επιλογή σας συγχρονίζεται επίσης με τη γλώσσα της εφαρμογής στις ρυθμίσεις του συστήματος.",
+    "no": "Appen er nå tilgjengelig på 15 språk. Den følger språket på enheten din, og du kan endre det når som helst i Innstillinger.\nValget ditt synkroniseres også med appspråket i systeminnstillingene.",
+    "da": "Appen fås nu på 15 sprog. Den følger enhedens sprog, og du kan altid ændre det under Indstillinger.\nDit valg synkroniseres også med appens sprog i systemindstillingerne.",
+    "sv": "Appen finns nu på 15 språk. Den följer enhetens språk och du kan när som helst ändra det i Inställningar.\nDitt val synkroniseras också med appens språk i systeminställningarna.",
+    "ro": "Aplicația este acum disponibilă în 15 limbi. Folosește limba dispozitivului, iar o poți schimba oricând din Setări.\nAlegerea ta este sincronizată și cu limba aplicației din setările sistemului."
+  },
+  "playLocaleMap": {
+    "ko-KR": "ko", "en-US": "en-US", "ja-JP": "ja", "de-DE": "de", "es-419": "es-ES",
+    "fr-FR": "fr-FR", "pt-BR": "pt-BR", "ru-RU": "ru", "ar": "ar", "tr-TR": "tr",
+    "vi": "vi", "th": "th", "id": "id", "it-IT": "it", "nl-NL": "nl", "pl-PL": "pl",
+    "zh-CN": "zh-Hans", "zh-HK": "zh-Hant",
+    "hi-IN": "hi"
+  },
+  "extra": {
+    "hi": "अब ऐप 15 भाषाओं में उपलब्ध है। यह आपके डिवाइस की भाषा अपनाता है, और आप इसे कभी भी सेटिंग्स में बदल सकते हैं।\nआपकी पसंद सिस्टम सेटिंग्स में ऐप की भाषा के साथ भी सिंक रहती है।"
+  }
+}
