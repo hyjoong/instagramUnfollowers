@@ -1,0 +1,2 @@
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "選択によって表示される広告が変わるだけです。TrackFollowsがInstagramのデータを共有することはありません。ファイルは端末内でのみ分析されます。";
