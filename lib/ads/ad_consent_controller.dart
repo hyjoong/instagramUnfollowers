@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -75,13 +76,35 @@ class _GoogleAdConsentBackend implements AdConsentBackend {
   }
 }
 
+/// Asks iOS for App Tracking Transparency once, after the UMP flow.
+/// Without it every iOS ad request is untracked, which lowers ad prices.
+/// Android and an already-answered prompt are no-ops; failures never block ads.
+Future<void> requestAppTrackingIfNeeded() async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+  try {
+    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+    if (status != TrackingStatus.notDetermined) return;
+    // iOS ignores the prompt while another dialog (the UMP form) is closing.
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await AppTrackingTransparency.requestTrackingAuthorization();
+  } catch (_) {}
+}
+
 /// Session-scoped consent state. The UMP SDK owns all persisted consent choices.
 /// Start [initialize] without delaying the app's first usable screen.
 class AdConsentController extends ChangeNotifier {
-  AdConsentController({AdConsentBackend? backend})
-      : _backend = backend ?? _GoogleAdConsentBackend();
+  AdConsentController({
+    AdConsentBackend? backend,
+    Future<void> Function()? requestTracking,
+  })  : _backend = backend ?? _GoogleAdConsentBackend(),
+        // Test backends get no platform prompt unless a test passes one.
+        _requestTracking = requestTracking ??
+            (backend == null ? requestAppTrackingIfNeeded : _noTrackingPrompt);
 
   final AdConsentBackend _backend;
+  final Future<void> Function() _requestTracking;
+
+  static Future<void> _noTrackingPrompt() async {}
   Future<void>? _initialization;
   Future<PrivacyOptionsError?>? _privacyOperation;
   bool _canRequestAds = false;
@@ -118,6 +141,11 @@ class AdConsentController extends ChangeNotifier {
         // UMP may still permit ads using valid consent from an earlier session.
         // Never infer eligibility from a failed update or from a local cache.
       }
+      // Ask for tracking before the first ad request so it can use the answer.
+      if (_disposed) return;
+      try {
+        await _requestTracking();
+      } catch (_) {}
       if (!_disposed) await _refreshSdkState();
     } finally {
       if (!_disposed) {

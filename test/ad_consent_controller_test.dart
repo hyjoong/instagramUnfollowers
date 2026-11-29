@@ -284,4 +284,32 @@ void main() {
     expect(controller.canRequestAds, isFalse);
     expect(controller.isBusy, isFalse);
   });
+
+  test('asks for tracking after the consent form and before the first eligibility check',
+      () async {
+    final backend = _FakeConsentBackend()..eligible = true;
+    final controller = AdConsentController(
+      backend: backend,
+      requestTracking: () async => backend.calls.add('tracking'),
+    );
+
+    await controller.initialize();
+
+    expect(backend.calls.take(4),
+        ['update', 'required form', 'tracking', 'eligibility']);
+    expect(controller.canRequestAds, isTrue);
+  });
+
+  test('a failing tracking prompt never blocks ads', () async {
+    final backend = _FakeConsentBackend()..eligible = true;
+    final controller = AdConsentController(
+      backend: backend,
+      requestTracking: () async => throw StateError('prompt failed'),
+    );
+
+    await controller.initialize();
+
+    expect(controller.canRequestAds, isTrue);
+    expect(controller.isBusy, isFalse);
+  });
 }
