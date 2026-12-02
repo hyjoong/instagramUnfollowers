@@ -107,6 +107,21 @@ void main() {
     expect(backend.handles.first.disposed, isTrue);
   });
 
+  test('a skipped analysis counts but keeps the day\'s ad for a later one',
+      () async {
+    final ads = controller()..updateConsent(true);
+    await pumpEventQueue();
+
+    expect(await ads.onAnalysisCompleted(), isFalse);
+    expect(await ads.onAnalysisCompleted(skip: true), isFalse);
+    expect(backend.handles.first.shows, 0);
+    expect(ads.hasReadyAd, isTrue);
+
+    // The skipped one counted as the second analysis, and today's ad is unused.
+    expect(await ads.onAnalysisCompleted(), isTrue);
+    expect(backend.handles.first.shows, 1);
+  });
+
   test('skips without consent or without a ready ad', () async {
     final ads = controller();
     await ads.onAnalysisCompleted();

@@ -154,14 +154,19 @@ class AdMobInterstitialController {
   ///
   /// [beforeShow] runs only when an ad is about to appear, so the caller can
   /// announce it instead of covering the screen the instant a file is picked.
+  ///
+  /// With [skip] the analysis still counts toward the policy, but no ad is
+  /// shown and the day's ad stays unused (the caller shows a review request
+  /// instead).
   Future<bool> onAnalysisCompleted({
     Future<void> Function()? beforeShow,
+    bool skip = false,
   }) async {
     if (adUnitId == null || _disposed || _showing) return false;
     final prefs = await _prefs();
     final allowed = await _policy.recordAnalysisAndCheck(prefs);
     final ad = _ready;
-    if (!allowed || ad == null || !_canRequestAds || _disposed) {
+    if (skip || !allowed || ad == null || !_canRequestAds || _disposed) {
       unawaited(preload());
       return false;
     }

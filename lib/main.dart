@@ -229,15 +229,17 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
   }
 
   Future<void> _afterAnalysis({required bool onAnalysisTab}) async {
+    // 리뷰 요청 차례(2번째 분석부터, 90일에 한 번)면 그 분석의 전면 광고는 건너뛴다.
+    // 예전에는 광고가 없는 분석을 기다렸는데, 2번째 분석에는 거의 항상 광고가 떠서
+    // 리뷰 요청이 사실상 나가지 않았다. 분석 수는 결과를 안 보고 있어도 센다.
+    final reviewDue = await _review.recordAnalysis() && onAnalysisTab;
     final adShown = onAnalysisTab &&
         await _interstitial.onAnalysisCompleted(
           beforeShow: _showAdLeadIn,
+          skip: reviewDue,
         );
     await _reminder.onAnalysisCompleted();
-    // 결과를 보고 있을 때만, 광고가 뜬 분석은 빼고 스토어 리뷰를 요청한다.
-    final reviewed = await _review.onAnalysisCompleted(
-      adShown: adShown || !onAnalysisTab,
-    );
+    final reviewed = reviewDue && await _review.request();
     // 광고나 리뷰 요청이 뜬 분석에는 권유를 겹치지 않는다.
     if (adShown || reviewed || !onAnalysisTab || !mounted) return;
     if (!await _reminder.shouldPrompt() || !mounted) return;
