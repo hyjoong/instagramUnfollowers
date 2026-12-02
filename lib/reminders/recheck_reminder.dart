@@ -144,6 +144,13 @@ class RecheckReminderController {
     return (prefs.getInt(promptCountKey) ?? 0) < maxPrompts;
   }
 
+  /// True when the offer is open and has never been shown: the first result,
+  /// where it goes ahead of the store review request.
+  Future<bool> shouldPromptFirst() async {
+    if (!await shouldPrompt()) return false;
+    return ((await _prefs()).getInt(promptCountKey) ?? 0) == 0;
+  }
+
   Future<void> markPrompted() async {
     final prefs = await _prefs();
     await prefs.setInt(promptCountKey, (prefs.getInt(promptCountKey) ?? 0) + 1);

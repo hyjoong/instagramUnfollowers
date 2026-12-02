@@ -146,6 +146,22 @@ void main() {
     expect(await reminder.shouldPrompt(), isFalse);
   });
 
+  test('only the first offer goes ahead of the review request', () async {
+    final reminder = controller();
+
+    expect(await reminder.shouldPromptFirst(), isTrue);
+    await reminder.markPrompted();
+    expect(await reminder.shouldPromptFirst(), isFalse);
+    expect(await reminder.shouldPrompt(), isTrue);
+  });
+
+  test('an answered offer never goes ahead of the review request', () async {
+    final reminder = controller();
+    await reminder.disable();
+
+    expect(await reminder.shouldPromptFirst(), isFalse);
+  });
+
   test('the offer is not shown once the reminder is on', () async {
     final reminder = controller();
     await reminder.enable();

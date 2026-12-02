@@ -19,9 +19,12 @@ class InAppReviewBackend implements ReviewBackend {
 /// Asks for a store review in every language (store ratings outside Korea are
 /// still zero). The OS sheet is shown in the device language.
 ///
-/// - Only after the second successful analysis, when the result has been seen.
-/// - Never on an analysis that was followed by an interstitial.
-/// - At most once every [interval].
+/// - From the first successful analysis, when the result has been seen (many
+///   people analyze once and uninstall, so waiting for a second one misses them).
+/// - Never on an analysis that was followed by an interstitial, nor on one
+///   where another prompt took the moment ([deferred]); the next eligible
+///   analysis asks instead.
+/// - At most once every [interval]. The OS rate-limits the sheet on top.
 class ReviewPromptController {
   ReviewPromptController({
     ReviewBackend? backend,
@@ -40,12 +43,15 @@ class ReviewPromptController {
   final DateTime Function() _now;
 
   /// Records a successful analysis and asks for a review when the rules allow.
+  /// [deferred] skips this analysis because another prompt is shown on it.
   /// Returns true when the review was requested.
-  Future<bool> onAnalysisCompleted({required bool adShown}) async {
+  Future<bool> onAnalysisCompleted({
+    required bool adShown,
+    bool deferred = false,
+  }) async {
     final prefs = await _prefs();
-    final completed = (prefs.getInt(completedKey) ?? 0) + 1;
-    await prefs.setInt(completedKey, completed);
-    if (completed < 2 || adShown) return false;
+    await prefs.setInt(completedKey, (prefs.getInt(completedKey) ?? 0) + 1);
+    if (adShown || deferred) return false;
 
     final last = prefs.getInt(lastRequestedKey);
     final now = _now();
