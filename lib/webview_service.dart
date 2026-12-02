@@ -12,6 +12,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'dart:io';
 import 'ads/admob_config.dart';
 import 'l10n/app_locale.dart';
+import 'recap/recap_share.dart';
 
 class WebViewService {
   /// Web origin; development builds point it elsewhere with
@@ -137,6 +138,13 @@ class WebViewService {
         onMessageReceived: (JavaScriptMessage message) {
           debugPrint('Reset complete');
           onResetComplete?.call();
+        },
+      )
+      ..addJavaScriptChannel(
+        recapShareChannelName,
+        onMessageReceived: (JavaScriptMessage message) {
+          // 연말 리캡 카드 이미지를 네이티브 공유 시트로 엽니다.
+          unawaited(handleRecapShareMessage(message.message));
         },
       );
 
