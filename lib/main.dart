@@ -234,9 +234,14 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
           beforeShow: _showAdLeadIn,
         );
     await _reminder.onAnalysisCompleted();
+    // 첫 결과를 본 직후엔 재분석 알림 권유를 먼저 띄우고, 리뷰 요청은 다음
+    // 분석으로 미룬다. 둘을 한 번에 겹치지 않는다.
+    final reminderFirst =
+        !adShown && onAnalysisTab && await _reminder.shouldPromptFirst();
     // 결과를 보고 있을 때만, 광고가 뜬 분석은 빼고 스토어 리뷰를 요청한다.
     final reviewed = await _review.onAnalysisCompleted(
       adShown: adShown || !onAnalysisTab,
+      deferred: reminderFirst,
     );
     // 광고나 리뷰 요청이 뜬 분석에는 권유를 겹치지 않는다.
     if (adShown || reviewed || !onAnalysisTab || !mounted) return;

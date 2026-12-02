@@ -26,23 +26,32 @@ void main() {
     backend = _FakeReview();
   });
 
-  test('asks after the second successful analysis, not the first', () async {
+  test('asks from the first successful analysis', () async {
     final c = controller();
-    expect(await c.onAnalysisCompleted(adShown: false), isFalse);
     expect(await c.onAnalysisCompleted(adShown: false), isTrue);
     expect(backend.requests, 1);
   });
 
   test('skips an analysis that showed an interstitial', () async {
     final c = controller();
-    await c.onAnalysisCompleted(adShown: false);
+    expect(await c.onAnalysisCompleted(adShown: true), isFalse);
     expect(await c.onAnalysisCompleted(adShown: true), isFalse);
     expect(await c.onAnalysisCompleted(adShown: false), isTrue);
+    expect(backend.requests, 1);
+  });
+
+  test('a deferred analysis leaves the request to the next one', () async {
+    final c = controller();
+    expect(
+      await c.onAnalysisCompleted(adShown: false, deferred: true),
+      isFalse,
+    );
+    expect(await c.onAnalysisCompleted(adShown: false), isTrue);
+    expect(backend.requests, 1);
   });
 
   test('asks at most once every 90 days', () async {
     final c = controller();
-    await c.onAnalysisCompleted(adShown: false);
     await c.onAnalysisCompleted(adShown: false);
 
     now = now.add(const Duration(days: 89));
@@ -55,7 +64,6 @@ void main() {
   test('records nothing when the store review is unavailable', () async {
     backend.available = false;
     final c = controller();
-    await c.onAnalysisCompleted(adShown: false);
     expect(await c.onAnalysisCompleted(adShown: false), isFalse);
 
     backend.available = true;
