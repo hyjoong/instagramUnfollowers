@@ -96,15 +96,16 @@ class WebViewService {
             ''');
           },
           onNavigationRequest: (NavigationRequest request) {
-            // Android에서만 인스타그램 링크를 Chrome Custom Tab으로 열기
-            if (Platform.isAndroid &&
-                request.url.contains('instagram.com/') &&
-                !request.url.contains('trackfollows.com')) {
-              launchUrl(Uri.parse(request.url),
-                  mode: LaunchMode.inAppBrowserView);
-              return NavigationDecision.prevent;
-            }
-            return NavigationDecision.navigate;
+            // 웹뷰에는 뒤로 가기 버튼이 없어서, 사이트 밖 링크를 웹뷰 안에서 열면 돌아올 수 없습니다.
+            // 메인 화면이 사이트 밖으로 나가려 하면 스토어 앱·인앱 브라우저·외부 앱으로 넘깁니다.
+            if (!request.isMainFrame) return NavigationDecision.navigate;
+            final mode = externalLaunchMode(request.url);
+            if (mode == null) return NavigationDecision.navigate;
+            launchUrl(Uri.parse(request.url), mode: mode).catchError((error) {
+              debugPrint('External link failed: $error');
+              return false;
+            });
+            return NavigationDecision.prevent;
           },
           onWebResourceError: (WebResourceError error) {
             debugPrint('WebView error: ${error.description}');
@@ -195,6 +196,41 @@ class WebViewService {
 
   /// `window.trackFollowsContext`를 채우는 스크립트입니다. 웹 분석 기록은 이 값으로
   /// 앱 플랫폼과 버전을 구분합니다. 버전 형식이 이상하면 버전은 넣지 않습니다.
+  /// How a main-frame navigation to [url] should leave the WebView, or null
+  /// to stay in the WebView (our own site and blank/data pages).
+  ///
+  /// - App Store / Play Store pages open in the store app.
+  /// - Other web pages open in an in-app browser that has a close button.
+  /// - Other schemes (mailto:, tel:, itms-apps:, market:, intent:) go to the app that handles them.
+  static LaunchMode? externalLaunchMode(String url, {String origin = webOrigin}) {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return null;
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme == 'about' || scheme == 'data' || scheme == 'blob' ||
+        scheme == 'javascript' || scheme.isEmpty) {
+      return null;
+    }
+    if (scheme != 'http' && scheme != 'https') {
+      return LaunchMode.externalApplication;
+    }
+    final host = uri.host.toLowerCase();
+    final siteHost = (Uri.tryParse(origin)?.host ?? '').toLowerCase();
+    if (host.isEmpty || _isSameSite(host, siteHost)) return null;
+    if (_isStoreHost(host)) return LaunchMode.externalApplication;
+    return LaunchMode.inAppBrowserView;
+  }
+
+  static bool _isSameSite(String host, String siteHost) {
+    if (siteHost.isEmpty) return false;
+    final bare = siteHost.startsWith('www.') ? siteHost.substring(4) : siteHost;
+    return host == bare || host.endsWith('.$bare');
+  }
+
+  static bool _isStoreHost(String host) =>
+      host == 'apps.apple.com' ||
+      host == 'itunes.apple.com' ||
+      host == 'play.google.com';
+
   static String appContextScript(String platform, String appVersion) {
     final safePlatform = platform == 'ios' ? 'ios' : 'android';
     final validVersion =
