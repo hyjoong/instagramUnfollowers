@@ -6,22 +6,22 @@ void main() {
     test('passes platform and version to the web', () {
       expect(
         WebViewService.appContextScript('android', '1.3.1+46'),
-        'window.trackFollowsContext = {"platform":"android","appVersion":"1.3.1+46"};',
+        'window.trackFollowsContext = {"platform":"android","appVersion":"1.3.1+46","recapSave":true};',
       );
       expect(
         WebViewService.appContextScript('ios', '1.3.1+46'),
-        'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.1+46"};',
+        'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.1+46","recapSave":true};',
       );
     });
 
     test('drops a missing or malformed version but keeps the platform', () {
       expect(
         WebViewService.appContextScript('android', ''),
-        'window.trackFollowsContext = {"platform":"android"};',
+        'window.trackFollowsContext = {"platform":"android","recapSave":true};',
       );
       expect(
         WebViewService.appContextScript('android', "1.0'; alert(1)//"),
-        'window.trackFollowsContext = {"platform":"android"};',
+        'window.trackFollowsContext = {"platform":"android","recapSave":true};',
       );
     });
   });

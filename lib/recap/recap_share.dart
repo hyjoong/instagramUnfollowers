@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
+import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// 웹뷰의 연말 리캡 카드 이미지를 네이티브 공유 시트로 넘기는 채널 이름입니다.
@@ -20,15 +21,23 @@ const _defaultFileName = 'trackfollows-recap.png';
 const _pngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 const _shareDirName = 'trackfollows_recap_share';
 
+/// 웹이 원하는 동작. share: 공유 시트, save: 사진 앱에 바로 저장.
+enum RecapShareAction { share, save }
+
+/// 사진 저장 결과. 웹이 이 값으로 안내를 띄웁니다.
+enum RecapSaveResult { saved, fellBackToShare, failed }
+
 /// 검증을 통과한 공유 요청입니다.
 class RecapShareRequest {
   const RecapShareRequest({
+    this.action = RecapShareAction.share,
     required this.card,
     required this.fileName,
     required this.bytes,
     required this.text,
   });
 
+  final RecapShareAction action;
   final String card;
   final String fileName;
   final Uint8List bytes;
@@ -38,7 +47,7 @@ class RecapShareRequest {
 /// 웹에서 받은 메시지를 검증해 공유 요청으로 바꿉니다. 형식이 하나라도 어긋나면
 /// null을 돌려줍니다(예외를 던지지 않음).
 ///
-/// 형식: `{ "type": "share", "card": "summary" | "oldest", "fileName": "...png",
+/// 형식: `{ "type": "share" | "save", "card": "summary" | "oldest", "fileName": "...png",
 /// "dataUrl": "data:image/png;base64,...", "text": "..." }`
 RecapShareRequest? parseRecapShareMessage(String message) {
   // base64는 4/3배로 커지므로 이보다 긴 메시지는 디코딩 전에 거릅니다.
@@ -51,7 +60,12 @@ RecapShareRequest? parseRecapShareMessage(String message) {
     return null;
   }
   if (decoded is! Map<String, dynamic>) return null;
-  if (decoded['type'] != 'share') return null;
+  final action = switch (decoded['type']) {
+    'share' => RecapShareAction.share,
+    'save' => RecapShareAction.save,
+    _ => null,
+  };
+  if (action == null) return null;
 
   // card는 웹이 나중에 종류를 늘려도 공유가 막히지 않게 짧은 식별자면 받습니다.
   final card = decoded['card'];
@@ -84,6 +98,7 @@ RecapShareRequest? parseRecapShareMessage(String message) {
   }
 
   return RecapShareRequest(
+    action: action,
     card: card,
     fileName: sanitizeRecapFileName(decoded['fileName']),
     bytes: bytes,
@@ -116,14 +131,70 @@ bool _hasPngSignature(Uint8List bytes) {
   return true;
 }
 
-/// 메시지를 검증하고 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다.
-/// 잘못된 입력이나 공유 실패는 로그만 남기고 조용히 끝냅니다.
-Future<void> handleRecapShareMessage(String message) async {
+/// 사진 앱 저장을 OS에 맡기는 경계. 테스트에서 바꿔 끼웁니다.
+abstract interface class RecapPhotoSaver {
+  /// 사진 추가 권한이 있거나 방금 받았으면 true.
+  Future<bool> ensureAccess();
+  Future<void> saveImage(Uint8List bytes, String name);
+}
+
+class GalRecapPhotoSaver implements RecapPhotoSaver {
+  const GalRecapPhotoSaver();
+
+  @override
+  Future<bool> ensureAccess() async =>
+      await Gal.hasAccess() || await Gal.requestAccess();
+
+  @override
+  Future<void> saveImage(Uint8List bytes, String name) =>
+      Gal.putImageBytes(bytes, name: name);
+}
+
+/// 저장 결과를 웹에 알리는 스크립트. 웹은 `trackfollows:recap-save` 이벤트의
+/// `detail.result`("saved" | "fellBackToShare" | "failed")로 안내를 고릅니다.
+String recapSaveResultScript(RecapSaveResult result) =>
+    "window.dispatchEvent(new CustomEvent('trackfollows:recap-save', "
+    "{detail: {result: '${result.name}'}}));";
+
+/// 메시지를 검증하고 공유 시트를 열거나(share) 사진 앱에 저장합니다(save).
+/// save가 권한 거부·오류로 안 되면 공유 시트를 대신 엽니다(그 안에 '이미지 저장'이 있음).
+/// 잘못된 입력은 로그만 남기고 null을 돌려줍니다. save 요청이면 결과를 돌려줘
+/// 웹이 안내를 띄울 수 있게 합니다.
+Future<RecapSaveResult?> handleRecapShareMessage(
+  String message, {
+  RecapPhotoSaver saver = const GalRecapPhotoSaver(),
+  Future<void> Function(RecapShareRequest request)? share,
+}) async {
   final request = parseRecapShareMessage(message);
   if (request == null) {
     debugPrint('RecapShare: invalid message ignored');
-    return;
+    return null;
   }
+  final openShareSheet = share ?? _openShareSheet;
+  if (request.action == RecapShareAction.share) {
+    await openShareSheet(request);
+    return null;
+  }
+  try {
+    if (await saver.ensureAccess()) {
+      final name = request.fileName.substring(0, request.fileName.length - 4);
+      await saver.saveImage(request.bytes, name);
+      return RecapSaveResult.saved;
+    }
+  } catch (e) {
+    debugPrint('RecapShare: failed to save recap image to photos: $e');
+  }
+  try {
+    await openShareSheet(request);
+    return RecapSaveResult.fellBackToShare;
+  } catch (e) {
+    debugPrint('RecapShare: share fallback failed: $e');
+    return RecapSaveResult.failed;
+  }
+}
+
+/// 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다. 실패는 로그만 남깁니다.
+Future<void> _openShareSheet(RecapShareRequest request) async {
   try {
     final sep = Platform.pathSeparator;
     final root = Directory('${Directory.systemTemp.path}$sep$_shareDirName');

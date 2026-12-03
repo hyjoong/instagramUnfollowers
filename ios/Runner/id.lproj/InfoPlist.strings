@@ -1,2 +1,5 @@
 /* App Tracking Transparency prompt */
 "NSUserTrackingUsageDescription" = "Pilihan Anda hanya memengaruhi iklan yang Anda lihat. TrackFollows tidak pernah membagikan data Instagram Anda — file dianalisis di perangkat Anda.";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "Digunakan untuk menyimpan kartu rangkuman tahun ke Foto.";

@@ -144,8 +144,17 @@ class WebViewService {
       ..addJavaScriptChannel(
         recapShareChannelName,
         onMessageReceived: (JavaScriptMessage message) {
-          // 연말 리캡 카드 이미지를 네이티브 공유 시트로 엽니다.
-          unawaited(handleRecapShareMessage(message.message));
+          // 연말 리캡 카드 이미지를 공유 시트로 열거나 사진 앱에 저장합니다.
+          // 저장 요청이면 결과를 웹에 알려 웹이 안내를 띄웁니다.
+          unawaited(() async {
+            final result = await handleRecapShareMessage(message.message);
+            if (result != null) {
+              await controller
+                  ?.runJavaScript(recapSaveResultScript(result))
+                  .catchError((Object e) =>
+                      debugPrint('RecapShare: result not delivered: $e'));
+            }
+          }());
         },
       );
 
@@ -244,9 +253,11 @@ class WebViewService {
     final validVersion =
         RegExp(r'^\d+(\.\d+){0,3}(\+[0-9A-Za-z.-]+)?$').hasMatch(appVersion) &&
             appVersion.length <= 40;
-    final context = <String, String>{
+    final context = <String, Object>{
       'platform': safePlatform,
       if (validVersion) 'appVersion': appVersion,
+      // RecapShare가 type "save"(사진 앱에 바로 저장)를 받는다는 표시. 웹은 이게 있을 때만 save를 보냅니다.
+      'recapSave': true,
     };
     return 'window.trackFollowsContext = ${jsonEncode(context)};';
   }

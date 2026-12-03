@@ -139,4 +139,102 @@ void main() {
       expect(name, '${'a' * 80}.png');
     });
   });
+
+  group('save to photos', () {
+    test('parses a save message', () {
+      final request = parseRecapShareMessage(_message(type: 'save'));
+      expect(request?.action, RecapShareAction.save);
+      expect(parseRecapShareMessage(_message())?.action, RecapShareAction.share);
+    });
+
+    test('saves to photos with the file name and reports saved', () async {
+      final saver = _FakeSaver();
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(type: 'save'),
+        saver: saver,
+        share: (_) async => shared++,
+      );
+      expect(result, RecapSaveResult.saved);
+      expect(saver.saved, ['trackfollows-2026-recap']);
+      expect(saver.bytes.single, _png);
+      expect(shared, 0);
+    });
+
+    test('opens the share sheet when photo access is denied', () async {
+      final saver = _FakeSaver()..access = false;
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(type: 'save'),
+        saver: saver,
+        share: (_) async => shared++,
+      );
+      expect(result, RecapSaveResult.fellBackToShare);
+      expect(saver.saved, isEmpty);
+      expect(shared, 1);
+    });
+
+    test('opens the share sheet when saving throws', () async {
+      final saver = _FakeSaver()..fails = true;
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(type: 'save'),
+        saver: saver,
+        share: (_) async => shared++,
+      );
+      expect(result, RecapSaveResult.fellBackToShare);
+      expect(shared, 1);
+    });
+
+    test('a share message opens the sheet and reports nothing', () async {
+      final saver = _FakeSaver();
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(),
+        saver: saver,
+        share: (_) async => shared++,
+      );
+      expect(result, isNull);
+      expect(shared, 1);
+      expect(saver.saved, isEmpty);
+    });
+
+    test('an invalid message does nothing', () async {
+      final saver = _FakeSaver();
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(type: 'save', dataUrl: 'data:image/jpeg;base64,AAAA'),
+        saver: saver,
+        share: (_) async => shared++,
+      );
+      expect(result, isNull);
+      expect(shared, 0);
+      expect(saver.saved, isEmpty);
+    });
+
+    test('the result script fires the event the web listens for', () {
+      expect(
+        recapSaveResultScript(RecapSaveResult.saved),
+        "window.dispatchEvent(new CustomEvent('trackfollows:recap-save', "
+        "{detail: {result: 'saved'}}));",
+      );
+    });
+  });
+}
+
+class _FakeSaver implements RecapPhotoSaver {
+  bool access = true;
+  bool fails = false;
+  final saved = <String>[];
+  final bytes = <Uint8List>[];
+
+  @override
+  Future<bool> ensureAccess() async => access;
+
+  @override
+  Future<void> saveImage(Uint8List data, String name) async {
+    if (fails) throw Exception('save failed');
+    saved.add(name);
+    bytes.add(data);
+  }
 }

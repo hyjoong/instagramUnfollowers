@@ -1,2 +1,5 @@
 /* App Tracking Transparency prompt */
 "NSUserTrackingUsageDescription" = "선택에 따라 보이는 광고만 달라져요. TrackFollows는 인스타그램 데이터를 공유하지 않아요. 파일은 기기 안에서만 분석돼요.";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "결산 카드를 사진 앱에 저장하려면 사진 추가 권한이 필요해요.";
