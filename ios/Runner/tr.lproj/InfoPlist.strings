@@ -1,2 +1,5 @@
 /* App Tracking Transparency prompt */
 "NSUserTrackingUsageDescription" = "Seçiminiz yalnızca gördüğünüz reklamları etkiler. TrackFollows Instagram verilerinizi asla paylaşmaz; dosyalar cihazınızda analiz edilir.";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "Yıl özeti kartınızı Fotoğraflar’a kaydetmek için kullanılır.";

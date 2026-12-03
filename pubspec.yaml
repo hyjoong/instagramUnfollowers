@@ -50,6 +50,8 @@ dependencies:
   shared_preferences: ^2.2.2
   fl_chart: ^0.69.0
   share_plus: ^7.2.1
+  # 결산 카드를 사진 앱에 바로 저장(RecapShare type "save"). 3.x는 Flutter 3.41 이상이 필요해 2.3을 씁니다.
+  gal: ^2.3.3
   url_launcher: ^6.2.5
   flutter_localizations:
     sdk: flutter

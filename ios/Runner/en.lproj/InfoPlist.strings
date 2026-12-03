@@ -1,2 +1,5 @@
 /* App Tracking Transparency prompt */
 "NSUserTrackingUsageDescription" = "Your choice only affects which ads you see. TrackFollows never shares your Instagram data — files are analyzed on your device.";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "Saves your year-in-review card to Photos when you tap Save image.";

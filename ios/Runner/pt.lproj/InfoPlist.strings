@@ -1,2 +1,5 @@
 /* App Tracking Transparency prompt */
 "NSUserTrackingUsageDescription" = "Sua escolha afeta apenas os anúncios que você vê. O TrackFollows nunca compartilha seus dados do Instagram — os arquivos são analisados no seu dispositivo.";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "Usado para salvar seu cartão de retrospectiva do ano em Fotos.";

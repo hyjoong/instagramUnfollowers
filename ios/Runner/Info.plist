@@ -258,6 +258,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves your year-in-review card to Photos when you tap Save image.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to photo library to select Instagram data files.</string>
 	<key>NSUserTrackingUsageDescription</key>
