@@ -7,30 +7,47 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Decides whether a completed analysis may be followed by an interstitial.
 ///
 /// - The first successful analysis on a device never shows one.
-/// - At most one interstitial per local calendar day.
+/// - At most one per app launch: one policy object lives as long as the app
+///   process, so closing and reopening the app allows the next one.
+/// - At least [minGap] after the last one (saved across launches), so quickly
+///   reopening the app does not stack ads.
+///
+/// Until 1.3.2 the cap was one per local day. Only about one in five loaded
+/// iOS ads was ever shown, and people who closed and reopened the app to
+/// analyze again saw none.
 class InterstitialPolicy {
-  InterstitialPolicy({DateTime Function()? now}) : _now = now ?? DateTime.now;
+  InterstitialPolicy({
+    DateTime Function()? now,
+    this.minGap = const Duration(minutes: 5),
+  }) : _now = now ?? DateTime.now;
 
   static const completedAnalysesKey = 'ad_interstitial_completed_analyses';
-  static const lastShownDayKey = 'ad_interstitial_last_shown_day';
+  static const lastShownAtKey = 'ad_interstitial_last_shown_at';
+  // The once-a-day key from before 1.3.2. Cleared on the next shown ad.
+  static const legacyLastShownDayKey = 'ad_interstitial_last_shown_day';
 
   final DateTime Function() _now;
-
-  String _today() {
-    final now = _now();
-    return '${now.year}-${now.month}-${now.day}';
-  }
+  final Duration minGap;
+  bool _shownThisLaunch = false;
 
   /// Records a successful analysis and returns whether an ad may follow it.
   Future<bool> recordAnalysisAndCheck(SharedPreferences prefs) async {
     final completed = (prefs.getInt(completedAnalysesKey) ?? 0) + 1;
     await prefs.setInt(completedAnalysesKey, completed);
-    if (completed < 2) return false;
-    return prefs.getString(lastShownDayKey) != _today();
+    if (completed < 2 || _shownThisLaunch) return false;
+    final last = prefs.getInt(lastShownAtKey);
+    if (last == null) return true;
+    final since =
+        _now().difference(DateTime.fromMillisecondsSinceEpoch(last));
+    // A clock set backwards gives a negative gap; don't block ads forever.
+    return since.isNegative || since >= minGap;
   }
 
-  Future<void> markShown(SharedPreferences prefs) =>
-      prefs.setString(lastShownDayKey, _today());
+  Future<void> markShown(SharedPreferences prefs) async {
+    _shownThisLaunch = true;
+    await prefs.setInt(lastShownAtKey, _now().millisecondsSinceEpoch);
+    await prefs.remove(legacyLastShownDayKey);
+  }
 }
 
 /// SDK boundary so the show/skip flow can be tested without ads.

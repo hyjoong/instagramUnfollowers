@@ -56,7 +56,7 @@ void main() {
     backend = _FakeBackend();
   });
 
-  test('first analysis never shows, second shows, then once per day',
+  test('first analysis never shows, second shows, then once per app launch',
       () async {
     final ads = controller()..updateConsent(true);
     await pumpEventQueue();
@@ -67,8 +67,49 @@ void main() {
     await pumpEventQueue();
     expect(ads.hasReadyAd, isTrue);
 
+    // Same launch: no second ad, however long it has been.
+    now = now.add(const Duration(hours: 3));
     expect(await ads.onAnalysisCompleted(), isFalse);
-    now = DateTime(2026, 10, 30, 9);
+  });
+
+  test('a new launch shows again once the minimum gap has passed', () async {
+    final first = controller()..updateConsent(true);
+    await pumpEventQueue();
+    await first.onAnalysisCompleted();
+    expect(await first.onAnalysisCompleted(), isTrue);
+    first.dispose();
+
+    // Reopened after 4 minutes: too soon.
+    now = now.add(const Duration(minutes: 4));
+    final second = controller()..updateConsent(true);
+    await pumpEventQueue();
+    expect(await second.onAnalysisCompleted(), isFalse);
+
+    // Same launch, 5 minutes after the last ad: allowed.
+    now = now.add(const Duration(minutes: 1));
+    expect(await second.onAnalysisCompleted(), isTrue);
+  });
+
+  test('the old once-a-day mark does not block the new rule', () async {
+    SharedPreferences.setMockInitialValues({
+      InterstitialPolicy.completedAnalysesKey: 5,
+      InterstitialPolicy.legacyLastShownDayKey: '2026-10-29',
+    });
+    final ads = controller()..updateConsent(true);
+    await pumpEventQueue();
+    expect(await ads.onAnalysisCompleted(), isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(InterstitialPolicy.legacyLastShownDayKey), isNull);
+  });
+
+  test('a clock set backwards does not block ads', () async {
+    SharedPreferences.setMockInitialValues({
+      InterstitialPolicy.completedAnalysesKey: 5,
+      InterstitialPolicy.lastShownAtKey:
+          DateTime(2026, 10, 30, 10).millisecondsSinceEpoch,
+    });
+    final ads = controller()..updateConsent(true);
+    await pumpEventQueue();
     expect(await ads.onAnalysisCompleted(), isTrue);
   });
 
