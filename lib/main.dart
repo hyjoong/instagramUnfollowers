@@ -218,7 +218,7 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
   }
 
   void _onAnalysisComplete() {
-    // 분석 탭에서 결과를 받았을 때만 전면 광고 후보 (첫 분석·하루 2회 이상 제외)
+    // 분석 탭에서 결과를 받았을 때만 전면 광고 후보 (첫 분석 제외, 앱 실행마다 1회, 직전 광고와 5분 간격)
     unawaited(_afterAnalysis(onAnalysisTab: _currentIndex == 0));
     // 분석 완료 시 히스토리 화면 갱신
     if (_currentIndex == 1) {
