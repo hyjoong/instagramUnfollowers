@@ -272,7 +272,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Sebagian akun yang hilang dari daftar mungkin menonaktifkan atau menghapus akunnya, bukan unfollow. Ketuk profilnya untuk memeriksa.';
+      'Sebagian akun yang hilang dari daftar mungkin menonaktifkan, menghapus, atau mengganti nama pengguna akunnya, bukan unfollow. Ketuk profilnya untuk memeriksa, lalu sembunyikan akun tersebut.';
 
   @override
   String get compareNoChange => 'Tidak ada perubahan';
@@ -560,7 +560,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Hasil mencerminkan daftar dalam berkas ekspor dan mungkin berbeda dari Instagram saat ini. Waktu ekspor, rentang tanggal yang dipilih, serta akun yang dihapus atau dinonaktifkan dapat memengaruhi daftar dan jumlahnya.\n\nPilih Sepanjang waktu saat mengekspor dan pastikan semua berkas pengikut serta akun yang Anda ikuti disertakan. Ekspor baru pun tidak menjamin kesesuaian dengan status akun saat ini.';
+      'Hasil mencerminkan daftar dalam berkas ekspor dan mungkin berbeda dari Instagram saat ini. Waktu ekspor, rentang tanggal yang dipilih, serta akun yang dinonaktifkan, dihapus, atau berganti nama pengguna dapat memengaruhi daftar dan jumlahnya.\n\nPilih Sepanjang waktu saat mengekspor dan pastikan semua berkas pengikut serta akun yang Anda ikuti disertakan. Ekspor baru pun tidak menjamin kesesuaian dengan status akun saat ini.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Saya tidak bisa memilih file ZIP';

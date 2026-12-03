@@ -274,7 +274,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Certains comptes disparus de la liste ont peut-être été désactivés ou supprimés au lieu de se désabonner. Touchez le profil pour vérifier.';
+      'Certains comptes disparus de la liste ont peut-être été désactivés, supprimés ou renommés au lieu de se désabonner. Touchez le profil pour vérifier et masquez ces comptes.';
 
   @override
   String get compareNoChange => 'Aucun changement';
@@ -566,7 +566,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Les résultats reflètent les listes de votre export et peuvent différer de l’état actuel sur Instagram. La date de l’export, la période choisie et les comptes supprimés ou désactivés peuvent affecter les listes et les totaux.\n\nChoisissez Toute la période lors de l’export et vérifiez que tous les fichiers d’abonnés et d’abonnements sont inclus. Même un nouvel export ne garantit pas une correspondance avec l’état actuel des comptes.';
+      'Les résultats reflètent les listes de votre export et peuvent différer de l’état actuel sur Instagram. La date de l’export, la période choisie et les comptes désactivés, supprimés ou renommés peuvent affecter les listes et les totaux.\n\nChoisissez Toute la période lors de l’export et vérifiez que tous les fichiers d’abonnés et d’abonnements sont inclus. Même un nouvel export ne garantit pas une correspondance avec l’état actuel des comptes.';
 
   @override
   String get faqFileSelectErrorQuestion =>

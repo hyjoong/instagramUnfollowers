@@ -271,7 +271,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Sesetengah akaun yang hilang daripada senarai mungkin menyahaktifkan atau memadam akaun, bukan unfollow. Ketik profil untuk menyemak.';
+      'Sesetengah akaun yang hilang daripada senarai mungkin menyahaktifkan, memadam atau menukar nama pengguna akaun, bukan unfollow. Ketik profil untuk menyemak dan sembunyikan akaun tersebut.';
 
   @override
   String get compareNoChange => 'Tiada perubahan';
@@ -559,7 +559,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Hasil mencerminkan senarai dalam fail eksport dan mungkin berbeza daripada Instagram sekarang. Masa eksport, julat tarikh yang dipilih, serta akaun yang dipadam atau dinyahaktifkan boleh mempengaruhi senarai dan bilangannya.\n\nPilih Sepanjang masa semasa mengeksport dan pastikan semua fail pengikut serta akaun yang anda ikuti disertakan. Eksport baharu juga tidak menjamin padanan dengan status akaun semasa.';
+      'Hasil mencerminkan senarai dalam fail eksport dan mungkin berbeza daripada Instagram sekarang. Masa eksport, julat tarikh yang dipilih, serta akaun yang dinyahaktifkan, dipadam atau menukar nama pengguna boleh mempengaruhi senarai dan bilangannya.\n\nPilih Sepanjang masa semasa mengeksport dan pastikan semua fail pengikut serta akaun yang anda ikuti disertakan. Eksport baharu juga tidak menjamin padanan dengan status akaun semasa.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Saya tidak dapat memilih fail ZIP';

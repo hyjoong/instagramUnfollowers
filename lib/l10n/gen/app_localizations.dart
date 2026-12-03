@@ -595,7 +595,7 @@ abstract class AppLocalizations {
   /// No description provided for @compareDisappearedNote.
   ///
   /// In ko, this message translates to:
-  /// **'목록에서 사라진 계정 중에는 언팔 대신 계정을 비활성화·삭제한 경우도 있어요. 프로필을 눌러 확인해 보세요.'**
+  /// **'목록에서 사라진 계정 중에는 언팔 대신 비활성화·탈퇴했거나 아이디를 바꾼 계정도 있어요. 프로필을 눌러 확인하고, 그런 계정은 숨겨 두세요.'**
   String get compareDisappearedNote;
 
   /// No description provided for @compareNoChange.
@@ -1081,7 +1081,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqIncorrectListAnswer.
   ///
   /// In ko, this message translates to:
-  /// **'분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 삭제·비활성화 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.'**
+  /// **'분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 비활성화·탈퇴, 아이디 변경 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.'**
   String get faqIncorrectListAnswer;
 
   /// No description provided for @faqFileSelectErrorQuestion.

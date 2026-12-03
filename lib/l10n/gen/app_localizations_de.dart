@@ -276,7 +276,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Unter den aus der Liste verschwundenen Konten können auch deaktivierte oder gelöschte Konten sein, die Ihnen nicht entfolgt sind. Tippen Sie auf das Profil, um das zu prüfen.';
+      'Unter den aus der Liste verschwundenen Konten können auch deaktivierte, gelöschte oder umbenannte Konten sein, die Ihnen nicht entfolgt sind. Tippen Sie auf das Profil, um das zu prüfen, und blenden Sie solche Konten aus.';
 
   @override
   String get compareNoChange => 'Keine Änderung';
@@ -564,7 +564,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Die Ergebnisse entsprechen den Listen im Export und können vom aktuellen Stand auf Instagram abweichen. Exportzeitpunkt, gewählter Zeitraum sowie gelöschte oder deaktivierte Konten können Listen und Anzahlen beeinflussen.\n\nWählen Sie beim Export den gesamten Zeitraum und prüfen Sie, ob alle Follower- und Gefolgt-Dateien enthalten sind. Auch ein neuer Export garantiert keine Übereinstimmung mit dem aktuellen Kontostatus.';
+      'Die Ergebnisse entsprechen den Listen im Export und können vom aktuellen Stand auf Instagram abweichen. Exportzeitpunkt, gewählter Zeitraum sowie deaktivierte, gelöschte oder umbenannte Konten können Listen und Anzahlen beeinflussen.\n\nWählen Sie beim Export den gesamten Zeitraum und prüfen Sie, ob alle Follower- und Gefolgt-Dateien enthalten sind. Auch ein neuer Export garantiert keine Übereinstimmung mit dem aktuellen Kontostatus.';
 
   @override
   String get faqFileSelectErrorQuestion =>

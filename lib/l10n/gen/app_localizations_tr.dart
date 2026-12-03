@@ -269,7 +269,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Listeden kaybolan hesaplardan bazıları takipten çıkmak yerine hesabını devre dışı bırakmış veya silmiş olabilir. Profile dokunarak kontrol et.';
+      'Listeden kaybolan hesaplardan bazıları takipten çıkmak yerine hesabını devre dışı bırakmış, silmiş veya kullanıcı adını değiştirmiş olabilir. Profile dokunarak kontrol et ve bu hesapları gizle.';
 
   @override
   String get compareNoChange => 'Değişim yok';
@@ -554,7 +554,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Sonuçlar dışa aktarılan dosyalardaki listeleri yansıtır ve Instagram’daki güncel durumdan farklı olabilir. Dışa aktarım zamanı, seçilen tarih aralığı ve silinmiş veya devre dışı hesaplar listeleri ve sayıları etkileyebilir.\n\nDışa aktarırken Tüm zamanlar seçeneğini seçin ve tüm takipçi ve takip edilen dosyalarının dahil olduğunu kontrol edin. Yeni bir dışa aktarım bile güncel hesap durumuyla eşleşmeyi garanti etmez.';
+      'Sonuçlar dışa aktarılan dosyalardaki listeleri yansıtır ve Instagram’daki güncel durumdan farklı olabilir. Dışa aktarım zamanı, seçilen tarih aralığı ve devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesaplar listeleri ve sayıları etkileyebilir.\n\nDışa aktarırken Tüm zamanlar seçeneğini seçin ve tüm takipçi ve takip edilen dosyalarının dahil olduğunu kontrol edin. Yeni bir dışa aktarım bile güncel hesap durumuyla eşleşmeyi garanti etmez.';
 
   @override
   String get faqFileSelectErrorQuestion => 'ZIP dosyasını seçemiyorum';

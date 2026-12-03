@@ -273,7 +273,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Algunas cuentas que desaparecieron de la lista pueden haberse desactivado o eliminado en lugar de dejar de seguirte. Toca el perfil para comprobarlo.';
+      'Algunas cuentas que desaparecieron de la lista pueden haberse desactivado, eliminado o cambiado de nombre de usuario en lugar de dejar de seguirte. Toca el perfil para comprobarlo y oculta esas cuentas.';
 
   @override
   String get compareNoChange => 'Sin cambios';
@@ -563,7 +563,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Los resultados reflejan las listas de tu exportación y pueden diferir de Instagram actualmente. El momento de la exportación, el período elegido y las cuentas eliminadas o desactivadas pueden afectar a las listas y los recuentos.\n\nElige «Desde el principio» al exportar y comprueba que se incluyan todos los archivos de seguidores y seguidos. Una nueva exportación tampoco garantiza que coincida con el estado actual de las cuentas.';
+      'Los resultados reflejan las listas de tu exportación y pueden diferir de Instagram actualmente. El momento de la exportación, el período elegido y las cuentas desactivadas, eliminadas o que cambiaron de nombre de usuario pueden afectar a las listas y los recuentos.\n\nElige «Desde el principio» al exportar y comprueba que se incluyan todos los archivos de seguidores y seguidos. Una nueva exportación tampoco garantiza que coincida con el estado actual de las cuentas.';
 
   @override
   String get faqFileSelectErrorQuestion =>

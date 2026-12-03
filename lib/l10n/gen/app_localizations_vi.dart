@@ -274,7 +274,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Một số tài khoản biến mất khỏi danh sách có thể đã vô hiệu hóa hoặc xóa tài khoản thay vì bỏ theo dõi. Hãy nhấn vào hồ sơ để kiểm tra.';
+      'Một số tài khoản biến mất khỏi danh sách có thể đã vô hiệu hóa, xóa tài khoản hoặc đổi tên người dùng thay vì bỏ theo dõi. Hãy nhấn vào hồ sơ để kiểm tra và ẩn những tài khoản đó.';
 
   @override
   String get compareNoChange => 'Không thay đổi';
@@ -559,7 +559,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Kết quả phản ánh danh sách trong tệp xuất và có thể khác với Instagram hiện tại. Thời điểm xuất, khoảng thời gian đã chọn và tài khoản bị xóa hoặc vô hiệu hóa có thể ảnh hưởng đến danh sách và số lượng.\n\nChọn Toàn bộ thời gian khi xuất và kiểm tra xem đã có đủ các tệp người theo dõi và đang theo dõi chưa. Ngay cả bản xuất mới cũng không đảm bảo khớp với trạng thái hiện tại của tài khoản.';
+      'Kết quả phản ánh danh sách trong tệp xuất và có thể khác với Instagram hiện tại. Thời điểm xuất, khoảng thời gian đã chọn và tài khoản bị vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng có thể ảnh hưởng đến danh sách và số lượng.\n\nChọn Toàn bộ thời gian khi xuất và kiểm tra xem đã có đủ các tệp người theo dõi và đang theo dõi chưa. Ngay cả bản xuất mới cũng không đảm bảo khớp với trạng thái hiện tại của tài khoản.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Tôi không thể chọn tệp ZIP';

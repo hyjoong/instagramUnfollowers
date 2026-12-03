@@ -270,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Some accounts that disappeared from the list may have been deactivated or deleted instead of unfollowing. Tap a profile to check.';
+      'Some accounts that disappeared from the list may have been deactivated, deleted, or renamed instead of unfollowing. Tap a profile to check, and hide those accounts.';
 
   @override
   String get compareNoChange => 'No change';
@@ -553,7 +553,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Results reflect the lists in your export and may differ from Instagram today. Export timing, the selected date range, and deleted or deactivated accounts may affect the lists and counts.\n\nSelect All time when exporting and check that all follower and following files are included. A new export still cannot guarantee a match with current account status.';
+      'Results reflect the lists in your export and may differ from Instagram today. Export timing, the selected date range, and deactivated, deleted, or renamed accounts may affect the lists and counts.\n\nSelect All time when exporting and check that all follower and following files are included. A new export still cannot guarantee a match with current account status.';
 
   @override
   String get faqFileSelectErrorQuestion => 'I can\'t select the ZIP file';
