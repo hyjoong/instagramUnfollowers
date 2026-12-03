@@ -449,6 +449,69 @@ class AppLocalizationsHi extends AppLocalizations {
       'विश्लेषण के 2 हफ़्ते बाद नई फ़ाइल से दोबारा जाँचने की याद दिलाता है';
 
   @override
+  String get hiddenTitle => 'छिपे अकाउंट';
+
+  @override
+  String get hiddenIntro =>
+      'नतीजों से आपने जो अकाउंट छिपाए हैं। निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके अकाउंट छिपाने से वे अनफ़ॉलोअर सूची और इतिहास तुलना में नहीं दिखते। फिर दिखाने पर तुरंत वापस आ जाते हैं।';
+
+  @override
+  String get hiddenEmpty => 'कोई छिपा अकाउंट नहीं';
+
+  @override
+  String get hiddenEmptyBody =>
+      'अनफ़ॉलोअर सूची या इतिहास तुलना में आप जो अकाउंट छिपाएँगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get hiddenHide => 'छिपाएँ';
+
+  @override
+  String get hiddenReasonTitle => 'क्यों छिपा रहे हैं?';
+
+  @override
+  String get hiddenReasonInactive => 'निष्क्रिय या हटाया गया';
+
+  @override
+  String get hiddenReasonRenamed => 'यूज़रनेम बदला';
+
+  @override
+  String get hiddenReasonOther => 'बस सूची से हटाएँ';
+
+  @override
+  String get hiddenReasonUnknown => 'कोई कारण नहीं';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username छिपा दिया गया। अगले विश्लेषणों में भी नहीं दिखेगा।';
+  }
+
+  @override
+  String get hiddenUndo => 'पूर्ववत करें';
+
+  @override
+  String get hiddenUnhide => 'फिर दिखाएँ';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username फिर से दिख रहा है।';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date को छिपाया';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'छिपे अकाउंट ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count छिपे अकाउंट शामिल नहीं';
+  }
+
+  @override
   String get faqTitle => 'अक्सर पूछे जाने वाले प्रश्न';
 
   @override

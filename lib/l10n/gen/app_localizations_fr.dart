@@ -456,6 +456,69 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous rappelle 2 semaines après l\'analyse de revérifier avec un nouveau fichier';
 
   @override
+  String get hiddenTitle => 'Comptes masqués';
+
+  @override
+  String get hiddenIntro =>
+      'Comptes que vous avez masqués dans vos résultats. Masquer les comptes désactivés, supprimés ou renommés les exclut de votre liste d’unfollowers et des comparaisons d’historique. Réaffichez-en un et il revient aussitôt.';
+
+  @override
+  String get hiddenEmpty => 'Aucun compte masqué';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Les comptes que vous masquez dans la liste d’unfollowers ou une comparaison d’historique apparaîtront ici.';
+
+  @override
+  String get hiddenHide => 'Masquer';
+
+  @override
+  String get hiddenReasonTitle => 'Pourquoi le masquer ?';
+
+  @override
+  String get hiddenReasonInactive => 'Désactivé ou supprimé';
+
+  @override
+  String get hiddenReasonRenamed => 'Nom d’utilisateur changé';
+
+  @override
+  String get hiddenReasonOther => 'Simplement retirer de la liste';
+
+  @override
+  String get hiddenReasonUnknown => 'Sans raison';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username masqué. Il restera exclu des prochaines analyses.';
+  }
+
+  @override
+  String get hiddenUndo => 'Annuler';
+
+  @override
+  String get hiddenUnhide => 'Réafficher';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username est de nouveau affiché.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Masqué le $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Comptes masqués ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count masqués exclus';
+  }
+
+  @override
   String get faqTitle => 'Questions Fréquentes';
 
   @override

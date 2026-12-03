@@ -447,6 +447,69 @@ class AppLocalizationsTr extends AppLocalizations {
       'Analizden 2 hafta sonra yeni dosyayla tekrar kontrol etmeni hatırlatırız';
 
   @override
+  String get hiddenTitle => 'Gizlenen hesaplar';
+
+  @override
+  String get hiddenIntro =>
+      'Sonuçlarınızdan gizlediğiniz hesaplar. Devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesapları gizlemek onları takip etmeyenler listesinden ve geçmiş karşılaştırmalarından çıkarır. Tekrar gösterdiğinizde hemen geri gelir.';
+
+  @override
+  String get hiddenEmpty => 'Gizlenen hesap yok';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Takip etmeyenler listesinde veya bir geçmiş karşılaştırmasında gizlediğiniz hesaplar burada görünür.';
+
+  @override
+  String get hiddenHide => 'Gizle';
+
+  @override
+  String get hiddenReasonTitle => 'Neden gizliyorsunuz?';
+
+  @override
+  String get hiddenReasonInactive => 'Devre dışı veya silinmiş';
+
+  @override
+  String get hiddenReasonRenamed => 'Kullanıcı adını değiştirmiş';
+
+  @override
+  String get hiddenReasonOther => 'Sadece listeden çıkar';
+
+  @override
+  String get hiddenReasonUnknown => 'Neden yok';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username gizlendi. Sonraki analizlerde de görünmeyecek.';
+  }
+
+  @override
+  String get hiddenUndo => 'Geri al';
+
+  @override
+  String get hiddenUnhide => 'Tekrar göster';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username yeniden gösteriliyor.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date tarihinde gizlendi';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Gizlenen hesaplar ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count gizlenen hesap hariç';
+  }
+
+  @override
   String get faqTitle => 'Sık Sorulan Sorular';
 
   @override

@@ -431,6 +431,69 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reminderChannelDescription => '분석 후 2주 뒤에 새 파일로 다시 확인하라고 알려 드려요';
 
   @override
+  String get hiddenTitle => '숨긴 계정';
+
+  @override
+  String get hiddenIntro =>
+      '분석 결과에서 숨긴 계정이에요. 비활성화·탈퇴했거나 아이디를 바꾼 계정을 숨겨 두면 언팔로워 목록과 기록 비교에서 빠져요. 다시 보이게 하면 바로 목록에 돌아와요.';
+
+  @override
+  String get hiddenEmpty => '숨긴 계정이 없어요';
+
+  @override
+  String get hiddenEmptyBody =>
+      '분석 결과의 언팔로워 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.';
+
+  @override
+  String get hiddenHide => '숨기기';
+
+  @override
+  String get hiddenReasonTitle => '왜 숨기나요?';
+
+  @override
+  String get hiddenReasonInactive => '비활성화·탈퇴한 계정';
+
+  @override
+  String get hiddenReasonRenamed => '아이디를 바꾼 계정';
+
+  @override
+  String get hiddenReasonOther => '그냥 목록에서 빼기';
+
+  @override
+  String get hiddenReasonUnknown => '이유 없음';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username 계정을 숨겼어요. 다음 분석에서도 빠져요.';
+  }
+
+  @override
+  String get hiddenUndo => '되돌리기';
+
+  @override
+  String get hiddenUnhide => '다시 보이기';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username 계정을 다시 보이게 했어요.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date 숨김';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return '숨긴 계정 $count개';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '숨긴 계정 $count개 제외';
+  }
+
+  @override
   String get faqTitle => '자주 묻는 질문';
 
   @override

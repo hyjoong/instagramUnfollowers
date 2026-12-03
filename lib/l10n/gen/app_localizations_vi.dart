@@ -450,6 +450,69 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhắc bạn kiểm tra lại bằng tệp mới sau 2 tuần kể từ lần phân tích';
 
   @override
+  String get hiddenTitle => 'Tài khoản đã ẩn';
+
+  @override
+  String get hiddenIntro =>
+      'Các tài khoản bạn đã ẩn khỏi kết quả. Ẩn tài khoản đã vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng sẽ giúp chúng không xuất hiện trong danh sách không theo dõi lại và khi so sánh lịch sử. Hiện lại thì tài khoản quay về ngay.';
+
+  @override
+  String get hiddenEmpty => 'Không có tài khoản đã ẩn';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Tài khoản bạn ẩn khỏi danh sách không theo dõi lại hoặc khi so sánh lịch sử sẽ hiện ở đây.';
+
+  @override
+  String get hiddenHide => 'Ẩn';
+
+  @override
+  String get hiddenReasonTitle => 'Vì sao ẩn?';
+
+  @override
+  String get hiddenReasonInactive => 'Đã vô hiệu hóa hoặc xóa';
+
+  @override
+  String get hiddenReasonRenamed => 'Đã đổi tên người dùng';
+
+  @override
+  String get hiddenReasonOther => 'Chỉ bỏ khỏi danh sách';
+
+  @override
+  String get hiddenReasonUnknown => 'Không có lý do';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Đã ẩn @$username. Tài khoản sẽ không xuất hiện ở các lần phân tích sau.';
+  }
+
+  @override
+  String get hiddenUndo => 'Hoàn tác';
+
+  @override
+  String get hiddenUnhide => 'Hiện lại';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'Đã hiện lại @$username.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ẩn ngày $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Tài khoản đã ẩn ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'Không tính $count tài khoản đã ẩn';
+  }
+
+  @override
   String get faqTitle => 'Câu Hỏi Thường Gặp';
 
   @override

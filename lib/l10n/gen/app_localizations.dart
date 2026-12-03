@@ -904,6 +904,108 @@ abstract class AppLocalizations {
   /// **'분석 후 2주 뒤에 새 파일로 다시 확인하라고 알려 드려요'**
   String get reminderChannelDescription;
 
+  /// No description provided for @hiddenTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정'**
+  String get hiddenTitle;
+
+  /// No description provided for @hiddenIntro.
+  ///
+  /// In ko, this message translates to:
+  /// **'분석 결과에서 숨긴 계정이에요. 비활성화·탈퇴했거나 아이디를 바꾼 계정을 숨겨 두면 언팔로워 목록과 기록 비교에서 빠져요. 다시 보이게 하면 바로 목록에 돌아와요.'**
+  String get hiddenIntro;
+
+  /// No description provided for @hiddenEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정이 없어요'**
+  String get hiddenEmpty;
+
+  /// No description provided for @hiddenEmptyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'분석 결과의 언팔로워 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.'**
+  String get hiddenEmptyBody;
+
+  /// No description provided for @hiddenHide.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨기기'**
+  String get hiddenHide;
+
+  /// No description provided for @hiddenReasonTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'왜 숨기나요?'**
+  String get hiddenReasonTitle;
+
+  /// No description provided for @hiddenReasonInactive.
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성화·탈퇴한 계정'**
+  String get hiddenReasonInactive;
+
+  /// No description provided for @hiddenReasonRenamed.
+  ///
+  /// In ko, this message translates to:
+  /// **'아이디를 바꾼 계정'**
+  String get hiddenReasonRenamed;
+
+  /// No description provided for @hiddenReasonOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'그냥 목록에서 빼기'**
+  String get hiddenReasonOther;
+
+  /// No description provided for @hiddenReasonUnknown.
+  ///
+  /// In ko, this message translates to:
+  /// **'이유 없음'**
+  String get hiddenReasonUnknown;
+
+  /// No description provided for @hiddenToast.
+  ///
+  /// In ko, this message translates to:
+  /// **'@{username} 계정을 숨겼어요. 다음 분석에서도 빠져요.'**
+  String hiddenToast(String username);
+
+  /// No description provided for @hiddenUndo.
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get hiddenUndo;
+
+  /// No description provided for @hiddenUnhide.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 보이기'**
+  String get hiddenUnhide;
+
+  /// No description provided for @hiddenUnhidden.
+  ///
+  /// In ko, this message translates to:
+  /// **'@{username} 계정을 다시 보이게 했어요.'**
+  String hiddenUnhidden(String username);
+
+  /// No description provided for @hiddenOn.
+  ///
+  /// In ko, this message translates to:
+  /// **'{date} 숨김'**
+  String hiddenOn(String date);
+
+  /// No description provided for @hiddenEntry.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정 {count}개'**
+  String hiddenEntry(String count);
+
+  /// No description provided for @hiddenExcluded.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정 {count}개 제외'**
+  String hiddenExcluded(String count);
+
   /// No description provided for @faqTitle.
   ///
   /// In ko, this message translates to:

@@ -444,6 +444,69 @@ class AppLocalizationsTh extends AppLocalizations {
       'เตือนให้ตรวจสอบอีกครั้งด้วยไฟล์ใหม่ในอีก 2 สัปดาห์หลังการวิเคราะห์';
 
   @override
+  String get hiddenTitle => 'บัญชีที่ซ่อน';
+
+  @override
+  String get hiddenIntro =>
+      'บัญชีที่คุณซ่อนจากผลลัพธ์ การซ่อนบัญชีที่ปิดใช้งาน ถูกลบ หรือเปลี่ยนชื่อผู้ใช้ จะทำให้ไม่แสดงในรายชื่อผู้ที่ไม่ฟอลโลว์กลับและการเปรียบเทียบประวัติ เมื่อแสดงอีกครั้งก็จะกลับมาทันที';
+
+  @override
+  String get hiddenEmpty => 'ไม่มีบัญชีที่ซ่อน';
+
+  @override
+  String get hiddenEmptyBody =>
+      'บัญชีที่คุณซ่อนจากรายชื่อผู้ที่ไม่ฟอลโลว์กลับหรือการเปรียบเทียบประวัติจะแสดงที่นี่';
+
+  @override
+  String get hiddenHide => 'ซ่อน';
+
+  @override
+  String get hiddenReasonTitle => 'ซ่อนเพราะอะไร?';
+
+  @override
+  String get hiddenReasonInactive => 'ปิดใช้งานหรือถูกลบ';
+
+  @override
+  String get hiddenReasonRenamed => 'เปลี่ยนชื่อผู้ใช้';
+
+  @override
+  String get hiddenReasonOther => 'แค่เอาออกจากรายการ';
+
+  @override
+  String get hiddenReasonUnknown => 'ไม่ระบุเหตุผล';
+
+  @override
+  String hiddenToast(String username) {
+    return 'ซ่อน @$username แล้ว จะไม่แสดงในการวิเคราะห์ครั้งต่อไปด้วย';
+  }
+
+  @override
+  String get hiddenUndo => 'เลิกทำ';
+
+  @override
+  String get hiddenUnhide => 'แสดงอีกครั้ง';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'แสดง @$username อีกครั้งแล้ว';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'ซ่อนเมื่อ $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'บัญชีที่ซ่อน ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'ไม่นับบัญชีที่ซ่อน $count บัญชี';
+  }
+
+  @override
   String get faqTitle => 'คำถามที่พบบ่อย';
 
   @override

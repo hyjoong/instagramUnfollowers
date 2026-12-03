@@ -446,6 +446,69 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminds you to recheck with a new file 2 weeks after you analyze';
 
   @override
+  String get hiddenTitle => 'Hidden accounts';
+
+  @override
+  String get hiddenIntro =>
+      'Accounts you hid from your results. Hiding deactivated, deleted, or renamed accounts keeps them out of your unfollower list and history comparisons. Show one again and it comes right back.';
+
+  @override
+  String get hiddenEmpty => 'No hidden accounts';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Accounts you hide from the unfollower list or a history comparison will show up here.';
+
+  @override
+  String get hiddenHide => 'Hide';
+
+  @override
+  String get hiddenReasonTitle => 'Why hide it?';
+
+  @override
+  String get hiddenReasonInactive => 'Deactivated or deleted';
+
+  @override
+  String get hiddenReasonRenamed => 'Changed username';
+
+  @override
+  String get hiddenReasonOther => 'Just remove from list';
+
+  @override
+  String get hiddenReasonUnknown => 'No reason';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Hid @$username. It will stay out of future analyses.';
+  }
+
+  @override
+  String get hiddenUndo => 'Undo';
+
+  @override
+  String get hiddenUnhide => 'Show again';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username is showing again.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Hidden $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Hidden accounts ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count hidden excluded';
+  }
+
+  @override
   String get faqTitle => 'Frequently Asked Questions';
 
   @override

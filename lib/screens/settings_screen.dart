@@ -7,6 +7,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../reminders/recheck_reminder.dart';
 import '../webview_service.dart';
 import 'faq_screen.dart';
+import 'hidden_accounts_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -182,6 +183,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 24),
             ],
+            _buildSectionTitle(_l10n.appSettingsDataSection),
+            const SizedBox(height: 12),
+            _buildButton(
+              _l10n.hiddenTitle,
+              Icons.visibility_off_outlined,
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const HiddenAccountsScreen()),
+              ),
+            ),
+            const SizedBox(height: 24),
             _buildSectionTitle(_l10n.settingsSupportSection),
             const SizedBox(height: 12),
             _buildButton(

@@ -450,6 +450,69 @@ class AppLocalizationsId extends AppLocalizations {
       'Mengingatkan untuk cek ulang dengan file baru 2 minggu setelah analisis';
 
   @override
+  String get hiddenTitle => 'Akun tersembunyi';
+
+  @override
+  String get hiddenIntro =>
+      'Akun yang kamu sembunyikan dari hasil. Menyembunyikan akun yang dinonaktifkan, dihapus, atau ganti nama pengguna membuatnya tidak muncul di daftar unfollower dan perbandingan riwayat. Tampilkan lagi dan akun langsung kembali.';
+
+  @override
+  String get hiddenEmpty => 'Tidak ada akun tersembunyi';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Akun yang kamu sembunyikan dari daftar unfollower atau perbandingan riwayat akan muncul di sini.';
+
+  @override
+  String get hiddenHide => 'Sembunyikan';
+
+  @override
+  String get hiddenReasonTitle => 'Kenapa disembunyikan?';
+
+  @override
+  String get hiddenReasonInactive => 'Dinonaktifkan atau dihapus';
+
+  @override
+  String get hiddenReasonRenamed => 'Ganti nama pengguna';
+
+  @override
+  String get hiddenReasonOther => 'Hapus dari daftar saja';
+
+  @override
+  String get hiddenReasonUnknown => 'Tanpa alasan';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username disembunyikan. Tidak akan muncul di analisis berikutnya.';
+  }
+
+  @override
+  String get hiddenUndo => 'Urungkan';
+
+  @override
+  String get hiddenUnhide => 'Tampilkan lagi';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username ditampilkan lagi.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Disembunyikan $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Akun tersembunyi ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count tersembunyi tidak dihitung';
+  }
+
+  @override
   String get faqTitle => 'Pertanyaan Umum';
 
   @override

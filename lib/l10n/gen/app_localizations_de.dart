@@ -456,6 +456,69 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erinnert Sie 2 Wochen nach der Analyse daran, mit einer neuen Datei erneut zu prüfen';
 
   @override
+  String get hiddenTitle => 'Ausgeblendete Konten';
+
+  @override
+  String get hiddenIntro =>
+      'Konten, die Sie in Ihren Ergebnissen ausgeblendet haben. Ausgeblendete deaktivierte, gelöschte oder umbenannte Konten fehlen in der Unfollower-Liste und in Verlaufsvergleichen. Zeigen Sie eines wieder an, ist es sofort zurück.';
+
+  @override
+  String get hiddenEmpty => 'Keine ausgeblendeten Konten';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Konten, die Sie in der Unfollower-Liste oder einem Verlaufsvergleich ausblenden, erscheinen hier.';
+
+  @override
+  String get hiddenHide => 'Ausblenden';
+
+  @override
+  String get hiddenReasonTitle => 'Warum ausblenden?';
+
+  @override
+  String get hiddenReasonInactive => 'Deaktiviert oder gelöscht';
+
+  @override
+  String get hiddenReasonRenamed => 'Benutzername geändert';
+
+  @override
+  String get hiddenReasonOther => 'Nur aus der Liste entfernen';
+
+  @override
+  String get hiddenReasonUnknown => 'Kein Grund';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username ausgeblendet. Es bleibt auch bei künftigen Analysen ausgeblendet.';
+  }
+
+  @override
+  String get hiddenUndo => 'Rückgängig';
+
+  @override
+  String get hiddenUnhide => 'Wieder anzeigen';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username wird wieder angezeigt.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ausgeblendet am $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Ausgeblendete Konten ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count ausgeblendete nicht gezählt';
+  }
+
+  @override
   String get faqTitle => 'Häufig gestellte Fragen';
 
   @override

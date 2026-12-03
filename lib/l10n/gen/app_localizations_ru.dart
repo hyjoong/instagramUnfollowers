@@ -446,6 +446,69 @@ class AppLocalizationsRu extends AppLocalizations {
       'Через 2 недели после анализа напоминает проверить ещё раз с новым файлом';
 
   @override
+  String get hiddenTitle => 'Скрытые аккаунты';
+
+  @override
+  String get hiddenIntro =>
+      'Аккаунты, которые вы скрыли в результатах. Скрытые деактивированные, удалённые или сменившие имя аккаунты не попадают в список отписчиков и сравнения истории. Покажите аккаунт снова — и он сразу вернётся.';
+
+  @override
+  String get hiddenEmpty => 'Скрытых аккаунтов нет';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Здесь появятся аккаунты, которые вы скроете в списке отписчиков или в сравнении истории.';
+
+  @override
+  String get hiddenHide => 'Скрыть';
+
+  @override
+  String get hiddenReasonTitle => 'Почему скрываете?';
+
+  @override
+  String get hiddenReasonInactive => 'Деактивирован или удалён';
+
+  @override
+  String get hiddenReasonRenamed => 'Сменил имя пользователя';
+
+  @override
+  String get hiddenReasonOther => 'Просто убрать из списка';
+
+  @override
+  String get hiddenReasonUnknown => 'Без причины';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username скрыт. Он не попадёт и в следующие анализы.';
+  }
+
+  @override
+  String get hiddenUndo => 'Отменить';
+
+  @override
+  String get hiddenUnhide => 'Показать снова';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username снова отображается.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Скрыт $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Скрытые аккаунты ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'Скрытых не учтено: $count';
+  }
+
+  @override
   String get faqTitle => 'Часто задаваемые вопросы';
 
   @override

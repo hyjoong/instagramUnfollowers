@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../hidden/hidden_accounts.dart';
 import '../history/history_compare.dart';
 import '../l10n/app_locale.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'analysis_visualization_screen.dart';
+import 'hidden_accounts_screen.dart';
 
 const _pink = Color(0xFFEC4899);
 
@@ -14,14 +16,64 @@ String formatSnapshotDate(HistorySnapshot s, AppLocalizations l10n) {
 }
 
 /// 두 분석 기록 사이에 달라진 팔로워를 보여 주는 화면
-class HistoryCompareScreen extends StatelessWidget {
-  const HistoryCompareScreen({super.key, required this.diff});
+class HistoryCompareScreen extends StatefulWidget {
+  const HistoryCompareScreen({super.key, required this.diff, this.hiddenStore});
 
   final HistoryDiff diff;
+  final HiddenAccountsStore? hiddenStore;
+
+  @override
+  State<HistoryCompareScreen> createState() => _HistoryCompareScreenState();
+}
+
+class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
+  HistoryDiff get diff => widget.diff;
+  HiddenAccountsStore get _hidden => widget.hiddenStore ?? HiddenAccountsStore.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _hidden.addListener(_changed);
+    _hidden.load().then((_) => _changed());
+  }
+
+  @override
+  void dispose() {
+    _hidden.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  // 비교 기록은 인스타그램 분석에서만 쌓입니다.
+  Future<void> _hide(String username) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final reason = await pickHideReason(context, username);
+    if (reason == null) return;
+    await _hidden.hide('instagram', username, reason);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(l10n.hiddenToast(username)),
+        action: SnackBarAction(
+          label: l10n.hiddenUndo,
+          onPressed: () => _hidden.unhide('instagram', username),
+        ),
+      ));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final hiddenNames = _hidden.names('instagram');
+    final lost = [
+      for (final name in diff.lostFollowers)
+        if (!hiddenNames.contains(name.toLowerCase())) name,
+    ];
+    final hiddenLost = diff.lostFollowers.length - lost.length;
     final usesAnalysisDate =
         !diff.older.dateFromFileName || !diff.newer.dateFromFileName;
     return Scaffold(
@@ -46,7 +98,7 @@ class HistoryCompareScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _Header(diff: diff),
+          _Header(diff: diff, lostCount: lost.length),
           if (usesAnalysisDate)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -60,9 +112,12 @@ class HistoryCompareScreen extends StatelessWidget {
             icon: Icons.person_remove_outlined,
             color: Colors.red,
             title: l10n.compareLostTitle,
-            names: diff.lostFollowers,
+            names: lost,
             emptyText: l10n.compareLostEmpty,
             initiallyExpanded: true,
+            note: hiddenLost > 0 ? l10n.hiddenExcluded('$hiddenLost') : null,
+            onHide: _hide,
+            hideLabel: l10n.hiddenHide,
           ),
           _Section(
             icon: Icons.person_add_alt_outlined,
@@ -92,8 +147,9 @@ class HistoryCompareScreen extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.diff});
+  const _Header({required this.diff, required this.lostCount});
   final HistoryDiff diff;
+  final int lostCount;
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +178,7 @@ class _Header extends StatelessWidget {
             children: [
               _Stat(label: l10n.commonFollowers, value: '${diff.older.followers.length} → ${diff.newer.followers.length}'),
               _Stat(label: l10n.compareChange, value: changeText),
-              _Stat(label: l10n.compareLost, value: '${diff.lostFollowers.length}', color: Colors.red),
+              _Stat(label: l10n.compareLost, value: '$lostCount', color: Colors.red),
               _Stat(label: l10n.commonNewFollowers, value: '${diff.newFollowers.length}', color: Colors.green.shade700),
             ],
           ),
@@ -162,7 +218,17 @@ class _Section extends StatelessWidget {
     required this.emptyText,
     this.labels,
     this.initiallyExpanded = false,
+    this.note,
+    this.onHide,
+    this.hideLabel,
   });
+
+  /// 목록 위에 붙이는 짧은 안내(숨긴 계정 N개 제외)
+  final String? note;
+
+  /// 있으면 각 줄에 숨기기 버튼을 붙입니다.
+  final void Function(String username)? onHide;
+  final String? hideLabel;
 
   final IconData icon;
   final Color color;
@@ -188,6 +254,9 @@ class _Section extends StatelessWidget {
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         trailing: Text('${names.length}',
             style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 16)),
+        subtitle: note == null
+            ? null
+            : Text(note!, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         children: names.isEmpty
             ? [
                 Padding(
@@ -200,7 +269,17 @@ class _Section extends StatelessWidget {
                   ListTile(
                     dense: true,
                     title: Text(labels?[i] ?? '@${names[i]}'),
-                    trailing: const Icon(Icons.open_in_new, size: 18, color: _pink),
+                    trailing: onHide == null
+                        ? const Icon(Icons.open_in_new, size: 18, color: _pink)
+                        : Row(mainAxisSize: MainAxisSize.min, children: [
+                            IconButton(
+                              tooltip: hideLabel,
+                              icon: const Icon(Icons.visibility_off_outlined,
+                                  size: 20, color: Colors.grey),
+                              onPressed: () => onHide!(names[i]),
+                            ),
+                            const Icon(Icons.open_in_new, size: 18, color: _pink),
+                          ]),
                     onTap: () => launchUrl(
                       Uri.parse('https://www.instagram.com/${names[i]}/'),
                       mode: LaunchMode.externalApplication,

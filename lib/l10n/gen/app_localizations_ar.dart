@@ -443,6 +443,69 @@ class AppLocalizationsAr extends AppLocalizations {
       'نذكّرك بعد أسبوعين من التحليل لتتحقق مجددًا بملف جديد';
 
   @override
+  String get hiddenTitle => 'الحسابات المخفية';
+
+  @override
+  String get hiddenIntro =>
+      'حسابات أخفيتها من نتائجك. إخفاء الحسابات المعطّلة أو المحذوفة أو التي غيّرت اسم المستخدم يُبقيها خارج قائمة غير المتابعين ومقارنات السجل. أظهِر أي حساب لتعود إليه فورًا.';
+
+  @override
+  String get hiddenEmpty => 'لا توجد حسابات مخفية';
+
+  @override
+  String get hiddenEmptyBody =>
+      'ستظهر هنا الحسابات التي تخفيها من قائمة غير المتابعين أو من مقارنة السجل.';
+
+  @override
+  String get hiddenHide => 'إخفاء';
+
+  @override
+  String get hiddenReasonTitle => 'لماذا تخفيه؟';
+
+  @override
+  String get hiddenReasonInactive => 'حساب معطّل أو محذوف';
+
+  @override
+  String get hiddenReasonRenamed => 'غيّر اسم المستخدم';
+
+  @override
+  String get hiddenReasonOther => 'إزالته من القائمة فقط';
+
+  @override
+  String get hiddenReasonUnknown => 'بلا سبب';
+
+  @override
+  String hiddenToast(String username) {
+    return 'تم إخفاء @$username. سيُستبعد من التحليلات القادمة أيضًا.';
+  }
+
+  @override
+  String get hiddenUndo => 'تراجع';
+
+  @override
+  String get hiddenUnhide => 'إظهار مجددًا';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'أصبح @$username ظاهرًا مجددًا.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'أُخفي في $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'الحسابات المخفية ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'تم استبعاد $count من الحسابات المخفية';
+  }
+
+  @override
   String get faqTitle => 'الأسئلة الشائعة';
 
   @override

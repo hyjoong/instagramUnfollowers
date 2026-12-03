@@ -454,6 +454,69 @@ class AppLocalizationsEs extends AppLocalizations {
       'Te avisa 2 semanas después de analizar para que vuelvas a comprobar con un archivo nuevo';
 
   @override
+  String get hiddenTitle => 'Cuentas ocultas';
+
+  @override
+  String get hiddenIntro =>
+      'Cuentas que ocultaste de tus resultados. Ocultar cuentas desactivadas, eliminadas o que cambiaron de usuario las deja fuera de tu lista de unfollowers y de las comparaciones del historial. Si vuelves a mostrar una, regresa al instante.';
+
+  @override
+  String get hiddenEmpty => 'No hay cuentas ocultas';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Aquí aparecerán las cuentas que ocultes de la lista de unfollowers o de una comparación del historial.';
+
+  @override
+  String get hiddenHide => 'Ocultar';
+
+  @override
+  String get hiddenReasonTitle => '¿Por qué ocultarla?';
+
+  @override
+  String get hiddenReasonInactive => 'Desactivada o eliminada';
+
+  @override
+  String get hiddenReasonRenamed => 'Cambió de usuario';
+
+  @override
+  String get hiddenReasonOther => 'Solo quitar de la lista';
+
+  @override
+  String get hiddenReasonUnknown => 'Sin motivo';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Ocultaste a @$username. Tampoco aparecerá en próximos análisis.';
+  }
+
+  @override
+  String get hiddenUndo => 'Deshacer';
+
+  @override
+  String get hiddenUnhide => 'Volver a mostrar';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username vuelve a mostrarse.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ocultada el $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Cuentas ocultas ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count ocultas excluidas';
+  }
+
+  @override
   String get faqTitle => 'Preguntas Frecuentes';
 
   @override
