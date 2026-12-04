@@ -94,7 +94,8 @@ class TrackFollowsPage extends StatefulWidget {
   State<TrackFollowsPage> createState() => _TrackFollowsPageState();
 }
 
-class _TrackFollowsPageState extends State<TrackFollowsPage> {
+class _TrackFollowsPageState extends State<TrackFollowsPage>
+    with WidgetsBindingObserver {
   AppLocalizations get _l10n => AppLocalizations.of(context);
 
   final _adConfig = AdMobConfig.current;
@@ -116,10 +117,12 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
   bool _showOnboarding = false;
   int _currentIndex = 0;
   int _lastHistoryIndex = -1;
+  bool _wasInBackground = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _adConsent.addListener(_syncInterstitialConsent);
     widget.localeStore.addListener(_onLocaleChanged);
     _checkOnboardingStatus();
@@ -131,6 +134,18 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
   void _onLocaleChanged() {
     unawaited(_reminder.onLocaleChanged());
     unawaited(_webViewService?.showLocale(widget.localeStore.value));
+  }
+
+  // 백그라운드에서 돌아오면 웹 화면이 비었거나 못 불러온 채 남지 않았는지 확인합니다.
+  // 파일 선택·광고처럼 잠깐 가려지는(inactive) 경우는 건드리지 않습니다.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      _wasInBackground = true;
+    } else if (state == AppLifecycleState.resumed && _wasInBackground) {
+      _wasInBackground = false;
+      unawaited(_webViewService?.recoverAfterResume());
+    }
   }
 
   void _syncInterstitialConsent() {
@@ -354,6 +369,7 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _adConsent.removeListener(_syncInterstitialConsent);
     widget.localeStore.removeListener(_onLocaleChanged);
     _interstitial.dispose();
@@ -415,8 +431,22 @@ class _TrackFollowsPageState extends State<TrackFollowsPage> {
               ),
               body: Column(children: [
                 Expanded(
-                  child: WebViewWidget(
-                    controller: _webViewService!.controller!,
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: _webViewService!.loadError,
+                    builder: (context, failed, webView) => Stack(children: [
+                      webView!,
+                      if (failed)
+                        Positioned.fill(
+                          child: ErrorScreen(
+                            errorMessage: '',
+                            onRetry: () =>
+                                unawaited(_webViewService!.reloadPage()),
+                          ),
+                        ),
+                    ]),
+                    child: WebViewWidget(
+                      controller: _webViewService!.controller!,
+                    ),
                   ),
                 ),
                 if (_adConfig.enabled && _currentIndex == 0)
