@@ -144,7 +144,8 @@ void main() {
     test('parses a save message', () {
       final request = parseRecapShareMessage(_message(type: 'save'));
       expect(request?.action, RecapShareAction.save);
-      expect(parseRecapShareMessage(_message())?.action, RecapShareAction.share);
+      expect(
+          parseRecapShareMessage(_message())?.action, RecapShareAction.share);
     });
 
     test('saves to photos with the file name and reports saved', () async {
@@ -184,6 +185,26 @@ void main() {
       );
       expect(result, RecapSaveResult.fellBackToShare);
       expect(shared, 1);
+    });
+
+    test('reports failed when the share sheet fallback also fails', () async {
+      final saver = _FakeSaver()..access = false;
+      final result = await handleRecapShareMessage(
+        _message(type: 'save'),
+        saver: saver,
+        share: (_) async => throw Exception('share failed'),
+      );
+      expect(result, RecapSaveResult.failed);
+    });
+
+    test('a failing share message reports nothing and does not throw',
+        () async {
+      final result = await handleRecapShareMessage(
+        _message(),
+        saver: _FakeSaver(),
+        share: (_) async => throw Exception('share failed'),
+      );
+      expect(result, isNull);
     });
 
     test('a share message opens the sheet and reports nothing', () async {

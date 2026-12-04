@@ -172,7 +172,11 @@ Future<RecapSaveResult?> handleRecapShareMessage(
   }
   final openShareSheet = share ?? _openShareSheet;
   if (request.action == RecapShareAction.share) {
-    await openShareSheet(request);
+    try {
+      await openShareSheet(request);
+    } catch (e) {
+      debugPrint('RecapShare: failed to share recap image: $e');
+    }
     return null;
   }
   try {
@@ -193,27 +197,24 @@ Future<RecapSaveResult?> handleRecapShareMessage(
   }
 }
 
-/// 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다. 실패는 로그만 남깁니다.
+/// 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다. 실패하면 예외를 던져,
+/// 사진 저장 대신 연 경우 웹에 'failed'를 알릴 수 있게 합니다.
 Future<void> _openShareSheet(RecapShareRequest request) async {
-  try {
-    final sep = Platform.pathSeparator;
-    final root = Directory('${Directory.systemTemp.path}$sep$_shareDirName');
-    await _deleteStaleShareDirs(root);
-    // 공유마다 폴더를 따로 만들어 웹이 준 파일 이름을 그대로 쓰면서도 겹치지 않게 합니다.
-    final dir =
-        Directory('${root.path}$sep${DateTime.now().microsecondsSinceEpoch}');
-    await dir.create(recursive: true);
-    final file = File('${dir.path}$sep${request.fileName}');
-    await file.writeAsBytes(request.bytes, flush: true);
+  final sep = Platform.pathSeparator;
+  final root = Directory('${Directory.systemTemp.path}$sep$_shareDirName');
+  await _deleteStaleShareDirs(root);
+  // 공유마다 폴더를 따로 만들어 웹이 준 파일 이름을 그대로 쓰면서도 겹치지 않게 합니다.
+  final dir =
+      Directory('${root.path}$sep${DateTime.now().microsecondsSinceEpoch}');
+  await dir.create(recursive: true);
+  final file = File('${dir.path}$sep${request.fileName}');
+  await file.writeAsBytes(request.bytes, flush: true);
 
-    await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'image/png')],
-      text: request.text,
-      sharePositionOrigin: _sharePositionOrigin(),
-    );
-  } catch (e) {
-    debugPrint('RecapShare: failed to share recap image: $e');
-  }
+  await Share.shareXFiles(
+    [XFile(file.path, mimeType: 'image/png')],
+    text: request.text,
+    sharePositionOrigin: _sharePositionOrigin(),
+  );
 }
 
 /// 이전 공유 때 남은 임시 파일을 지웁니다. 아직 열려 있을 수 있는 공유 시트의 파일은
