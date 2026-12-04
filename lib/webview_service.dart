@@ -13,6 +13,7 @@ import 'dart:io';
 import 'ads/admob_config.dart';
 import 'l10n/app_locale.dart';
 import 'recap/recap_share.dart';
+import 'webview_recovery.dart';
 
 class WebViewService {
   /// Web origin; development builds point it elsewhere with
@@ -30,6 +31,11 @@ class WebViewService {
   Function()? onFilePickRequested;
   Function()? onResetComplete;
   Function()? onAnalysisComplete;
+
+  /// 메인 페이지를 네트워크 문제로 못 불러왔는지. 화면이 다시 시도 버튼을 보여 줍니다.
+  final loadError = ValueNotifier<bool>(false);
+  bool _errorInThisLoad = false;
+  bool _recovering = false;
 
   Future<void> initializeWebView({
     Function()? onFilePickRequested,
@@ -65,7 +71,7 @@ class WebViewService {
             // 로딩 진행률 업데이트
           },
           onPageStarted: (String url) {
-            // 페이지 로딩 시작
+            _errorInThisLoad = false;
           },
           // The web switches language with client-side navigation
           // (pushState), which does not fire onPageFinished.
@@ -74,6 +80,8 @@ class WebViewService {
             if (url != null) _rememberWebLocale(url);
           },
           onPageFinished: (String url) async {
+            // Android는 로드가 실패해도 오류 페이지로 onPageFinished가 옵니다.
+            if (!_errorInThisLoad) loadError.value = false;
             _rememberWebLocale(url);
             // 페이지 로딩 완료 후 Flutter 식별자 재설정
             await controller?.runJavaScript(contextScript);
@@ -109,7 +117,21 @@ class WebViewService {
             return NavigationDecision.prevent;
           },
           onWebResourceError: (WebResourceError error) {
-            debugPrint('WebView error: ${error.description}');
+            debugPrint('WebView error: ${error.errorCode} ${error.errorType} ${error.description}');
+            switch (classifyWebError(
+              type: error.errorType,
+              code: error.errorCode,
+              isForMainFrame: error.isForMainFrame,
+              isIOS: Platform.isIOS,
+            )) {
+              case WebLoadProblem.processGone:
+                unawaited(reloadPage());
+              case WebLoadProblem.offline:
+                _errorInThisLoad = true;
+                loadError.value = true;
+              case null:
+                break;
+            }
           },
         ),
       )
@@ -294,6 +316,44 @@ class WebViewService {
     if (uri.host != Uri.parse(webOrigin).host) return;
     final webLocale = localeFromWebUrl(url);
     if (webLocale != store.value) unawaited(store.select(webLocale));
+  }
+
+  String get _homeUrl =>
+      webUrlFor(webOrigin, _localeStore?.value ?? fallbackLocale);
+
+  /// 지금 페이지를 다시 불러옵니다(우리 사이트가 아니면 첫 화면). 겹쳐 부르면 한 번만 합니다.
+  Future<void> reloadPage() async {
+    final c = controller;
+    if (c == null || _recovering) return;
+    _recovering = true;
+    try {
+      String? current;
+      try {
+        current = await c.currentUrl();
+      } catch (_) {}
+      await c.loadRequest(Uri.parse(
+        recoveryUrl(currentUrl: current, origin: webOrigin, homeUrl: _homeUrl),
+      ));
+    } catch (e) {
+      debugPrint('WebView reload failed: $e');
+    } finally {
+      _recovering = false;
+    }
+  }
+
+  /// 앱으로 돌아왔을 때: 못 불러온 상태였거나 페이지가 비어 있으면 다시 불러옵니다.
+  /// 살아 있는 페이지(분석 결과 등)는 건드리지 않습니다.
+  Future<void> recoverAfterResume() async {
+    final c = controller;
+    if (c == null) return;
+    if (loadError.value) return reloadPage();
+    Object? result;
+    try {
+      result = await c.runJavaScriptReturningResult(pageAliveScript);
+    } catch (e) {
+      debugPrint('WebView check failed: $e');
+    }
+    if (!isPageAlive(result)) await reloadPage();
   }
 
   /// Reopens the web app in [locale] unless the page is already in it (a

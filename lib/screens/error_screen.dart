@@ -50,18 +50,20 @@ class ErrorScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 16),
+              if (errorMessage.isNotEmpty) ...[
+                const SizedBox(height: 16),
 
-              // 에러 메시지
-              Text(
-                errorMessage,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey,
-                  height: 1.5,
+                // 에러 메시지
+                Text(
+                  errorMessage,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey,
+                    height: 1.5,
+                  ),
                 ),
-              ),
+              ],
 
               const SizedBox(height: 32),
 
