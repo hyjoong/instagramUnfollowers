@@ -233,6 +233,43 @@ void main() {
       expect(saver.saved, isEmpty);
     });
 
+    test('a story message opens the instagram story and skips the sheet',
+        () async {
+      final story = _FakeStorySharer(opens: true);
+      var shared = 0;
+      final result = await handleRecapShareMessage(
+        _message(type: 'story'),
+        saver: _FakeSaver(),
+        storySharer: story,
+        share: (_) async => shared++,
+      );
+      expect(result, isNull);
+      expect(story.images.single, _png);
+      expect(shared, 0);
+    });
+
+    test('a story message falls back to the share sheet', () async {
+      for (final story in [
+        _FakeStorySharer(opens: false),
+        _FakeStorySharer(opens: true, fails: true),
+      ]) {
+        var shared = 0;
+        final result = await handleRecapShareMessage(
+          _message(type: 'story'),
+          saver: _FakeSaver(),
+          storySharer: story,
+          share: (_) async => shared++,
+        );
+        expect(result, isNull);
+        expect(shared, 1);
+      }
+    });
+
+    test('the native story sharer does nothing without an app id', () async {
+      expect(await const NativeRecapStorySharer(appId: '').shareToStory(_png),
+          isFalse);
+    });
+
     test('the result script fires the event the web listens for', () {
       expect(
         recapSaveResultScript(RecapSaveResult.saved),
@@ -257,5 +294,20 @@ class _FakeSaver implements RecapPhotoSaver {
     if (fails) throw Exception('save failed');
     saved.add(name);
     bytes.add(data);
+  }
+}
+
+class _FakeStorySharer implements RecapStorySharer {
+  _FakeStorySharer({required this.opens, this.fails = false});
+
+  final bool opens;
+  final bool fails;
+  final images = <Uint8List>[];
+
+  @override
+  Future<bool> shareToStory(Uint8List png) async {
+    images.add(png);
+    if (fails) throw Exception('story failed');
+    return opens;
   }
 }

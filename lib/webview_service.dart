@@ -248,7 +248,11 @@ class WebViewService {
       host == 'itunes.apple.com' ||
       host == 'play.google.com';
 
-  static String appContextScript(String platform, String appVersion) {
+  static String appContextScript(
+    String platform,
+    String appVersion, {
+    bool recapStory = instagramAppId != '',
+  }) {
     final safePlatform = platform == 'ios' ? 'ios' : 'android';
     final validVersion =
         RegExp(r'^\d+(\.\d+){0,3}(\+[0-9A-Za-z.-]+)?$').hasMatch(appVersion) &&
@@ -258,6 +262,9 @@ class WebViewService {
       if (validVersion) 'appVersion': appVersion,
       // RecapShare가 type "save"(사진 앱에 바로 저장)를 받는다는 표시. 웹은 이게 있을 때만 save를 보냅니다.
       'recapSave': true,
+      // RecapShare가 type "story"(인스타 스토리 바로 열기)를 받는다는 표시. 빌드에 인스타그램용
+      // 앱 ID가 있을 때만 넣습니다. 인스타그램이 없는 기기에서는 앱이 공유 시트로 대신 엽니다.
+      if (recapStory) 'recapStory': true,
     };
     return 'window.trackFollowsContext = ${jsonEncode(context)};';
   }
