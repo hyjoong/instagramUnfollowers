@@ -14,6 +14,17 @@ void main() {
       );
     });
 
+    test('tells the web about instagram story sharing only when enabled', () {
+      expect(
+        WebViewService.appContextScript('ios', '1.3.3+51', recapStory: true),
+        'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.3+51","recapSave":true,"recapStory":true};',
+      );
+      expect(
+        WebViewService.appContextScript('ios', '1.3.3+51', recapStory: false),
+        'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.3+51","recapSave":true};',
+      );
+    });
+
     test('drops a missing or malformed version but keeps the platform', () {
       expect(
         WebViewService.appContextScript('android', ''),
