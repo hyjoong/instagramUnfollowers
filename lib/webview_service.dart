@@ -12,6 +12,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'dart:io';
 import 'ads/admob_config.dart';
 import 'l10n/app_locale.dart';
+import 'recap/recap_haptic.dart';
 import 'recap/recap_share.dart';
 import 'webview_recovery.dart';
 
@@ -26,6 +27,7 @@ class WebViewService {
   WebViewController? controller;
   AppLocaleStore? _localeStore;
   final FileHandler fileHandler = FileHandler();
+  final RecapHapticHandler _recapHaptic = RecapHapticHandler();
   late FlutterLocalNotificationsPlugin notificationsPlugin;
   final bool _isWebViewReady = false;
   Function()? onFilePickRequested;
@@ -177,6 +179,13 @@ class WebViewService {
                       debugPrint('RecapShare: result not delivered: $e'));
             }
           }());
+        },
+      )
+      ..addJavaScriptChannel(
+        recapHapticChannelName,
+        onMessageReceived: (JavaScriptMessage message) {
+          // 연말 결산에서 장을 넘길 때 짧게 진동합니다.
+          unawaited(_recapHaptic.handle(message.message));
         },
       );
 
