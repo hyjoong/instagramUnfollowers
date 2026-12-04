@@ -34,11 +34,13 @@ void main() {
     });
   });
 
-  test('isPageAlive accepts quoted or plain ok only', () {
-    expect(isPageAlive('ok'), isTrue);
-    expect(isPageAlive('"ok"'), isTrue);
-    expect(isPageAlive('blank'), isFalse);
-    expect(isPageAlive(null), isFalse);
+  test('isPageBlank is true only for an explicit blank answer', () {
+    expect(isPageBlank('blank'), isTrue);
+    expect(isPageBlank('"blank"'), isTrue);
+    expect(isPageBlank('ok'), isFalse);
+    expect(isPageBlank('"ok"'), isFalse);
+    expect(isPageBlank(null), isFalse);
+    expect(isPageBlank(''), isFalse);
   });
 
   group('recoveryUrl', () {

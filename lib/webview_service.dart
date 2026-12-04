@@ -341,19 +341,19 @@ class WebViewService {
     }
   }
 
-  /// 앱으로 돌아왔을 때: 못 불러온 상태였거나 페이지가 비어 있으면 다시 불러옵니다.
-  /// 살아 있는 페이지(분석 결과 등)는 건드리지 않습니다.
+  /// 앱으로 돌아왔을 때: 못 불러온 상태였거나 페이지가 확실히 비어 있으면 다시 불러옵니다.
+  /// 확인 스크립트가 실패하면 건드리지 않습니다(보던 결과를 잃지 않게). 프로세스 종료는
+  /// onWebResourceError가 따로 처리합니다.
   Future<void> recoverAfterResume() async {
     final c = controller;
     if (c == null) return;
     if (loadError.value) return reloadPage();
-    Object? result;
     try {
-      result = await c.runJavaScriptReturningResult(pageAliveScript);
+      final result = await c.runJavaScriptReturningResult(pageAliveScript);
+      if (isPageBlank(result)) await reloadPage();
     } catch (e) {
       debugPrint('WebView check failed: $e');
     }
-    if (!isPageAlive(result)) await reloadPage();
   }
 
   /// Reopens the web app in [locale] unless the page is already in it (a

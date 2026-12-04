@@ -58,9 +58,10 @@ WebLoadProblem? classifyWebError({
 const pageAliveScript =
     "(document.body && document.body.childElementCount > 0 && location.href !== 'about:blank') ? 'ok' : 'blank'";
 
-/// [pageAliveScript]의 결과(플랫폼에 따라 따옴표가 붙기도 함)가 살아 있는 페이지인지.
-bool isPageAlive(Object? result) =>
-    result != null && result.toString().replaceAll('"', '') == 'ok';
+/// [pageAliveScript]가 빈 페이지라고 답했는지(플랫폼에 따라 따옴표가 붙기도 함).
+/// 결과가 없거나 알 수 없으면 false: 확실할 때만 다시 불러옵니다.
+bool isPageBlank(Object? result) =>
+    result != null && result.toString().replaceAll('"', '') == 'blank';
 
 /// 다시 불러올 주소. 지금 주소가 우리 사이트면 그대로, 아니면(빈 페이지·외부) 첫 화면으로.
 String recoveryUrl({
