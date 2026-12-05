@@ -22,10 +22,14 @@ const _defaultFileName = 'trackfollows-recap.png';
 const _pngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 const _shareDirName = 'trackfollows_recap_share';
 
-/// 인스타그램 스토리 공유에 쓰는 Meta(페이스북) 앱 ID. 빌드할 때
-/// `--dart-define=INSTAGRAM_APP_ID=...`로 넣습니다. 비어 있으면 스토리 바로 열기를 끄고
-/// 웹에도 알리지 않아, 지금처럼 공유 시트로 엽니다.
-const instagramAppId = String.fromEnvironment('INSTAGRAM_APP_ID');
+/// 인스타그램 스토리 공유에 쓰는 Meta(페이스북) 앱 ID(developers.facebook.com의 'unfollow' 앱).
+/// 앱 안에 그대로 들어가는 공개 값이라 기본값으로 둡니다. 빌드할 때
+/// `--dart-define=INSTAGRAM_APP_ID=...`로 바꿀 수 있고, 빈 값을 주면 스토리 바로 열기를 끄고
+/// 웹에도 알리지 않아 공유 시트로 엽니다.
+const instagramAppId = String.fromEnvironment(
+  'INSTAGRAM_APP_ID',
+  defaultValue: '997823002217607',
+);
 
 /// 웹이 원하는 동작. share: 공유 시트, save: 사진 앱에 바로 저장,
 /// story: 인스타그램 스토리 편집 화면을 바로 엶(안 되면 공유 시트).
