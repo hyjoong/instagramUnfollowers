@@ -451,14 +451,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Sonuçlarınızdan gizlediğiniz hesaplar. Devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesapları gizlemek onları takip etmeyenler listesinden ve geçmiş karşılaştırmalarından çıkarır. Tekrar gösterdiğinizde hemen geri gelir.';
+      'Sonuçlarınızdan gizlediğiniz hesaplar. Gizlenen hesaplar takip etmeyenler, hayranlar ve karşılıklı takip listelerinde görünmez. Devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesaplar geçmiş karşılaştırmalarında da görünmez; ancak \'Sadece listeden çıkar\' ile gizlediğiniz bir hesap sizi takipten çıkarsa orada yeniden görünür. Tekrar gösterdiğinizde hemen geri gelir.';
 
   @override
   String get hiddenEmpty => 'Gizlenen hesap yok';
 
   @override
   String get hiddenEmptyBody =>
-      'Takip etmeyenler listesinde veya bir geçmiş karşılaştırmasında gizlediğiniz hesaplar burada görünür.';
+      'Takip etmeyenler, hayranlar veya karşılıklı takip listesinde ya da bir geçmiş karşılaştırmasında gizlediğiniz hesaplar burada görünür.';
 
   @override
   String get hiddenHide => 'Gizle';
@@ -508,6 +508,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count gizlenen hesap hariç';
   }
+
+  @override
+  String get hiddenBadge => 'Gizli';
 
   @override
   String get faqTitle => 'Sık Sorulan Sorular';

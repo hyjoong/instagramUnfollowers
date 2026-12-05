@@ -87,5 +87,15 @@ void main() {
       expect(store.entries('instagram').first.reason, HideReason.other);
       expect(store.count, 2);
     });
+
+    test("leaves out of comparisons all but accounts hidden with 'just remove' before the newer record", () async {
+      final store = HiddenAccountsStore();
+      await store.hide('instagram', 'gone', HideReason.inactive, now: DateTime(2026, 12, 3));
+      await store.hide('instagram', 'old.friend', HideReason.other, now: DateTime(2026, 12, 3));
+      await store.hide('instagram', 'just.now', HideReason.other, now: DateTime(2026, 12, 20));
+      expect(store.notUnfollowNames('instagram', newer: DateTime(2026, 12, 15)), {'gone', 'just.now'});
+      expect(store.notUnfollowNames('instagram', newer: DateTime(2026, 12, 3)), {'gone', 'old.friend', 'just.now'});
+      expect(store.notUnfollowNames('instagram'), store.names('instagram'));
+    });
   });
 }

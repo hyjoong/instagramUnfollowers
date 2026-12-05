@@ -453,14 +453,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'नतीजों से आपने जो अकाउंट छिपाए हैं। निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके अकाउंट छिपाने से वे अनफ़ॉलोअर सूची और इतिहास तुलना में नहीं दिखते। फिर दिखाने पर तुरंत वापस आ जाते हैं।';
+      'नतीजों से आपने जो अकाउंट छिपाए हैं। छिपाए गए अकाउंट अनफ़ॉलोअर, फ़ैन और म्यूचुअल सूची में नहीं दिखते। निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके अकाउंट इतिहास तुलना में भी नहीं दिखते, लेकिन \'बस सूची से हटाएँ\' से छिपाया गया अकाउंट आपको अनफ़ॉलो करने पर वहाँ फिर दिखेगा। फिर दिखाने पर तुरंत वापस आ जाते हैं।';
 
   @override
   String get hiddenEmpty => 'कोई छिपा अकाउंट नहीं';
 
   @override
   String get hiddenEmptyBody =>
-      'अनफ़ॉलोअर सूची या इतिहास तुलना में आप जो अकाउंट छिपाएँगे, वे यहाँ दिखेंगे।';
+      'अनफ़ॉलोअर, फ़ैन या म्यूचुअल सूची या इतिहास तुलना में आप जो अकाउंट छिपाएँगे, वे यहाँ दिखेंगे।';
 
   @override
   String get hiddenHide => 'छिपाएँ';
@@ -510,6 +510,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count छिपे अकाउंट शामिल नहीं';
   }
+
+  @override
+  String get hiddenBadge => 'छिपा हुआ';
 
   @override
   String get faqTitle => 'अक्सर पूछे जाने वाले प्रश्न';

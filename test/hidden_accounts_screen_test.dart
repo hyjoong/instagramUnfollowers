@@ -64,6 +64,7 @@ void main() {
     expect(find.text('@gone.user'), findsNothing);
     expect(find.text('숨긴 계정 1개 제외'), findsOneWidget);
 
+    // 비교를 보고 그 자리에서 '그냥 빼기'로 숨기면 빠집니다.
     await tester.tap(find.byTooltip('숨기기'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('그냥 목록에서 빼기'));
@@ -71,5 +72,25 @@ void main() {
     expect(find.text('@left.me'), findsNothing);
     expect(find.text('숨긴 계정 2개 제외'), findsOneWidget);
     expect(store.entries('instagram').first.reason, HideReason.other);
+  });
+
+  testWidgets("comparison shows again an account hidden with 'just remove' before it unfollowed", (tester) async {
+    final store = HiddenAccountsStore();
+    // 11월 20일에 맞팔 목록에서 '그냥 빼기'로 숨겼는데, 12월 1일 기록에서 나를 언팔했습니다.
+    await store.hide('instagram', 'old.friend', HideReason.other, now: DateTime(2026, 11, 20));
+    final diff = HistoryDiff(
+      older: _snap('1', DateTime(2026, 11, 1), {'a', 'old.friend'}),
+      newer: _snap('2', DateTime(2026, 12, 1), {'a'}),
+      lostFollowers: const ['old.friend'],
+      newFollowers: const [],
+      renamed: const [],
+    );
+    await tester.pumpWidget(_app(HistoryCompareScreen(diff: diff, hiddenStore: store)));
+    await tester.pumpAndSettle();
+
+    expect(find.text('@old.friend'), findsOneWidget);
+    expect(find.text('숨긴 계정'), findsOneWidget);
+    expect(find.byTooltip('숨기기'), findsNothing);
+    expect(find.textContaining('제외'), findsNothing);
   });
 }

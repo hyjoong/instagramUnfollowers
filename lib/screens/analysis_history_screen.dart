@@ -519,10 +519,10 @@ ${l10n.historyShareFooter}
       return Text(_l10n.historyFirstRecord,
           style: const TextStyle(fontSize: 12, color: Colors.grey));
     }
-    // 숨긴 계정(비활성화·탈퇴, 아이디 변경 등)은 언팔 수에서 뺍니다. 비교 화면과 같은 기준입니다.
-    final hiddenNames = _hidden.names('instagram');
+    // 언팔이 아닌 숨긴 계정(비활성화·탈퇴, 아이디 변경)은 언팔 수에서 뺍니다. 비교 화면과 같은 기준입니다.
+    final excluded = _hidden.notUnfollowNames('instagram', newer: diff.newer.date);
     final lost = diff.lostFollowers
-        .where((name) => !hiddenNames.contains(name.toLowerCase()))
+        .where((name) => !excluded.contains(name.toLowerCase()))
         .length;
     final gained = diff.newFollowers.length;
     final noChange = lost == 0 && gained == 0 && diff.renamed.isEmpty;

@@ -454,14 +454,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Các tài khoản bạn đã ẩn khỏi kết quả. Ẩn tài khoản đã vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng sẽ giúp chúng không xuất hiện trong danh sách không theo dõi lại và khi so sánh lịch sử. Hiện lại thì tài khoản quay về ngay.';
+      'Các tài khoản bạn đã ẩn khỏi kết quả. Tài khoản đã ẩn không xuất hiện trong danh sách không theo dõi lại, người hâm mộ và theo dõi lẫn nhau. Tài khoản đã vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng cũng không xuất hiện khi so sánh lịch sử, nhưng tài khoản bạn ẩn bằng \'Chỉ bỏ khỏi danh sách\' sẽ hiện lại ở đó nếu họ bỏ theo dõi bạn. Hiện lại thì tài khoản quay về ngay.';
 
   @override
   String get hiddenEmpty => 'Không có tài khoản đã ẩn';
 
   @override
   String get hiddenEmptyBody =>
-      'Tài khoản bạn ẩn khỏi danh sách không theo dõi lại hoặc khi so sánh lịch sử sẽ hiện ở đây.';
+      'Tài khoản bạn ẩn khỏi danh sách không theo dõi lại, người hâm mộ, theo dõi lẫn nhau hoặc khi so sánh lịch sử sẽ hiện ở đây.';
 
   @override
   String get hiddenHide => 'Ẩn';
@@ -511,6 +511,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String hiddenExcluded(String count) {
     return 'Không tính $count tài khoản đã ẩn';
   }
+
+  @override
+  String get hiddenBadge => 'Đã ẩn';
 
   @override
   String get faqTitle => 'Câu Hỏi Thường Gặp';

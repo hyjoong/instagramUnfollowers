@@ -450,14 +450,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Accounts you hid from your results. Hiding deactivated, deleted, or renamed accounts keeps them out of your unfollower list and history comparisons. Show one again and it comes right back.';
+      'Accounts you hid from your results. Hidden accounts stay out of your unfollower, fan, and mutual lists. Deactivated, deleted, or renamed accounts also stay out of history comparisons, but an account you hid with \'Just remove from list\' shows up there again if it unfollows you. Show one again and it comes right back.';
 
   @override
   String get hiddenEmpty => 'No hidden accounts';
 
   @override
   String get hiddenEmptyBody =>
-      'Accounts you hide from the unfollower list or a history comparison will show up here.';
+      'Accounts you hide from the unfollower, fan, or mutual list or a history comparison will show up here.';
 
   @override
   String get hiddenHide => 'Hide';
@@ -507,6 +507,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count hidden excluded';
   }
+
+  @override
+  String get hiddenBadge => 'Hidden';
 
   @override
   String get faqTitle => 'Frequently Asked Questions';

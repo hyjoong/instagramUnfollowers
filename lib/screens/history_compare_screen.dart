@@ -68,10 +68,12 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // 언팔이 아닌 계정만 빼고, '그냥 빼기'로 숨긴 계정은 '숨긴 계정' 표시를 달아 보여 줍니다.
+    final excluded = _hidden.notUnfollowNames('instagram', newer: diff.newer.date);
     final hiddenNames = _hidden.names('instagram');
     final lost = [
       for (final name in diff.lostFollowers)
-        if (!hiddenNames.contains(name.toLowerCase())) name,
+        if (!excluded.contains(name.toLowerCase())) name,
     ];
     final hiddenLost = diff.lostFollowers.length - lost.length;
     final usesAnalysisDate =
@@ -118,6 +120,8 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
             note: hiddenLost > 0 ? l10n.hiddenExcluded('$hiddenLost') : null,
             onHide: _hide,
             hideLabel: l10n.hiddenHide,
+            hiddenNames: hiddenNames,
+            hiddenBadge: l10n.hiddenBadge,
           ),
           _Section(
             icon: Icons.person_add_alt_outlined,
@@ -221,7 +225,13 @@ class _Section extends StatelessWidget {
     this.note,
     this.onHide,
     this.hideLabel,
+    this.hiddenNames = const {},
+    this.hiddenBadge,
   });
+
+  /// 이미 숨긴 계정('그냥 빼기'). 숨기기 버튼 대신 '숨긴 계정' 표시를 답니다.
+  final Set<String> hiddenNames;
+  final String? hiddenBadge;
 
   /// 목록 위에 붙이는 짧은 안내(숨긴 계정 N개 제외)
   final String? note;
@@ -272,12 +282,24 @@ class _Section extends StatelessWidget {
                     trailing: onHide == null
                         ? const Icon(Icons.open_in_new, size: 18, color: _pink)
                         : Row(mainAxisSize: MainAxisSize.min, children: [
-                            IconButton(
-                              tooltip: hideLabel,
-                              icon: const Icon(Icons.visibility_off_outlined,
-                                  size: 20, color: Colors.grey),
-                              onPressed: () => onHide!(names[i]),
-                            ),
+                            if (hiddenNames.contains(names[i].toLowerCase()))
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 8),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(hiddenBadge ?? '',
+                                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                              )
+                            else
+                              IconButton(
+                                tooltip: hideLabel,
+                                icon: const Icon(Icons.visibility_off_outlined,
+                                    size: 20, color: Colors.grey),
+                                onPressed: () => onHide!(names[i]),
+                              ),
                             const Icon(Icons.open_in_new, size: 18, color: _pink),
                           ]),
                     onTap: () => launchUrl(

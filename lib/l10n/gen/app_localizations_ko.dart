@@ -435,14 +435,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      '분석 결과에서 숨긴 계정이에요. 비활성화·탈퇴했거나 아이디를 바꾼 계정을 숨겨 두면 언팔로워 목록과 기록 비교에서 빠져요. 다시 보이게 하면 바로 목록에 돌아와요.';
+      '분석 결과에서 숨긴 계정이에요. 숨긴 계정은 언팔로워·팬·맞팔 목록에서 빠져요. 비활성화·탈퇴했거나 아이디를 바꾼 계정은 기록 비교에서도 빠지고, \'그냥 목록에서 빼기\'로 숨긴 계정은 나를 언팔하면 기록 비교에 다시 보여요. 다시 보이게 하면 바로 목록에 돌아와요.';
 
   @override
   String get hiddenEmpty => '숨긴 계정이 없어요';
 
   @override
   String get hiddenEmptyBody =>
-      '분석 결과의 언팔로워 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.';
+      '분석 결과의 언팔로워·팬·맞팔 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.';
 
   @override
   String get hiddenHide => '숨기기';
@@ -492,6 +492,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '숨긴 계정 $count개 제외';
   }
+
+  @override
+  String get hiddenBadge => '숨긴 계정';
 
   @override
   String get faqTitle => '자주 묻는 질문';

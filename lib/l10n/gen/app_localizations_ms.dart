@@ -454,14 +454,14 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Akaun yang anda sembunyikan daripada hasil. Menyembunyikan akaun yang dinyahaktifkan, dipadam atau menukar nama pengguna menjadikannya tidak muncul dalam senarai unfollower dan perbandingan sejarah. Paparkan semula dan ia kembali serta-merta.';
+      'Akaun yang anda sembunyikan daripada hasil. Akaun yang disembunyikan tidak muncul dalam senarai unfollower, peminat dan saling ikut. Akaun yang dinyahaktifkan, dipadam atau menukar nama pengguna juga tidak muncul dalam perbandingan sejarah, tetapi akaun yang anda sembunyikan dengan \'Buang dari senarai sahaja\' muncul semula di sana jika ia berhenti mengikut anda. Paparkan semula dan ia kembali serta-merta.';
 
   @override
   String get hiddenEmpty => 'Tiada akaun tersembunyi';
 
   @override
   String get hiddenEmptyBody =>
-      'Akaun yang anda sembunyikan daripada senarai unfollower atau perbandingan sejarah akan muncul di sini.';
+      'Akaun yang anda sembunyikan daripada senarai unfollower, peminat atau saling ikut, atau perbandingan sejarah akan muncul di sini.';
 
   @override
   String get hiddenHide => 'Sembunyikan';
@@ -511,6 +511,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count tersembunyi dikecualikan';
   }
+
+  @override
+  String get hiddenBadge => 'Disembunyikan';
 
   @override
   String get faqTitle => 'Soalan Lazim';

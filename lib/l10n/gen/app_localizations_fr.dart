@@ -460,14 +460,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Comptes que vous avez masqués dans vos résultats. Masquer les comptes désactivés, supprimés ou renommés les exclut de votre liste d’unfollowers et des comparaisons d’historique. Réaffichez-en un et il revient aussitôt.';
+      'Comptes que vous avez masqués dans vos résultats. Les comptes masqués n’apparaissent plus dans vos listes d’unfollowers, de fans et d’abonnements mutuels. Les comptes désactivés, supprimés ou renommés sont aussi exclus des comparaisons d’historique, mais un compte masqué avec « Simplement retirer de la liste » y réapparaît s’il se désabonne de vous. Réaffichez-en un et il revient aussitôt.';
 
   @override
   String get hiddenEmpty => 'Aucun compte masqué';
 
   @override
   String get hiddenEmptyBody =>
-      'Les comptes que vous masquez dans la liste d’unfollowers ou une comparaison d’historique apparaîtront ici.';
+      'Les comptes que vous masquez dans la liste d’unfollowers, de fans ou de mutuels, ou dans une comparaison d’historique, apparaîtront ici.';
 
   @override
   String get hiddenHide => 'Masquer';
@@ -517,6 +517,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count masqués exclus';
   }
+
+  @override
+  String get hiddenBadge => 'Masqué';
 
   @override
   String get faqTitle => 'Questions Fréquentes';

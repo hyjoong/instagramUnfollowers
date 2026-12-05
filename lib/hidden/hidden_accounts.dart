@@ -76,6 +76,10 @@ Map<String, Object> hiddenAccountsToJson(Map<String, List<HiddenEntry>> data) =>
     };
 
 /// 숨긴 계정 저장소. 앱 화면들이 같은 목록을 보도록 하나만 씁니다.
+/// 기기 시간대 기준 YYYY-MM-DD (웹과 같은 형식)
+String _day(DateTime day) =>
+    '${day.year}-${'${day.month}'.padLeft(2, '0')}-${'${day.day}'.padLeft(2, '0')}';
+
 class HiddenAccountsStore extends ChangeNotifier {
   HiddenAccountsStore({Future<SharedPreferences> Function()? prefs})
       : _prefs = prefs ?? SharedPreferences.getInstance;
@@ -96,6 +100,23 @@ class HiddenAccountsStore extends ChangeNotifier {
   List<HiddenEntry> entries(String network) => _data?[network] ?? const [];
 
   Set<String> names(String network) => {for (final e in entries(network)) e.username};
+
+  /// 기록 비교의 '나를 언팔한 사람'에서 뺄 계정입니다. 언팔이 아닌 계정(비활성화·탈퇴, 아이디 변경)은 뺍니다.
+  /// '그냥 빼기'로 숨긴 계정은 그 비교의 최신 기록 날([newer]) 전에 숨겼다면 다시 보여 줍니다.
+  /// 맞팔·팬 목록에서 숨긴 뒤에 나를 언팔한 경우라서, 놓치지 않게 하려는 것입니다.
+  /// 비교를 보고 그 자리에서 숨긴 계정(최신 기록 날 이후에 숨김)은 그대로 뺍니다.
+  /// 이유를 모르는 옛 기록은 예전처럼 뺍니다. 웹 lib/hidden-accounts.ts의 notUnfollowNameSet과 같습니다.
+  Set<String> notUnfollowNames(String network, {DateTime? newer}) {
+    final newerDay = newer == null ? null : _day(newer);
+    return {
+      for (final e in entries(network))
+        if (e.reason != HideReason.other ||
+            newerDay == null ||
+            e.hiddenAt == null ||
+            e.hiddenAt!.compareTo(newerDay) >= 0)
+          e.username,
+    };
+  }
 
   int get count => hiddenNetworks.fold(0, (sum, n) => sum + entries(n).length);
 
@@ -142,7 +163,7 @@ class HiddenAccountsStore extends ChangeNotifier {
     final entry = HiddenEntry(
       username: name,
       reason: reason,
-      hiddenAt: '${day.year}-${'${day.month}'.padLeft(2, '0')}-${'${day.day}'.padLeft(2, '0')}',
+      hiddenAt: _day(day),
     );
     final next = {
       for (final n in hiddenNetworks) n: [...entries(n)],

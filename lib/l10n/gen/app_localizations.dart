@@ -913,7 +913,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenIntro.
   ///
   /// In ko, this message translates to:
-  /// **'분석 결과에서 숨긴 계정이에요. 비활성화·탈퇴했거나 아이디를 바꾼 계정을 숨겨 두면 언팔로워 목록과 기록 비교에서 빠져요. 다시 보이게 하면 바로 목록에 돌아와요.'**
+  /// **'분석 결과에서 숨긴 계정이에요. 숨긴 계정은 언팔로워·팬·맞팔 목록에서 빠져요. 비활성화·탈퇴했거나 아이디를 바꾼 계정은 기록 비교에서도 빠지고, \'그냥 목록에서 빼기\'로 숨긴 계정은 나를 언팔하면 기록 비교에 다시 보여요. 다시 보이게 하면 바로 목록에 돌아와요.'**
   String get hiddenIntro;
 
   /// No description provided for @hiddenEmpty.
@@ -925,7 +925,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenEmptyBody.
   ///
   /// In ko, this message translates to:
-  /// **'분석 결과의 언팔로워 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.'**
+  /// **'분석 결과의 언팔로워·팬·맞팔 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.'**
   String get hiddenEmptyBody;
 
   /// No description provided for @hiddenHide.
@@ -1005,6 +1005,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'숨긴 계정 {count}개 제외'**
   String hiddenExcluded(String count);
+
+  /// No description provided for @hiddenBadge.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정'**
+  String get hiddenBadge;
 
   /// No description provided for @faqTitle.
   ///

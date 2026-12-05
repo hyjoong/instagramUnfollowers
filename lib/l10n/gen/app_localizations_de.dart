@@ -460,14 +460,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Konten, die Sie in Ihren Ergebnissen ausgeblendet haben. Ausgeblendete deaktivierte, gelöschte oder umbenannte Konten fehlen in der Unfollower-Liste und in Verlaufsvergleichen. Zeigen Sie eines wieder an, ist es sofort zurück.';
+      'Konten, die Sie in Ihren Ergebnissen ausgeblendet haben. Ausgeblendete Konten fehlen in den Listen für Unfollower, Fans und gegenseitige Follower. Deaktivierte, gelöschte oder umbenannte Konten fehlen auch in Verlaufsvergleichen. Ein Konto, das Sie mit „Nur aus der Liste entfernen“ ausgeblendet haben, erscheint dort aber wieder, wenn es Ihnen entfolgt. Zeigen Sie eines wieder an, ist es sofort zurück.';
 
   @override
   String get hiddenEmpty => 'Keine ausgeblendeten Konten';
 
   @override
   String get hiddenEmptyBody =>
-      'Konten, die Sie in der Unfollower-Liste oder einem Verlaufsvergleich ausblenden, erscheinen hier.';
+      'Konten, die Sie in der Unfollower-, Fan- oder Gegenseitig-Liste oder einem Verlaufsvergleich ausblenden, erscheinen hier.';
 
   @override
   String get hiddenHide => 'Ausblenden';
@@ -517,6 +517,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count ausgeblendete nicht gezählt';
   }
+
+  @override
+  String get hiddenBadge => 'Ausgeblendet';
 
   @override
   String get faqTitle => 'Häufig gestellte Fragen';

@@ -454,14 +454,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Akun yang kamu sembunyikan dari hasil. Menyembunyikan akun yang dinonaktifkan, dihapus, atau ganti nama pengguna membuatnya tidak muncul di daftar unfollower dan perbandingan riwayat. Tampilkan lagi dan akun langsung kembali.';
+      'Akun yang kamu sembunyikan dari hasil. Akun yang disembunyikan tidak muncul di daftar unfollower, penggemar, dan saling ikuti. Akun yang dinonaktifkan, dihapus, atau ganti nama pengguna juga tidak muncul di perbandingan riwayat, tetapi akun yang kamu sembunyikan dengan \'Hapus dari daftar saja\' muncul lagi di sana jika berhenti mengikutimu. Tampilkan lagi dan akun langsung kembali.';
 
   @override
   String get hiddenEmpty => 'Tidak ada akun tersembunyi';
 
   @override
   String get hiddenEmptyBody =>
-      'Akun yang kamu sembunyikan dari daftar unfollower atau perbandingan riwayat akan muncul di sini.';
+      'Akun yang kamu sembunyikan dari daftar unfollower, penggemar, atau saling ikuti, atau dari perbandingan riwayat akan muncul di sini.';
 
   @override
   String get hiddenHide => 'Sembunyikan';
@@ -511,6 +511,9 @@ class AppLocalizationsId extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count tersembunyi tidak dihitung';
   }
+
+  @override
+  String get hiddenBadge => 'Disembunyikan';
 
   @override
   String get faqTitle => 'Pertanyaan Umum';

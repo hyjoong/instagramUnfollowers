@@ -454,14 +454,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Contas que você ocultou dos resultados. Ocultar contas desativadas, excluídas ou que mudaram de nome de usuário as deixa fora da lista de unfollowers e das comparações do histórico. Mostre uma de novo e ela volta na hora.';
+      'Contas que você ocultou dos resultados. Contas ocultas ficam fora das listas de unfollowers, fãs e seguidores mútuos. Contas desativadas, excluídas ou que mudaram de nome de usuário também ficam fora das comparações do histórico, mas uma conta que você ocultou com \'Só tirar da lista\' volta a aparecer ali se deixar de seguir você. Mostre uma de novo e ela volta na hora.';
 
   @override
   String get hiddenEmpty => 'Nenhuma conta oculta';
 
   @override
   String get hiddenEmptyBody =>
-      'As contas que você ocultar na lista de unfollowers ou numa comparação do histórico aparecerão aqui.';
+      'As contas que você ocultar na lista de unfollowers, fãs ou mútuos, ou numa comparação do histórico, aparecerão aqui.';
 
   @override
   String get hiddenHide => 'Ocultar';
@@ -511,6 +511,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '$count ocultas excluídas';
   }
+
+  @override
+  String get hiddenBadge => 'Oculta';
 
   @override
   String get faqTitle => 'Perguntas Frequentes';

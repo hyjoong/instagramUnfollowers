@@ -435,13 +435,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      '分析結果で非表示にしたアカウントです。利用停止・削除されたアカウントやユーザーネームを変更したアカウントを非表示にすると、アンフォロワー一覧や記録の比較から除外されます。再表示するとすぐに一覧に戻ります。';
+      '分析結果で非表示にしたアカウントです。非表示にしたアカウントはアンフォロワー・ファン・相互フォローの一覧から除外されます。利用停止・削除されたアカウントやユーザーネームを変更したアカウントは記録の比較からも除外され、「リストから外すだけ」で非表示にしたアカウントはフォローを外されると記録の比較に再び表示されます。再表示するとすぐに一覧に戻ります。';
 
   @override
   String get hiddenEmpty => '非表示のアカウントはありません';
 
   @override
-  String get hiddenEmptyBody => 'アンフォロワー一覧や記録の比較で「非表示」にしたアカウントがここに表示されます。';
+  String get hiddenEmptyBody =>
+      'アンフォロワー・ファン・相互フォローの一覧や記録の比較で「非表示」にしたアカウントがここに表示されます。';
 
   @override
   String get hiddenHide => '非表示';
@@ -491,6 +492,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String hiddenExcluded(String count) {
     return '非表示 $count件を除外';
   }
+
+  @override
+  String get hiddenBadge => '非表示中';
 
   @override
   String get faqTitle => 'よくある質問';
