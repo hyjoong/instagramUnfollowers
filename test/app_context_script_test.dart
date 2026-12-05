@@ -1,15 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:trackfollows/recap/recap_share.dart';
 import 'package:trackfollows/webview_service.dart';
 
 void main() {
   group('WebViewService.appContextScript', () {
     test('passes platform and version to the web', () {
       expect(
-        WebViewService.appContextScript('android', '1.3.1+46'),
+        WebViewService.appContextScript('android', '1.3.1+46', recapStory: false),
         'window.trackFollowsContext = {"platform":"android","appVersion":"1.3.1+46","recapSave":true};',
       );
       expect(
-        WebViewService.appContextScript('ios', '1.3.1+46'),
+        WebViewService.appContextScript('ios', '1.3.1+46', recapStory: false),
         'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.1+46","recapSave":true};',
       );
     });
@@ -25,13 +26,21 @@ void main() {
       );
     });
 
+    test('turns instagram story sharing on by default with the built-in app id', () {
+      expect(instagramAppId, isNotEmpty);
+      expect(
+        WebViewService.appContextScript('ios', '1.3.3+51'),
+        'window.trackFollowsContext = {"platform":"ios","appVersion":"1.3.3+51","recapSave":true,"recapStory":true};',
+      );
+    });
+
     test('drops a missing or malformed version but keeps the platform', () {
       expect(
-        WebViewService.appContextScript('android', ''),
+        WebViewService.appContextScript('android', '', recapStory: false),
         'window.trackFollowsContext = {"platform":"android","recapSave":true};',
       );
       expect(
-        WebViewService.appContextScript('android', "1.0'; alert(1)//"),
+        WebViewService.appContextScript('android', "1.0'; alert(1)//", recapStory: false),
         'window.trackFollowsContext = {"platform":"android","recapSave":true};',
       );
     });
