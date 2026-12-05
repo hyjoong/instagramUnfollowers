@@ -269,7 +269,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Listeden kaybolan hesaplardan bazıları takipten çıkmak yerine hesabını devre dışı bırakmış veya silmiş olabilir. Profile dokunarak kontrol et.';
+      'Listeden kaybolan hesaplardan bazıları takipten çıkmak yerine hesabını devre dışı bırakmış, silmiş veya kullanıcı adını değiştirmiş olabilir. Profile dokunarak kontrol et ve bu hesapları gizle.';
 
   @override
   String get compareNoChange => 'Değişim yok';
@@ -283,6 +283,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get compareLost => 'Takipten çıkan';
+
+  @override
+  String get compareVanishedTitle =>
+      'Kaybolan hesaplar (muhtemelen devre dışı veya silinmiş)';
+
+  @override
+  String get compareVanishedNote =>
+      'Bu karşılıklı hesaplar hem takipçilerinden hem de takip ettiklerinden kayboldu. Seni takipten çıkmaktan çok devre dışı bırakılmış ya da silinmiş olmaları daha olası, bu yüzden takipten çıkma sayılmadılar.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'Bunlardan $count tanesi takip etmediğin hesaplar; takipten çıkma mı yoksa devre dışı ya da silinmiş hesap mı olduğunu ayırt edemiyoruz. Kontrol etmek için profile dokun.';
+  }
 
   @override
   String get appSettingsTitle => 'Uygulama ayarları';
@@ -447,6 +460,72 @@ class AppLocalizationsTr extends AppLocalizations {
       'Analizden 2 hafta sonra yeni dosyayla tekrar kontrol etmeni hatırlatırız';
 
   @override
+  String get hiddenTitle => 'Gizlenen hesaplar';
+
+  @override
+  String get hiddenIntro =>
+      'Sonuçlarınızdan gizlediğiniz hesaplar. Gizlenen hesaplar takip etmeyenler, hayranlar ve karşılıklı takip listelerinde görünmez. Devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesaplar geçmiş karşılaştırmalarında da görünmez; ancak \'Sadece listeden çıkar\' ile gizlediğiniz bir hesap sizi takipten çıkarsa orada yeniden görünür. Tekrar gösterdiğinizde hemen geri gelir.';
+
+  @override
+  String get hiddenEmpty => 'Gizlenen hesap yok';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Takip etmeyenler, hayranlar veya karşılıklı takip listesinde ya da bir geçmiş karşılaştırmasında gizlediğiniz hesaplar burada görünür.';
+
+  @override
+  String get hiddenHide => 'Gizle';
+
+  @override
+  String get hiddenReasonTitle => 'Neden gizliyorsunuz?';
+
+  @override
+  String get hiddenReasonInactive => 'Devre dışı veya silinmiş';
+
+  @override
+  String get hiddenReasonRenamed => 'Kullanıcı adını değiştirmiş';
+
+  @override
+  String get hiddenReasonOther => 'Sadece listeden çıkar';
+
+  @override
+  String get hiddenReasonUnknown => 'Neden yok';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username gizlendi. Sonraki analizlerde de görünmeyecek.';
+  }
+
+  @override
+  String get hiddenUndo => 'Geri al';
+
+  @override
+  String get hiddenUnhide => 'Tekrar göster';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username yeniden gösteriliyor.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date tarihinde gizlendi';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Gizlenen hesaplar ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count gizlenen hesap hariç';
+  }
+
+  @override
+  String get hiddenBadge => 'Gizli';
+
+  @override
   String get faqTitle => 'Sık Sorulan Sorular';
 
   @override
@@ -491,7 +570,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Sonuçlar dışa aktarılan dosyalardaki listeleri yansıtır ve Instagram’daki güncel durumdan farklı olabilir. Dışa aktarım zamanı, seçilen tarih aralığı ve silinmiş veya devre dışı hesaplar listeleri ve sayıları etkileyebilir.\n\nDışa aktarırken Tüm zamanlar seçeneğini seçin ve tüm takipçi ve takip edilen dosyalarının dahil olduğunu kontrol edin. Yeni bir dışa aktarım bile güncel hesap durumuyla eşleşmeyi garanti etmez.';
+      'Sonuçlar dışa aktarılan dosyalardaki listeleri yansıtır ve Instagram’daki güncel durumdan farklı olabilir. Dışa aktarım zamanı, seçilen tarih aralığı ve devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesaplar listeleri ve sayıları etkileyebilir.\n\nDışa aktarırken Tüm zamanlar seçeneğini seçin ve tüm takipçi ve takip edilen dosyalarının dahil olduğunu kontrol edin. Yeni bir dışa aktarım bile güncel hesap durumuyla eşleşmeyi garanti etmez.';
 
   @override
   String get faqFileSelectErrorQuestion => 'ZIP dosyasını seçemiyorum';

@@ -14,6 +14,7 @@ import 'ads/admob_config.dart';
 import 'l10n/app_locale.dart';
 import 'recap/recap_haptic.dart';
 import 'recap/recap_share.dart';
+import 'hidden/hidden_accounts.dart';
 import 'webview_recovery.dart';
 
 class WebViewService {
@@ -59,10 +60,16 @@ class WebViewService {
       final info = await PackageInfo.fromPlatform();
       appVersion = '${info.version}+${info.buildNumber}';
     } catch (_) {}
-    final contextScript = appContextScript(
-      Platform.isIOS ? 'ios' : 'android',
-      appVersion,
-    );
+    final platform = Platform.isIOS ? 'ios' : 'android';
+    final hiddenStore = HiddenAccountsStore.instance;
+    // 앱 화면에서 숨긴 계정을 다시 보이게 하면, 열려 있는 웹 결과에도 바로 반영합니다.
+    hiddenStore.addListener(() {
+      final data = hiddenStore.data;
+      if (!hiddenStore.lastChangeFromApp || data == null) return;
+      controller
+          ?.runJavaScript(hiddenAccountsUpdateScript(hiddenAccountsToJson(data)))
+          .catchError((Object e) => debugPrint('HiddenAccounts: not delivered: $e'));
+    });
 
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -86,7 +93,13 @@ class WebViewService {
             if (!_errorInThisLoad) loadError.value = false;
             _rememberWebLocale(url);
             // 페이지 로딩 완료 후 Flutter 식별자 재설정
-            await controller?.runJavaScript(contextScript);
+            // 숨긴 계정은 앱 화면에서 바뀔 수 있어서 페이지를 열 때마다 새로 넣습니다.
+            final hidden = await hiddenStore.load();
+            await controller?.runJavaScript(appContextScript(
+              platform,
+              appVersion,
+              hiddenAccounts: hidden == null ? null : hiddenAccountsToJson(hidden),
+            ));
             await controller?.runJavaScript('''
               if (!window.isFlutterWebView) {
                 window.isFlutterWebView = true;
@@ -163,6 +176,13 @@ class WebViewService {
         onMessageReceived: (JavaScriptMessage message) {
           debugPrint('Reset complete');
           onResetComplete?.call();
+        },
+      )
+      ..addJavaScriptChannel(
+        hiddenAccountsChannelName,
+        onMessageReceived: (JavaScriptMessage message) {
+          // 웹에서 계정을 숨기거나 다시 보이게 하면 전체 목록을 보냅니다.
+          unawaited(hiddenStore.handleWebMessage(message.message));
         },
       )
       ..addJavaScriptChannel(
@@ -279,9 +299,20 @@ class WebViewService {
       host == 'itunes.apple.com' ||
       host == 'play.google.com';
 
+  static const hiddenAccountsChannelName = 'HiddenAccounts';
+
+  /// 웹이 숨긴 계정 목록을 다시 읽게 하는 이벤트 이름 (웹 lib/hidden-accounts.ts와 같음)
+  static const hiddenAccountsEvent = 'trackfollows:hidden-accounts';
+
+  /// 앱 화면에서 바뀐 숨긴 계정 목록을 열려 있는 웹 페이지에 넘깁니다.
+  static String hiddenAccountsUpdateScript(Map<String, Object> hiddenAccounts) =>
+      'if (window.trackFollowsContext) { window.trackFollowsContext.hiddenAccounts = ${jsonEncode(hiddenAccounts)}; } '
+      'window.dispatchEvent(new Event("$hiddenAccountsEvent"));';
+
   static String appContextScript(
     String platform,
     String appVersion, {
+    Map<String, Object>? hiddenAccounts,
     bool recapStory = instagramAppId != '',
   }) {
     final safePlatform = platform == 'ios' ? 'ios' : 'android';
@@ -296,8 +327,13 @@ class WebViewService {
       // RecapShare가 type "story"(인스타 스토리 바로 열기)를 받는다는 표시. 빌드에 인스타그램용
       // 앱 ID가 있을 때만 넣습니다. 인스타그램이 없는 기기에서는 앱이 공유 시트로 대신 엽니다.
       if (recapStory) 'recapStory': true,
+      // 숨긴 계정을 앱이 저장한다는 표시. 앱에 저장된 목록이 아직 없으면 웹이 웹뷰 저장소의 목록을 한 번 보냅니다.
+      'hiddenAccountsSync': true,
+      if (hiddenAccounts != null) 'hiddenAccounts': hiddenAccounts,
     };
-    return 'window.trackFollowsContext = ${jsonEncode(context)};';
+    // 웹은 이미 화면을 그린 뒤라서, 숨긴 계정 목록을 다시 읽으라고 알립니다.
+    return 'window.trackFollowsContext = ${jsonEncode(context)}; '
+        'window.dispatchEvent(new Event("$hiddenAccountsEvent"));';
   }
 
   /// `<input accept>` 값(".zip", "application/json" 등)을 파일 선택 창 확장자 목록으로 바꿉니다.

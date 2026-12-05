@@ -276,7 +276,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Unter den aus der Liste verschwundenen Konten können auch deaktivierte oder gelöschte Konten sein, die Ihnen nicht entfolgt sind. Tippen Sie auf das Profil, um das zu prüfen.';
+      'Unter den aus der Liste verschwundenen Konten können auch deaktivierte, gelöschte oder umbenannte Konten sein, die Ihnen nicht entfolgt sind. Tippen Sie auf das Profil, um das zu prüfen, und blenden Sie solche Konten aus.';
 
   @override
   String get compareNoChange => 'Keine Änderung';
@@ -290,6 +290,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get compareLost => 'Entfolgt';
+
+  @override
+  String get compareVanishedTitle =>
+      'Verschwundene Konten (wahrscheinlich deaktiviert oder gelöscht)';
+
+  @override
+  String get compareVanishedNote =>
+      'Diese gegenseitigen Konten sind sowohl aus deinen Followern als auch aus „Gefolgt“ verschwunden. Wahrscheinlich wurden sie eher deaktiviert oder gelöscht, als dass sie dir entfolgt sind – daher zählen sie nicht als Entfolgungen.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count davon sind Konten, denen du nicht gefolgt bist. Hier lässt sich ein Entfolgen nicht von einem deaktivierten oder gelöschten Konto unterscheiden. Tippe auf ein Profil, um es zu prüfen.';
+  }
 
   @override
   String get appSettingsTitle => 'App-Einstellungen';
@@ -456,6 +469,72 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erinnert Sie 2 Wochen nach der Analyse daran, mit einer neuen Datei erneut zu prüfen';
 
   @override
+  String get hiddenTitle => 'Ausgeblendete Konten';
+
+  @override
+  String get hiddenIntro =>
+      'Konten, die Sie in Ihren Ergebnissen ausgeblendet haben. Ausgeblendete Konten fehlen in den Listen für Unfollower, Fans und gegenseitige Follower. Deaktivierte, gelöschte oder umbenannte Konten fehlen auch in Verlaufsvergleichen. Ein Konto, das Sie mit „Nur aus der Liste entfernen“ ausgeblendet haben, erscheint dort aber wieder, wenn es Ihnen entfolgt. Zeigen Sie eines wieder an, ist es sofort zurück.';
+
+  @override
+  String get hiddenEmpty => 'Keine ausgeblendeten Konten';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Konten, die Sie in der Unfollower-, Fan- oder Gegenseitig-Liste oder einem Verlaufsvergleich ausblenden, erscheinen hier.';
+
+  @override
+  String get hiddenHide => 'Ausblenden';
+
+  @override
+  String get hiddenReasonTitle => 'Warum ausblenden?';
+
+  @override
+  String get hiddenReasonInactive => 'Deaktiviert oder gelöscht';
+
+  @override
+  String get hiddenReasonRenamed => 'Benutzername geändert';
+
+  @override
+  String get hiddenReasonOther => 'Nur aus der Liste entfernen';
+
+  @override
+  String get hiddenReasonUnknown => 'Kein Grund';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username ausgeblendet. Es bleibt auch bei künftigen Analysen ausgeblendet.';
+  }
+
+  @override
+  String get hiddenUndo => 'Rückgängig';
+
+  @override
+  String get hiddenUnhide => 'Wieder anzeigen';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username wird wieder angezeigt.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ausgeblendet am $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Ausgeblendete Konten ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count ausgeblendete nicht gezählt';
+  }
+
+  @override
+  String get hiddenBadge => 'Ausgeblendet';
+
+  @override
   String get faqTitle => 'Häufig gestellte Fragen';
 
   @override
@@ -501,7 +580,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Die Ergebnisse entsprechen den Listen im Export und können vom aktuellen Stand auf Instagram abweichen. Exportzeitpunkt, gewählter Zeitraum sowie gelöschte oder deaktivierte Konten können Listen und Anzahlen beeinflussen.\n\nWählen Sie beim Export den gesamten Zeitraum und prüfen Sie, ob alle Follower- und Gefolgt-Dateien enthalten sind. Auch ein neuer Export garantiert keine Übereinstimmung mit dem aktuellen Kontostatus.';
+      'Die Ergebnisse entsprechen den Listen im Export und können vom aktuellen Stand auf Instagram abweichen. Exportzeitpunkt, gewählter Zeitraum sowie deaktivierte, gelöschte oder umbenannte Konten können Listen und Anzahlen beeinflussen.\n\nWählen Sie beim Export den gesamten Zeitraum und prüfen Sie, ob alle Follower- und Gefolgt-Dateien enthalten sind. Auch ein neuer Export garantiert keine Übereinstimmung mit dem aktuellen Kontostatus.';
 
   @override
   String get faqFileSelectErrorQuestion =>

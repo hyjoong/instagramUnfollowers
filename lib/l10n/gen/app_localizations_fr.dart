@@ -274,7 +274,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Certains comptes disparus de la liste ont peut-être été désactivés ou supprimés au lieu de se désabonner. Touchez le profil pour vérifier.';
+      'Certains comptes disparus de la liste ont peut-être été désactivés, supprimés ou renommés au lieu de se désabonner. Touchez le profil pour vérifier et masquez ces comptes.';
 
   @override
   String get compareNoChange => 'Aucun changement';
@@ -288,6 +288,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get compareLost => 'Désabonnés';
+
+  @override
+  String get compareVanishedTitle =>
+      'Comptes disparus (probablement désactivés ou supprimés)';
+
+  @override
+  String get compareVanishedNote =>
+      'Ces comptes mutuels ont disparu à la fois de vos abonnés et de vos abonnements. Ils ont plus probablement été désactivés ou supprimés qu\'ils ne vous ont désabonné, ils ne sont donc pas comptés comme désabonnements.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count d\'entre eux sont des comptes que vous ne suiviez pas : impossible de distinguer un désabonnement d\'un compte désactivé ou supprimé. Touchez un profil pour vérifier.';
+  }
 
   @override
   String get appSettingsTitle => 'Réglages de l\'app';
@@ -456,6 +469,72 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous rappelle 2 semaines après l\'analyse de revérifier avec un nouveau fichier';
 
   @override
+  String get hiddenTitle => 'Comptes masqués';
+
+  @override
+  String get hiddenIntro =>
+      'Comptes que vous avez masqués dans vos résultats. Les comptes masqués n’apparaissent plus dans vos listes d’unfollowers, de fans et d’abonnements mutuels. Les comptes désactivés, supprimés ou renommés sont aussi exclus des comparaisons d’historique, mais un compte masqué avec « Simplement retirer de la liste » y réapparaît s’il se désabonne de vous. Réaffichez-en un et il revient aussitôt.';
+
+  @override
+  String get hiddenEmpty => 'Aucun compte masqué';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Les comptes que vous masquez dans la liste d’unfollowers, de fans ou de mutuels, ou dans une comparaison d’historique, apparaîtront ici.';
+
+  @override
+  String get hiddenHide => 'Masquer';
+
+  @override
+  String get hiddenReasonTitle => 'Pourquoi le masquer ?';
+
+  @override
+  String get hiddenReasonInactive => 'Désactivé ou supprimé';
+
+  @override
+  String get hiddenReasonRenamed => 'Nom d’utilisateur changé';
+
+  @override
+  String get hiddenReasonOther => 'Simplement retirer de la liste';
+
+  @override
+  String get hiddenReasonUnknown => 'Sans raison';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username masqué. Il restera exclu des prochaines analyses.';
+  }
+
+  @override
+  String get hiddenUndo => 'Annuler';
+
+  @override
+  String get hiddenUnhide => 'Réafficher';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username est de nouveau affiché.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Masqué le $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Comptes masqués ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count masqués exclus';
+  }
+
+  @override
+  String get hiddenBadge => 'Masqué';
+
+  @override
   String get faqTitle => 'Questions Fréquentes';
 
   @override
@@ -503,7 +582,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Les résultats reflètent les listes de votre export et peuvent différer de l’état actuel sur Instagram. La date de l’export, la période choisie et les comptes supprimés ou désactivés peuvent affecter les listes et les totaux.\n\nChoisissez Toute la période lors de l’export et vérifiez que tous les fichiers d’abonnés et d’abonnements sont inclus. Même un nouvel export ne garantit pas une correspondance avec l’état actuel des comptes.';
+      'Les résultats reflètent les listes de votre export et peuvent différer de l’état actuel sur Instagram. La date de l’export, la période choisie et les comptes désactivés, supprimés ou renommés peuvent affecter les listes et les totaux.\n\nChoisissez Toute la période lors de l’export et vérifiez que tous les fichiers d’abonnés et d’abonnements sont inclus. Même un nouvel export ne garantit pas une correspondance avec l’état actuel des comptes.';
 
   @override
   String get faqFileSelectErrorQuestion =>

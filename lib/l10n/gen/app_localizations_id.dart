@@ -272,7 +272,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Sebagian akun yang hilang dari daftar mungkin menonaktifkan atau menghapus akunnya, bukan unfollow. Ketuk profilnya untuk memeriksa.';
+      'Sebagian akun yang hilang dari daftar mungkin menonaktifkan, menghapus, atau mengganti nama pengguna akunnya, bukan unfollow. Ketuk profilnya untuk memeriksa, lalu sembunyikan akun tersebut.';
 
   @override
   String get compareNoChange => 'Tidak ada perubahan';
@@ -286,6 +286,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get compareLost => 'Unfollow';
+
+  @override
+  String get compareVanishedTitle =>
+      'Akun yang menghilang (kemungkinan dinonaktifkan atau dihapus)';
+
+  @override
+  String get compareVanishedNote =>
+      'Akun saling ikuti ini menghilang dari pengikut dan daftar yang kamu ikuti. Kemungkinan besar akunnya dinonaktifkan atau dihapus, bukan berhenti mengikutimu, jadi tidak dihitung sebagai unfollow.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count di antaranya adalah akun yang tidak kamu ikuti, jadi kami tidak bisa membedakan unfollow dengan akun yang dinonaktifkan atau dihapus. Ketuk profil untuk memeriksa.';
+  }
 
   @override
   String get appSettingsTitle => 'Setelan aplikasi';
@@ -450,6 +463,72 @@ class AppLocalizationsId extends AppLocalizations {
       'Mengingatkan untuk cek ulang dengan file baru 2 minggu setelah analisis';
 
   @override
+  String get hiddenTitle => 'Akun tersembunyi';
+
+  @override
+  String get hiddenIntro =>
+      'Akun yang kamu sembunyikan dari hasil. Akun yang disembunyikan tidak muncul di daftar unfollower, penggemar, dan saling ikuti. Akun yang dinonaktifkan, dihapus, atau ganti nama pengguna juga tidak muncul di perbandingan riwayat, tetapi akun yang kamu sembunyikan dengan \'Hapus dari daftar saja\' muncul lagi di sana jika berhenti mengikutimu. Tampilkan lagi dan akun langsung kembali.';
+
+  @override
+  String get hiddenEmpty => 'Tidak ada akun tersembunyi';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Akun yang kamu sembunyikan dari daftar unfollower, penggemar, atau saling ikuti, atau dari perbandingan riwayat akan muncul di sini.';
+
+  @override
+  String get hiddenHide => 'Sembunyikan';
+
+  @override
+  String get hiddenReasonTitle => 'Kenapa disembunyikan?';
+
+  @override
+  String get hiddenReasonInactive => 'Dinonaktifkan atau dihapus';
+
+  @override
+  String get hiddenReasonRenamed => 'Ganti nama pengguna';
+
+  @override
+  String get hiddenReasonOther => 'Hapus dari daftar saja';
+
+  @override
+  String get hiddenReasonUnknown => 'Tanpa alasan';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username disembunyikan. Tidak akan muncul di analisis berikutnya.';
+  }
+
+  @override
+  String get hiddenUndo => 'Urungkan';
+
+  @override
+  String get hiddenUnhide => 'Tampilkan lagi';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username ditampilkan lagi.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Disembunyikan $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Akun tersembunyi ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count tersembunyi tidak dihitung';
+  }
+
+  @override
+  String get hiddenBadge => 'Disembunyikan';
+
+  @override
   String get faqTitle => 'Pertanyaan Umum';
 
   @override
@@ -497,7 +576,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Hasil mencerminkan daftar dalam berkas ekspor dan mungkin berbeda dari Instagram saat ini. Waktu ekspor, rentang tanggal yang dipilih, serta akun yang dihapus atau dinonaktifkan dapat memengaruhi daftar dan jumlahnya.\n\nPilih Sepanjang waktu saat mengekspor dan pastikan semua berkas pengikut serta akun yang Anda ikuti disertakan. Ekspor baru pun tidak menjamin kesesuaian dengan status akun saat ini.';
+      'Hasil mencerminkan daftar dalam berkas ekspor dan mungkin berbeda dari Instagram saat ini. Waktu ekspor, rentang tanggal yang dipilih, serta akun yang dinonaktifkan, dihapus, atau berganti nama pengguna dapat memengaruhi daftar dan jumlahnya.\n\nPilih Sepanjang waktu saat mengekspor dan pastikan semua berkas pengikut serta akun yang Anda ikuti disertakan. Ekspor baru pun tidak menjamin kesesuaian dengan status akun saat ini.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Saya tidak bisa memilih file ZIP';

@@ -265,7 +265,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'リストから消えたアカウントには、フォロー解除ではなく、アカウントを停止・削除した場合もあります。プロフィールをタップして確認してみてください。';
+      'リストから消えたアカウントには、フォロー解除ではなく、アカウントを停止・削除したりユーザーネームを変えたりした場合もあります。プロフィールをタップして確認し、そのようなアカウントは非表示にしてください。';
 
   @override
   String get compareNoChange => '変化なし';
@@ -278,6 +278,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get compareLost => 'フォロー解除';
+
+  @override
+  String get compareVanishedTitle => '消えたアカウント（停止・削除の可能性）';
+
+  @override
+  String get compareVanishedNote =>
+      '相互フォローだったアカウントが、フォロワーとフォロー中の両方から消えました。フォロー解除より停止・削除の可能性が高いため、フォロー解除の数には含めていません。';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'このうち$count件はあなたがフォローしていなかったアカウントのため、フォロー解除か停止・削除かを判断できません。プロフィールを開いて確認してください。';
+  }
 
   @override
   String get appSettingsTitle => 'アプリ設定';
@@ -431,6 +443,72 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reminderChannelDescription => '分析から2週間後に、新しいファイルで再確認するようお知らせします';
 
   @override
+  String get hiddenTitle => '非表示のアカウント';
+
+  @override
+  String get hiddenIntro =>
+      '分析結果で非表示にしたアカウントです。非表示にしたアカウントはアンフォロワー・ファン・相互フォローの一覧から除外されます。利用停止・削除されたアカウントやユーザーネームを変更したアカウントは記録の比較からも除外され、「リストから外すだけ」で非表示にしたアカウントはフォローを外されると記録の比較に再び表示されます。再表示するとすぐに一覧に戻ります。';
+
+  @override
+  String get hiddenEmpty => '非表示のアカウントはありません';
+
+  @override
+  String get hiddenEmptyBody =>
+      'アンフォロワー・ファン・相互フォローの一覧や記録の比較で「非表示」にしたアカウントがここに表示されます。';
+
+  @override
+  String get hiddenHide => '非表示';
+
+  @override
+  String get hiddenReasonTitle => '非表示にする理由';
+
+  @override
+  String get hiddenReasonInactive => '利用停止・削除されたアカウント';
+
+  @override
+  String get hiddenReasonRenamed => 'ユーザーネームを変更したアカウント';
+
+  @override
+  String get hiddenReasonOther => 'リストから外すだけ';
+
+  @override
+  String get hiddenReasonUnknown => '理由なし';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$usernameを非表示にしました。次回以降の分析でも除外されます。';
+  }
+
+  @override
+  String get hiddenUndo => '元に戻す';
+
+  @override
+  String get hiddenUnhide => '再表示';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$usernameを再表示しました。';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$dateに非表示';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return '非表示のアカウント $count件';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '非表示 $count件を除外';
+  }
+
+  @override
+  String get hiddenBadge => '非表示中';
+
+  @override
   String get faqTitle => 'よくある質問';
 
   @override
@@ -472,7 +550,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      '分析結果はエクスポートファイル内のリストに基づくため、現在のInstagramの表示と異なる場合があります。エクスポートの時点、指定した期間、アカウントの削除や利用解除などがリストや件数に影響する可能性があります。\n\nエクスポートの期間を「全期間」にし、フォロワーとフォロー中のファイルがすべて含まれているか確認してください。新しいファイルでも現在のアカウント状態との一致は保証できません。';
+      '分析結果はエクスポートファイル内のリストに基づくため、現在のInstagramの表示と異なる場合があります。エクスポートの時点、指定した期間、アカウントの利用停止・削除、ユーザーネームの変更などがリストや件数に影響する可能性があります。\n\nエクスポートの期間を「全期間」にし、フォロワーとフォロー中のファイルがすべて含まれているか確認してください。新しいファイルでも現在のアカウント状態との一致は保証できません。';
 
   @override
   String get faqFileSelectErrorQuestion => 'ZIPファイルを選択できません';

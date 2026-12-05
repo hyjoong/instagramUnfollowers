@@ -270,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Some accounts that disappeared from the list may have been deactivated or deleted instead of unfollowing. Tap a profile to check.';
+      'Some accounts that disappeared from the list may have been deactivated, deleted, or renamed instead of unfollowing. Tap a profile to check, and hide those accounts.';
 
   @override
   String get compareNoChange => 'No change';
@@ -284,6 +284,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareLost => 'Unfollowed';
+
+  @override
+  String get compareVanishedTitle =>
+      'Disappeared accounts (likely deactivated or deleted)';
+
+  @override
+  String get compareVanishedNote =>
+      'These mutuals disappeared from both your followers and your following. They were more likely deactivated or deleted than unfollowed you, so they aren\'t counted as unfollows.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count of these are accounts you didn\'t follow, so we can\'t tell an unfollow from a deactivated or deleted account. Tap a profile to check.';
+  }
 
   @override
   String get appSettingsTitle => 'App settings';
@@ -446,6 +459,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminds you to recheck with a new file 2 weeks after you analyze';
 
   @override
+  String get hiddenTitle => 'Hidden accounts';
+
+  @override
+  String get hiddenIntro =>
+      'Accounts you hid from your results. Hidden accounts stay out of your unfollower, fan, and mutual lists. Deactivated, deleted, or renamed accounts also stay out of history comparisons, but an account you hid with \'Just remove from list\' shows up there again if it unfollows you. Show one again and it comes right back.';
+
+  @override
+  String get hiddenEmpty => 'No hidden accounts';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Accounts you hide from the unfollower, fan, or mutual list or a history comparison will show up here.';
+
+  @override
+  String get hiddenHide => 'Hide';
+
+  @override
+  String get hiddenReasonTitle => 'Why hide it?';
+
+  @override
+  String get hiddenReasonInactive => 'Deactivated or deleted';
+
+  @override
+  String get hiddenReasonRenamed => 'Changed username';
+
+  @override
+  String get hiddenReasonOther => 'Just remove from list';
+
+  @override
+  String get hiddenReasonUnknown => 'No reason';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Hid @$username. It will stay out of future analyses.';
+  }
+
+  @override
+  String get hiddenUndo => 'Undo';
+
+  @override
+  String get hiddenUnhide => 'Show again';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username is showing again.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Hidden $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Hidden accounts ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count hidden excluded';
+  }
+
+  @override
+  String get hiddenBadge => 'Hidden';
+
+  @override
   String get faqTitle => 'Frequently Asked Questions';
 
   @override
@@ -490,7 +569,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Results reflect the lists in your export and may differ from Instagram today. Export timing, the selected date range, and deleted or deactivated accounts may affect the lists and counts.\n\nSelect All time when exporting and check that all follower and following files are included. A new export still cannot guarantee a match with current account status.';
+      'Results reflect the lists in your export and may differ from Instagram today. Export timing, the selected date range, and deactivated, deleted, or renamed accounts may affect the lists and counts.\n\nSelect All time when exporting and check that all follower and following files are included. A new export still cannot guarantee a match with current account status.';
 
   @override
   String get faqFileSelectErrorQuestion => 'I can\'t select the ZIP file';

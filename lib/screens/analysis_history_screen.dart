@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'dart:async';
 import 'analysis_visualization_screen.dart';
 import 'history_compare_screen.dart';
+import 'hidden_accounts_screen.dart';
+import '../hidden/hidden_accounts.dart';
 import '../history/history_compare.dart';
 import 'package:share_plus/share_plus.dart';
 import '../ads/ad_consent_controller.dart';
@@ -54,6 +56,20 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
     super.initState();
     _loadHistory();
     _setupAutoRefresh();
+    _hidden.addListener(_hiddenChanged);
+    _hidden.load().then((_) => _hiddenChanged());
+  }
+
+  final _hidden = HiddenAccountsStore.instance;
+
+  void _hiddenChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _openHidden() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const HiddenAccountsScreen()),
+    );
   }
 
   Future<void> _setupAutoRefresh() async {
@@ -72,6 +88,7 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
   @override
   void dispose() {
     _refreshTimer?.cancel();
+    _hidden.removeListener(_hiddenChanged);
     super.dispose();
   }
 
@@ -256,6 +273,13 @@ ${l10n.historyShareFooter}
         elevation: 0,
         centerTitle: true,
         actions: [
+          // 숨긴 계정이 있을 때만 보여 줍니다. 설정에서는 항상 들어갈 수 있습니다.
+          if (_hidden.count > 0 && !_selecting)
+            IconButton(
+              tooltip: _l10n.hiddenEntry('${_hidden.count}'),
+              icon: const Icon(Icons.visibility_off_outlined, color: Colors.black54),
+              onPressed: _openHidden,
+            ),
           if (_history.length >= 2)
             TextButton(
               onPressed: () => setState(() {
@@ -495,7 +519,11 @@ ${l10n.historyShareFooter}
       return Text(_l10n.historyFirstRecord,
           style: const TextStyle(fontSize: 12, color: Colors.grey));
     }
-    final lost = diff.lostFollowers.length;
+    // 언팔이 아닌 숨긴 계정(비활성화·탈퇴, 아이디 변경)은 언팔 수에서 뺍니다. 비교 화면과 같은 기준입니다.
+    final excluded = _hidden.notUnfollowNames('instagram', newer: diff.newer.date);
+    final lost = diff.lostFollowers
+        .where((name) => !excluded.contains(name.toLowerCase()))
+        .length;
     final gained = diff.newFollowers.length;
     final noChange = lost == 0 && gained == 0 && diff.renamed.isEmpty;
     return Container(

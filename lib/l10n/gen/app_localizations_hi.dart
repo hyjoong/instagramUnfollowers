@@ -271,7 +271,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'सूची से गायब हुए खातों में कुछ ऐसे भी हो सकते हैं जिन्हें अनफॉलो के बजाय डिएक्टिवेट या डिलीट किया गया है। प्रोफ़ाइल खोलकर जाँचें।';
+      'सूची से गायब हुए खातों में कुछ ऐसे भी हो सकते हैं जिन्हें अनफॉलो के बजाय डिएक्टिवेट या डिलीट किया गया है या जिनका यूज़रनेम बदल गया है। प्रोफ़ाइल खोलकर जाँचें और ऐसे खातों को छिपा दें।';
 
   @override
   String get compareNoChange => 'कोई बदलाव नहीं';
@@ -285,6 +285,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get compareLost => 'अनफॉलो';
+
+  @override
+  String get compareVanishedTitle =>
+      'गायब हुए अकाउंट (शायद निष्क्रिय या डिलीट)';
+
+  @override
+  String get compareVanishedNote =>
+      'ये म्यूचुअल अकाउंट आपके फ़ॉलोअर्स और फ़ॉलोइंग दोनों से गायब हो गए। इनके अनफ़ॉलो करने से ज़्यादा संभावना है कि अकाउंट निष्क्रिय या डिलीट हुआ है, इसलिए इन्हें अनफ़ॉलो में नहीं गिना गया।';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'इनमें से $count ऐसे अकाउंट हैं जिन्हें आप फ़ॉलो नहीं करते थे, इसलिए यह नहीं बताया जा सकता कि यह अनफ़ॉलो है या निष्क्रिय/डिलीट अकाउंट। जाँचने के लिए प्रोफ़ाइल पर टैप करें।';
+  }
 
   @override
   String get appSettingsTitle => 'ऐप सेटिंग';
@@ -449,6 +462,72 @@ class AppLocalizationsHi extends AppLocalizations {
       'विश्लेषण के 2 हफ़्ते बाद नई फ़ाइल से दोबारा जाँचने की याद दिलाता है';
 
   @override
+  String get hiddenTitle => 'छिपे अकाउंट';
+
+  @override
+  String get hiddenIntro =>
+      'नतीजों से आपने जो अकाउंट छिपाए हैं। छिपाए गए अकाउंट अनफ़ॉलोअर, फ़ैन और म्यूचुअल सूची में नहीं दिखते। निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके अकाउंट इतिहास तुलना में भी नहीं दिखते, लेकिन \'बस सूची से हटाएँ\' से छिपाया गया अकाउंट आपको अनफ़ॉलो करने पर वहाँ फिर दिखेगा। फिर दिखाने पर तुरंत वापस आ जाते हैं।';
+
+  @override
+  String get hiddenEmpty => 'कोई छिपा अकाउंट नहीं';
+
+  @override
+  String get hiddenEmptyBody =>
+      'अनफ़ॉलोअर, फ़ैन या म्यूचुअल सूची या इतिहास तुलना में आप जो अकाउंट छिपाएँगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get hiddenHide => 'छिपाएँ';
+
+  @override
+  String get hiddenReasonTitle => 'क्यों छिपा रहे हैं?';
+
+  @override
+  String get hiddenReasonInactive => 'निष्क्रिय या हटाया गया';
+
+  @override
+  String get hiddenReasonRenamed => 'यूज़रनेम बदला';
+
+  @override
+  String get hiddenReasonOther => 'बस सूची से हटाएँ';
+
+  @override
+  String get hiddenReasonUnknown => 'कोई कारण नहीं';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username छिपा दिया गया। अगले विश्लेषणों में भी नहीं दिखेगा।';
+  }
+
+  @override
+  String get hiddenUndo => 'पूर्ववत करें';
+
+  @override
+  String get hiddenUnhide => 'फिर दिखाएँ';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username फिर से दिख रहा है।';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date को छिपाया';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'छिपे अकाउंट ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count छिपे अकाउंट शामिल नहीं';
+  }
+
+  @override
+  String get hiddenBadge => 'छिपा हुआ';
+
+  @override
   String get faqTitle => 'अक्सर पूछे जाने वाले प्रश्न';
 
   @override
@@ -495,7 +574,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'नतीजे एक्सपोर्ट फ़ाइलों की सूचियों पर आधारित हैं और मौजूदा Instagram से अलग हो सकते हैं। एक्सपोर्ट का समय, चुनी गई अवधि और हटाए गए या निष्क्रिय खाते सूचियों और गिनती को प्रभावित कर सकते हैं।\n\nएक्सपोर्ट करते समय पूरी अवधि चुनें और जाँचें कि फ़ॉलोअर व फ़ॉलोइंग की सभी फ़ाइलें शामिल हैं। नया एक्सपोर्ट भी खातों की मौजूदा स्थिति से मेल खाने की गारंटी नहीं देता।';
+      'नतीजे एक्सपोर्ट फ़ाइलों की सूचियों पर आधारित हैं और मौजूदा Instagram से अलग हो सकते हैं। एक्सपोर्ट का समय, चुनी गई अवधि और निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके खाते सूचियों और गिनती को प्रभावित कर सकते हैं।\n\nएक्सपोर्ट करते समय पूरी अवधि चुनें और जाँचें कि फ़ॉलोअर व फ़ॉलोइंग की सभी फ़ाइलें शामिल हैं। नया एक्सपोर्ट भी खातों की मौजूदा स्थिति से मेल खाने की गारंटी नहीं देता।';
 
   @override
   String get faqFileSelectErrorQuestion =>

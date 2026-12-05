@@ -269,7 +269,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Среди пропавших из списка аккаунтов бывают и деактивированные или удалённые, а не только отписавшиеся. Откройте профиль, чтобы проверить.';
+      'Среди пропавших из списка аккаунтов бывают деактивированные, удалённые или сменившие имя пользователя, а не только отписавшиеся. Откройте профиль, чтобы проверить, и скройте такие аккаунты.';
 
   @override
   String get compareNoChange => 'Без изменений';
@@ -283,6 +283,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get compareLost => 'Отписки';
+
+  @override
+  String get compareVanishedTitle =>
+      'Исчезнувшие аккаунты (вероятно, деактивированы или удалены)';
+
+  @override
+  String get compareVanishedNote =>
+      'Эти взаимные аккаунты исчезли и из ваших подписчиков, и из ваших подписок. Скорее всего, их деактивировали или удалили, а не отписались, поэтому они не считаются отписками.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count из них — аккаунты, на которые вы не были подписаны, поэтому нельзя понять, отписка это или деактивированный либо удалённый аккаунт. Откройте профиль, чтобы проверить.';
+  }
 
   @override
   String get appSettingsTitle => 'Настройки приложения';
@@ -446,6 +459,72 @@ class AppLocalizationsRu extends AppLocalizations {
       'Через 2 недели после анализа напоминает проверить ещё раз с новым файлом';
 
   @override
+  String get hiddenTitle => 'Скрытые аккаунты';
+
+  @override
+  String get hiddenIntro =>
+      'Аккаунты, которые вы скрыли в результатах. Скрытые аккаунты не показываются в списках отписчиков, фанатов и взаимных подписок. Деактивированные, удалённые или сменившие имя аккаунты не попадают и в сравнения истории, а аккаунт, скрытый через «Просто убрать из списка», снова появится там, если отпишется от вас. Покажите аккаунт снова — и он сразу вернётся.';
+
+  @override
+  String get hiddenEmpty => 'Скрытых аккаунтов нет';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Здесь появятся аккаунты, которые вы скроете в списке отписчиков, фанатов или взаимных подписок либо в сравнении истории.';
+
+  @override
+  String get hiddenHide => 'Скрыть';
+
+  @override
+  String get hiddenReasonTitle => 'Почему скрываете?';
+
+  @override
+  String get hiddenReasonInactive => 'Деактивирован или удалён';
+
+  @override
+  String get hiddenReasonRenamed => 'Сменил имя пользователя';
+
+  @override
+  String get hiddenReasonOther => 'Просто убрать из списка';
+
+  @override
+  String get hiddenReasonUnknown => 'Без причины';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username скрыт. Он не попадёт и в следующие анализы.';
+  }
+
+  @override
+  String get hiddenUndo => 'Отменить';
+
+  @override
+  String get hiddenUnhide => 'Показать снова';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username снова отображается.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Скрыт $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Скрытые аккаунты ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'Скрытых не учтено: $count';
+  }
+
+  @override
+  String get hiddenBadge => 'Скрыт';
+
+  @override
   String get faqTitle => 'Часто задаваемые вопросы';
 
   @override
@@ -491,7 +570,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Результаты отражают списки в экспорте и могут отличаться от текущих данных Instagram. Время экспорта, выбранный период и удалённые или деактивированные аккаунты могут влиять на списки и количество записей.\n\nПри экспорте выберите весь период и проверьте, что включены все файлы подписчиков и подписок. Даже новый экспорт не гарантирует совпадения с текущим состоянием аккаунтов.';
+      'Результаты отражают списки в экспорте и могут отличаться от текущих данных Instagram. Время экспорта, выбранный период и деактивированные, удалённые или сменившие имя пользователя аккаунты могут влиять на списки и количество записей.\n\nПри экспорте выберите весь период и проверьте, что включены все файлы подписчиков и подписок. Даже новый экспорт не гарантирует совпадения с текущим состоянием аккаунтов.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Я не могу выбрать ZIP-файл';
