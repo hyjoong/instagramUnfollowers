@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -21,8 +22,18 @@ const _defaultFileName = 'trackfollows-recap.png';
 const _pngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 const _shareDirName = 'trackfollows_recap_share';
 
-/// 웹이 원하는 동작. share: 공유 시트, save: 사진 앱에 바로 저장.
-enum RecapShareAction { share, save }
+/// 인스타그램 스토리 공유에 쓰는 Meta(페이스북) 앱 ID(developers.facebook.com의 'unfollow' 앱).
+/// 앱 안에 그대로 들어가는 공개 값이라 기본값으로 둡니다. 빌드할 때
+/// `--dart-define=INSTAGRAM_APP_ID=...`로 바꿀 수 있고, 빈 값을 주면 스토리 바로 열기를 끄고
+/// 웹에도 알리지 않아 공유 시트로 엽니다.
+const instagramAppId = String.fromEnvironment(
+  'INSTAGRAM_APP_ID',
+  defaultValue: '997823002217607',
+);
+
+/// 웹이 원하는 동작. share: 공유 시트, save: 사진 앱에 바로 저장,
+/// story: 인스타그램 스토리 편집 화면을 바로 엶(안 되면 공유 시트).
+enum RecapShareAction { share, save, story }
 
 /// 사진 저장 결과. 웹이 이 값으로 안내를 띄웁니다.
 enum RecapSaveResult { saved, fellBackToShare, failed }
@@ -47,7 +58,7 @@ class RecapShareRequest {
 /// 웹에서 받은 메시지를 검증해 공유 요청으로 바꿉니다. 형식이 하나라도 어긋나면
 /// null을 돌려줍니다(예외를 던지지 않음).
 ///
-/// 형식: `{ "type": "share" | "save", "card": "summary" | "oldest", "fileName": "...png",
+/// 형식: `{ "type": "share" | "save" | "story", "card": "summary" | "oldest", "fileName": "...png",
 /// "dataUrl": "data:image/png;base64,...", "text": "..." }`
 RecapShareRequest? parseRecapShareMessage(String message) {
   // base64는 4/3배로 커지므로 이보다 긴 메시지는 디코딩 전에 거릅니다.
@@ -63,6 +74,7 @@ RecapShareRequest? parseRecapShareMessage(String message) {
   final action = switch (decoded['type']) {
     'share' => RecapShareAction.share,
     'save' => RecapShareAction.save,
+    'story' => RecapShareAction.story,
     _ => null,
   };
   if (action == null) return null;
@@ -150,6 +162,28 @@ class GalRecapPhotoSaver implements RecapPhotoSaver {
       Gal.putImageBytes(bytes, name: name);
 }
 
+/// 인스타그램 스토리 편집 화면을 여는 경계. 테스트에서 바꿔 끼웁니다.
+abstract interface class RecapStorySharer {
+  /// 스토리 편집 화면을 열었으면 true. 앱 ID가 없거나 인스타그램이 없으면 false.
+  Future<bool> shareToStory(Uint8List png);
+}
+
+/// iOS·Android 네이티브(`trackfollows/instagram_story` 채널)로 카드를 스토리 배경으로 넘깁니다.
+class NativeRecapStorySharer implements RecapStorySharer {
+  const NativeRecapStorySharer({this.appId = instagramAppId});
+
+  static const _channel = MethodChannel('trackfollows/instagram_story');
+  final String appId;
+
+  @override
+  Future<bool> shareToStory(Uint8List png) async {
+    if (appId.isEmpty) return false;
+    final opened = await _channel
+        .invokeMethod<bool>('share', {'image': png, 'appId': appId});
+    return opened ?? false;
+  }
+}
+
 /// 저장 결과를 웹에 알리는 스크립트. 웹은 `trackfollows:recap-save` 이벤트의
 /// `detail.result`("saved" | "fellBackToShare" | "failed")로 안내를 고릅니다.
 String recapSaveResultScript(RecapSaveResult result) =>
@@ -163,6 +197,7 @@ String recapSaveResultScript(RecapSaveResult result) =>
 Future<RecapSaveResult?> handleRecapShareMessage(
   String message, {
   RecapPhotoSaver saver = const GalRecapPhotoSaver(),
+  RecapStorySharer storySharer = const NativeRecapStorySharer(),
   Future<void> Function(RecapShareRequest request)? share,
 }) async {
   final request = parseRecapShareMessage(message);
@@ -171,8 +206,20 @@ Future<RecapSaveResult?> handleRecapShareMessage(
     return null;
   }
   final openShareSheet = share ?? _openShareSheet;
-  if (request.action == RecapShareAction.share) {
-    await openShareSheet(request);
+  if (request.action == RecapShareAction.story) {
+    // 인스타그램이 없거나 앱 ID가 없으면, 또는 여는 데 실패하면 공유 시트로 넘깁니다.
+    try {
+      if (await storySharer.shareToStory(request.bytes)) return null;
+    } catch (e) {
+      debugPrint('RecapShare: instagram story failed: $e');
+    }
+  }
+  if (request.action != RecapShareAction.save) {
+    try {
+      await openShareSheet(request);
+    } catch (e) {
+      debugPrint('RecapShare: failed to share recap image: $e');
+    }
     return null;
   }
   try {
@@ -193,27 +240,24 @@ Future<RecapSaveResult?> handleRecapShareMessage(
   }
 }
 
-/// 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다. 실패는 로그만 남깁니다.
+/// 이미지를 임시 파일로 저장한 뒤 공유 시트를 엽니다. 실패하면 예외를 던져,
+/// 사진 저장 대신 연 경우 웹에 'failed'를 알릴 수 있게 합니다.
 Future<void> _openShareSheet(RecapShareRequest request) async {
-  try {
-    final sep = Platform.pathSeparator;
-    final root = Directory('${Directory.systemTemp.path}$sep$_shareDirName');
-    await _deleteStaleShareDirs(root);
-    // 공유마다 폴더를 따로 만들어 웹이 준 파일 이름을 그대로 쓰면서도 겹치지 않게 합니다.
-    final dir =
-        Directory('${root.path}$sep${DateTime.now().microsecondsSinceEpoch}');
-    await dir.create(recursive: true);
-    final file = File('${dir.path}$sep${request.fileName}');
-    await file.writeAsBytes(request.bytes, flush: true);
+  final sep = Platform.pathSeparator;
+  final root = Directory('${Directory.systemTemp.path}$sep$_shareDirName');
+  await _deleteStaleShareDirs(root);
+  // 공유마다 폴더를 따로 만들어 웹이 준 파일 이름을 그대로 쓰면서도 겹치지 않게 합니다.
+  final dir =
+      Directory('${root.path}$sep${DateTime.now().microsecondsSinceEpoch}');
+  await dir.create(recursive: true);
+  final file = File('${dir.path}$sep${request.fileName}');
+  await file.writeAsBytes(request.bytes, flush: true);
 
-    await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'image/png')],
-      text: request.text,
-      sharePositionOrigin: _sharePositionOrigin(),
-    );
-  } catch (e) {
-    debugPrint('RecapShare: failed to share recap image: $e');
-  }
+  await Share.shareXFiles(
+    [XFile(file.path, mimeType: 'image/png')],
+    text: request.text,
+    sharePositionOrigin: _sharePositionOrigin(),
+  );
 }
 
 /// 이전 공유 때 남은 임시 파일을 지웁니다. 아직 열려 있을 수 있는 공유 시트의 파일은
