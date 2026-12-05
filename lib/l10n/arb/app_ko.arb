@@ -145,6 +145,16 @@
   "compareExportDateNote": "날짜는 인스타그램에서 파일을 내보낸 날이에요.",
   "compareChange": "증감",
   "compareLost": "언팔",
+  "compareVanishedTitle": "사라진 계정 (비활성·탈퇴 추정)",
+  "compareVanishedNote": "맞팔이던 계정이 내 팔로워와 팔로잉에서 함께 사라졌어요. 언팔보다는 비활성화·탈퇴했을 가능성이 높아 언팔 수에서 뺐어요.",
+  "compareUncertainNote": "이 중 {count}명은 내가 팔로우하지 않던 계정이라 언팔인지 비활성화·탈퇴인지 알 수 없어요. 프로필을 눌러 확인해 보세요.",
+  "@compareUncertainNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "appSettingsTitle": "앱 설정",
   "appSettingsAnalysisSection": "분석 설정",
   "appSettingsDataSection": "데이터 관리",

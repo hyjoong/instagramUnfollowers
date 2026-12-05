@@ -285,6 +285,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compareLost => 'ألغوا المتابعة';
 
   @override
+  String get compareVanishedTitle =>
+      'حسابات اختفت (على الأرجح معطّلة أو محذوفة)';
+
+  @override
+  String get compareVanishedNote =>
+      'اختفت هذه الحسابات المتبادلة من متابعيك ومن قائمة من تتابعهم معًا. الأرجح أنها عُطّلت أو حُذفت لا أنها ألغت متابعتك، لذلك لا تُحسب ضمن إلغاء المتابعة.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count منها حسابات لم تكن تتابعها، لذا لا يمكن التمييز بين إلغاء المتابعة والحساب المعطّل أو المحذوف. اضغط على الملف الشخصي للتحقق.';
+  }
+
+  @override
   String get appSettingsTitle => 'إعدادات التطبيق';
 
   @override

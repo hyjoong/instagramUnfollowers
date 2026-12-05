@@ -290,6 +290,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get compareLost => 'Bỏ theo dõi';
 
   @override
+  String get compareVanishedTitle =>
+      'Tài khoản biến mất (có thể đã vô hiệu hóa hoặc xóa)';
+
+  @override
+  String get compareVanishedNote =>
+      'Các tài khoản theo dõi lẫn nhau này đã biến mất khỏi cả người theo dõi và danh sách bạn theo dõi. Nhiều khả năng họ đã vô hiệu hóa hoặc xóa tài khoản hơn là bỏ theo dõi bạn, nên không được tính là bỏ theo dõi.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count tài khoản trong số này là tài khoản bạn không theo dõi, nên không thể phân biệt bỏ theo dõi với tài khoản đã vô hiệu hóa hoặc xóa. Nhấn vào hồ sơ để kiểm tra.';
+  }
+
+  @override
   String get appSettingsTitle => 'Cài đặt ứng dụng';
 
   @override

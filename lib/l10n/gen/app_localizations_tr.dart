@@ -285,6 +285,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compareLost => 'Takipten çıkan';
 
   @override
+  String get compareVanishedTitle =>
+      'Kaybolan hesaplar (muhtemelen devre dışı veya silinmiş)';
+
+  @override
+  String get compareVanishedNote =>
+      'Bu karşılıklı hesaplar hem takipçilerinden hem de takip ettiklerinden kayboldu. Seni takipten çıkmaktan çok devre dışı bırakılmış ya da silinmiş olmaları daha olası, bu yüzden takipten çıkma sayılmadılar.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'Bunlardan $count tanesi takip etmediğin hesaplar; takipten çıkma mı yoksa devre dışı ya da silinmiş hesap mı olduğunu ayırt edemiyoruz. Kontrol etmek için profile dokun.';
+  }
+
+  @override
   String get appSettingsTitle => 'Uygulama ayarları';
 
   @override

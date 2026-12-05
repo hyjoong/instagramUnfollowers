@@ -290,6 +290,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get compareLost => 'Désabonnés';
 
   @override
+  String get compareVanishedTitle =>
+      'Comptes disparus (probablement désactivés ou supprimés)';
+
+  @override
+  String get compareVanishedNote =>
+      'Ces comptes mutuels ont disparu à la fois de vos abonnés et de vos abonnements. Ils ont plus probablement été désactivés ou supprimés qu\'ils ne vous ont désabonné, ils ne sont donc pas comptés comme désabonnements.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count d\'entre eux sont des comptes que vous ne suiviez pas : impossible de distinguer un désabonnement d\'un compte désactivé ou supprimé. Touchez un profil pour vérifier.';
+  }
+
+  @override
   String get appSettingsTitle => 'Réglages de l\'app';
 
   @override

@@ -6,7 +6,6 @@ import '../history/history_compare.dart';
 import '../l10n/app_locale.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'analysis_visualization_screen.dart';
-import 'hidden_accounts_screen.dart';
 
 const _pink = Color(0xFFEC4899);
 
@@ -47,13 +46,12 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
     if (mounted) setState(() {});
   }
 
-  // 비교 기록은 인스타그램 분석에서만 쌓입니다.
+  // 비교 기록은 인스타그램 분석에서만 쌓입니다. 여기서 숨기는 계정은 언팔이 아니라고 본 계정이라
+  // 이유를 묻지 않고 '비활성화·탈퇴'로 바로 숨기고, 스낵바의 '되돌리기'로 되살립니다.
   Future<void> _hide(String username) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final reason = await pickHideReason(context, username);
-    if (reason == null) return;
-    await _hidden.hide('instagram', username, reason);
+    await _hidden.hide('instagram', username, HideReason.inactive);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
@@ -76,6 +74,12 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
         if (!excluded.contains(name.toLowerCase())) name,
     ];
     final hiddenLost = diff.lostFollowers.length - lost.length;
+    final uncertain = diff.uncertainLost.toSet();
+    final uncertainCount = lost.where(uncertain.contains).length;
+    final vanished = [
+      for (final name in diff.vanished)
+        if (!hiddenNames.contains(name.toLowerCase())) name,
+    ];
     final usesAnalysisDate =
         !diff.older.dateFromFileName || !diff.newer.dateFromFileName;
     return Scaffold(
@@ -122,6 +126,7 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
             hideLabel: l10n.hiddenHide,
             hiddenNames: hiddenNames,
             hiddenBadge: l10n.hiddenBadge,
+            footer: uncertainCount > 0 ? l10n.compareUncertainNote('$uncertainCount') : null,
           ),
           _Section(
             icon: Icons.person_add_alt_outlined,
@@ -130,6 +135,15 @@ class _HistoryCompareScreenState extends State<HistoryCompareScreen> {
             names: diff.newFollowers,
             emptyText: l10n.compareNewEmpty,
           ),
+          if (vanished.isNotEmpty)
+            _Section(
+              icon: Icons.person_off_outlined,
+              color: Colors.grey,
+              title: l10n.compareVanishedTitle,
+              names: vanished,
+              emptyText: '',
+              header: l10n.compareVanishedNote,
+            ),
           if (diff.renamed.isNotEmpty)
             _Section(
               icon: Icons.sync,
@@ -227,7 +241,13 @@ class _Section extends StatelessWidget {
     this.hideLabel,
     this.hiddenNames = const {},
     this.hiddenBadge,
+    this.header,
+    this.footer,
   });
+
+  /// 펼친 목록 위·아래에 붙이는 안내
+  final String? header;
+  final String? footer;
 
   /// 이미 숨긴 계정('그냥 빼기'). 숨기기 버튼 대신 '숨긴 계정' 표시를 답니다.
   final Set<String> hiddenNames;
@@ -275,6 +295,7 @@ class _Section extends StatelessWidget {
                 )
               ]
             : [
+                if (header != null) _note(header!, top: false),
                 for (var i = 0; i < names.length; i++)
                   ListTile(
                     dense: true,
@@ -307,8 +328,17 @@ class _Section extends StatelessWidget {
                       mode: LaunchMode.externalApplication,
                     ),
                   ),
+                if (footer != null) _note(footer!, top: true),
               ],
       ),
     );
   }
+
+  Widget _note(String text, {required bool top}) => Padding(
+        padding: EdgeInsets.fromLTRB(16, top ? 4 : 0, 16, top ? 16 : 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        ),
+      );
 }

@@ -285,6 +285,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get compareLost => 'Отписки';
 
   @override
+  String get compareVanishedTitle =>
+      'Исчезнувшие аккаунты (вероятно, деактивированы или удалены)';
+
+  @override
+  String get compareVanishedNote =>
+      'Эти взаимные аккаунты исчезли и из ваших подписчиков, и из ваших подписок. Скорее всего, их деактивировали или удалили, а не отписались, поэтому они не считаются отписками.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count из них — аккаунты, на которые вы не были подписаны, поэтому нельзя понять, отписка это или деактивированный либо удалённый аккаунт. Откройте профиль, чтобы проверить.';
+  }
+
+  @override
   String get appSettingsTitle => 'Настройки приложения';
 
   @override

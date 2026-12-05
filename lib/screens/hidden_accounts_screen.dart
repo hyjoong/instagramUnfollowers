@@ -13,35 +13,6 @@ String hideReasonLabel(AppLocalizations l10n, HideReason reason) => switch (reas
       HideReason.unknown => l10n.hiddenReasonUnknown,
     };
 
-/// 이유를 고르는 시트. 고르지 않고 닫으면 null입니다.
-Future<HideReason?> pickHideReason(BuildContext context, String username) {
-  final l10n = AppLocalizations.of(context);
-  return showModalBottomSheet<HideReason>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text('@$username · ${l10n.hiddenReasonTitle}',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-          ),
-          for (final reason in [HideReason.inactive, HideReason.renamed, HideReason.other])
-            ListTile(
-              leading: const Icon(Icons.visibility_off_outlined, color: _pink),
-              title: Text(hideReasonLabel(l10n, reason)),
-              onTap: () => Navigator.of(context).pop(reason),
-            ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    ),
-  );
-}
-
 /// 숨긴 계정 모아 보기: 이유·숨긴 날짜를 보고 다시 보이게 합니다.
 class HiddenAccountsScreen extends StatefulWidget {
   const HiddenAccountsScreen({super.key, this.store});

@@ -289,6 +289,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get compareLost => 'Dejaron de seguirte';
 
   @override
+  String get compareVanishedTitle =>
+      'Cuentas desaparecidas (probablemente desactivadas o eliminadas)';
+
+  @override
+  String get compareVanishedNote =>
+      'Estas cuentas mutuas desaparecieron de tus seguidores y de tus seguidos. Es más probable que se hayan desactivado o eliminado que dejado de seguirte, así que no se cuentan como unfollows.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count de estas son cuentas que no seguías, así que no podemos distinguir un unfollow de una cuenta desactivada o eliminada. Toca un perfil para comprobarlo.';
+  }
+
+  @override
   String get appSettingsTitle => 'Ajustes de la app';
 
   @override

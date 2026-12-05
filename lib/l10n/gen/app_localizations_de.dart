@@ -292,6 +292,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get compareLost => 'Entfolgt';
 
   @override
+  String get compareVanishedTitle =>
+      'Verschwundene Konten (wahrscheinlich deaktiviert oder gelöscht)';
+
+  @override
+  String get compareVanishedNote =>
+      'Diese gegenseitigen Konten sind sowohl aus deinen Followern als auch aus „Gefolgt“ verschwunden. Wahrscheinlich wurden sie eher deaktiviert oder gelöscht, als dass sie dir entfolgt sind – daher zählen sie nicht als Entfolgungen.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count davon sind Konten, denen du nicht gefolgt bist. Hier lässt sich ein Entfolgen nicht von einem deaktivierten oder gelöschten Konto unterscheiden. Tippe auf ein Profil, um es zu prüfen.';
+  }
+
+  @override
   String get appSettingsTitle => 'App-Einstellungen';
 
   @override

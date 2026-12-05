@@ -288,6 +288,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get compareLost => 'Unfollow';
 
   @override
+  String get compareVanishedTitle =>
+      'Akun yang menghilang (kemungkinan dinonaktifkan atau dihapus)';
+
+  @override
+  String get compareVanishedNote =>
+      'Akun saling ikuti ini menghilang dari pengikut dan daftar yang kamu ikuti. Kemungkinan besar akunnya dinonaktifkan atau dihapus, bukan berhenti mengikutimu, jadi tidak dihitung sebagai unfollow.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count di antaranya adalah akun yang tidak kamu ikuti, jadi kami tidak bisa membedakan unfollow dengan akun yang dinonaktifkan atau dihapus. Ketuk profil untuk memeriksa.';
+  }
+
+  @override
   String get appSettingsTitle => 'Setelan aplikasi';
 
   @override

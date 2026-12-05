@@ -287,6 +287,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get compareLost => 'अनफॉलो';
 
   @override
+  String get compareVanishedTitle =>
+      'गायब हुए अकाउंट (शायद निष्क्रिय या डिलीट)';
+
+  @override
+  String get compareVanishedNote =>
+      'ये म्यूचुअल अकाउंट आपके फ़ॉलोअर्स और फ़ॉलोइंग दोनों से गायब हो गए। इनके अनफ़ॉलो करने से ज़्यादा संभावना है कि अकाउंट निष्क्रिय या डिलीट हुआ है, इसलिए इन्हें अनफ़ॉलो में नहीं गिना गया।';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'इनमें से $count ऐसे अकाउंट हैं जिन्हें आप फ़ॉलो नहीं करते थे, इसलिए यह नहीं बताया जा सकता कि यह अनफ़ॉलो है या निष्क्रिय/डिलीट अकाउंट। जाँचने के लिए प्रोफ़ाइल पर टैप करें।';
+  }
+
+  @override
   String get appSettingsTitle => 'ऐप सेटिंग';
 
   @override

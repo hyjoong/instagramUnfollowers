@@ -280,6 +280,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get compareLost => 'フォロー解除';
 
   @override
+  String get compareVanishedTitle => '消えたアカウント（停止・削除の可能性）';
+
+  @override
+  String get compareVanishedNote =>
+      '相互フォローだったアカウントが、フォロワーとフォロー中の両方から消えました。フォロー解除より停止・削除の可能性が高いため、フォロー解除の数には含めていません。';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'このうち$count件はあなたがフォローしていなかったアカウントのため、フォロー解除か停止・削除かを判断できません。プロフィールを開いて確認してください。';
+  }
+
+  @override
   String get appSettingsTitle => 'アプリ設定';
 
   @override

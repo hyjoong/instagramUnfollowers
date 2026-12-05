@@ -285,6 +285,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get compareLost => 'เลิกติดตาม';
 
   @override
+  String get compareVanishedTitle => 'บัญชีที่หายไป (น่าจะปิดใช้งานหรือลบแล้ว)';
+
+  @override
+  String get compareVanishedNote =>
+      'บัญชีที่เคยติดตามกันและกันหายไปทั้งจากผู้ติดตามและรายการที่คุณติดตาม มีแนวโน้มว่าถูกปิดใช้งานหรือลบมากกว่าเลิกติดตามคุณ จึงไม่นับเป็นการเลิกติดตาม';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'ในจำนวนนี้ $count บัญชีเป็นบัญชีที่คุณไม่ได้ติดตาม จึงแยกไม่ได้ว่าเลิกติดตามหรือปิดใช้งาน/ลบบัญชี แตะที่โปรไฟล์เพื่อตรวจสอบ';
+  }
+
+  @override
   String get appSettingsTitle => 'การตั้งค่าแอป';
 
   @override

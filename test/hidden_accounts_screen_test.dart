@@ -64,14 +64,12 @@ void main() {
     expect(find.text('@gone.user'), findsNothing);
     expect(find.text('숨긴 계정 1개 제외'), findsOneWidget);
 
-    // 비교를 보고 그 자리에서 '그냥 빼기'로 숨기면 빠집니다.
+    // 비교에서 숨기면 이유를 묻지 않고 '비활성화·탈퇴'로 바로 숨깁니다.
     await tester.tap(find.byTooltip('숨기기'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('그냥 목록에서 빼기'));
     await tester.pumpAndSettle();
     expect(find.text('@left.me'), findsNothing);
     expect(find.text('숨긴 계정 2개 제외'), findsOneWidget);
-    expect(store.entries('instagram').first.reason, HideReason.other);
+    expect(store.entries('instagram').first.reason, HideReason.inactive);
   });
 
   testWidgets("comparison shows again an account hidden with 'just remove' before it unfollowed", (tester) async {
@@ -92,5 +90,28 @@ void main() {
     expect(find.text('숨긴 계정'), findsOneWidget);
     expect(find.byTooltip('숨기기'), findsNothing);
     expect(find.textContaining('제외'), findsNothing);
+  });
+
+  testWidgets('comparison lists vanished mutuals apart and notes uncertain fans', (tester) async {
+    final diff = HistoryDiff(
+      older: _snap('1', DateTime(2026, 11, 1), {'a', 'gone.mutual', 'fan.left'}),
+      newer: _snap('2', DateTime(2026, 12, 1), {'a'}),
+      lostFollowers: const ['fan.left'],
+      newFollowers: const [],
+      renamed: const [],
+      vanished: const ['gone.mutual'],
+      uncertainLost: const ['fan.left'],
+    );
+    await tester.pumpWidget(_app(HistoryCompareScreen(diff: diff, hiddenStore: HiddenAccountsStore())));
+    await tester.pumpAndSettle();
+
+    expect(find.text('@fan.left'), findsOneWidget);
+    expect(find.textContaining('이 중 1명은'), findsOneWidget);
+    expect(find.text('사라진 계정 (비활성·탈퇴 추정)'), findsOneWidget);
+    // 사라진 계정은 접혀 있고, 펼치면 보입니다.
+    expect(find.text('@gone.mutual'), findsNothing);
+    await tester.tap(find.text('사라진 계정 (비활성·탈퇴 추정)'));
+    await tester.pumpAndSettle();
+    expect(find.text('@gone.mutual'), findsOneWidget);
   });
 }

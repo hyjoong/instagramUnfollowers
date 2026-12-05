@@ -281,6 +281,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get compareLost => '언팔';
 
   @override
+  String get compareVanishedTitle => '사라진 계정 (비활성·탈퇴 추정)';
+
+  @override
+  String get compareVanishedNote =>
+      '맞팔이던 계정이 내 팔로워와 팔로잉에서 함께 사라졌어요. 언팔보다는 비활성화·탈퇴했을 가능성이 높아 언팔 수에서 뺐어요.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '이 중 $count명은 내가 팔로우하지 않던 계정이라 언팔인지 비활성화·탈퇴인지 알 수 없어요. 프로필을 눌러 확인해 보세요.';
+  }
+
+  @override
   String get appSettingsTitle => '앱 설정';
 
   @override

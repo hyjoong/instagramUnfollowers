@@ -286,6 +286,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareLost => 'Unfollowed';
 
   @override
+  String get compareVanishedTitle =>
+      'Disappeared accounts (likely deactivated or deleted)';
+
+  @override
+  String get compareVanishedNote =>
+      'These mutuals disappeared from both your followers and your following. They were more likely deactivated or deleted than unfollowed you, so they aren\'t counted as unfollows.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count of these are accounts you didn\'t follow, so we can\'t tell an unfollow from a deactivated or deleted account. Tap a profile to check.';
+  }
+
+  @override
   String get appSettingsTitle => 'App settings';
 
   @override
