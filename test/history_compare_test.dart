@@ -63,6 +63,39 @@ void main() {
     expect(diff.newFollowers, isEmpty);
   });
 
+  test('two JSON records are paired to the second', () {
+    // 둘 다 초까지 있는 기록: 같은 분 안이어도 초가 다르면 다른 사람입니다.
+    final before = HistorySnapshot.fromJson(entry(
+        id: '1', exportDate: '2026-10-01', fans: {'old_name': '2026-01-01T10:00:23Z', 'gone': '2026-01-01T10:00:41Z'}));
+    final after = HistorySnapshot.fromJson(entry(
+        id: '2', exportDate: '2026-11-01', fans: {'new_name': '2026-01-01T10:00:23Z', 'fresh': '2026-01-01T10:00:52Z'}));
+    final diff = compareSnapshots(before, after);
+    expect(diff.renamed.single.from, 'old_name');
+    expect(diff.renamed.single.to, 'new_name');
+    expect(diff.lostFollowers, ['gone']);
+    expect(diff.newFollowers, ['fresh']);
+  });
+
+  test('two JSON records tell apart follows in the same minute', () {
+    final before = HistorySnapshot.fromJson(entry(
+        id: '1', exportDate: '2026-10-01', fans: {'a': '2026-01-01T10:00:05Z', 'b': '2026-01-01T10:00:40Z'}));
+    final after = HistorySnapshot.fromJson(entry(
+        id: '2', exportDate: '2026-11-01', fans: {'a2': '2026-01-01T10:00:05Z', 'b2': '2026-01-01T10:00:40Z'}));
+    final diff = compareSnapshots(before, after);
+    expect({for (final r in diff.renamed) r.from: r.to}, {'a': 'a2', 'b': 'b2'});
+    expect(diff.lostFollowers, isEmpty);
+    expect(diff.newFollowers, isEmpty);
+  });
+
+  test('an HTML record (minutes only) still pairs within the minute', () {
+    final before = HistorySnapshot.fromJson(entry(
+        id: '1', exportDate: '2026-10-01', fans: {'a': '2026-01-01T10:00:00Z', 'b': '2026-01-01T10:00:00Z'}));
+    final after = HistorySnapshot.fromJson(entry(
+        id: '2', exportDate: '2026-11-01', fans: {'c': '2026-01-01T10:00:37Z'}));
+    // 같은 분에 둘이라 누가 c인지 알 수 없어 짝짓지 않습니다.
+    expect(compareSnapshots(before, after).renamed, isEmpty);
+  });
+
   test('records without an export date fall back to the analysis time', () {
     final s = HistorySnapshot.fromJson(entry(id: '1', timestamp: '2026-11-07T01:00:00.000Z'));
     expect(s.dateFromFileName, isFalse);
