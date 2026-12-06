@@ -341,14 +341,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.1"
-  gma_mediation_pangle:
-    dependency: "direct main"
-    description:
-      name: gma_mediation_pangle
-      sha256: "4eccea042cd9c25e2e17db4004645837311f4735572defabd00d2320490fc82e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.5.1"
   google_mobile_ads:
     dependency: "direct main"
     description:

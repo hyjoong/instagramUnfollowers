@@ -1,11 +1,4 @@
 PODS:
-  - Ads-Global (7.8.0.5):
-    - Ads-Global/BUAdSDK (= 7.8.0.5)
-  - Ads-Global/BUAdSDK (7.8.0.5):
-    - Ads-Global/PangleSDK
-    - Ads-Global/TikTokBusinessSDK
-  - Ads-Global/PangleSDK (7.8.0.5)
-  - Ads-Global/TikTokBusinessSDK (7.8.0.5)
   - app_tracking_transparency (0.0.1):
     - Flutter
   - AppLovinSDK (13.5.0)
@@ -94,9 +87,6 @@ PODS:
   - gma_mediation_mintegral (2.0.1):
     - Flutter
     - GoogleMobileAdsMediationMintegral (~> 8.0.3.0)
-  - gma_mediation_pangle (3.5.1):
-    - Flutter
-    - GoogleMobileAdsMediationPangle (~> 7.8.0.5.0)
   - Google-Mobile-Ads-SDK (12.2.0):
     - GoogleUserMessagingPlatform (>= 1.1)
   - google_mobile_ads (6.0.0):
@@ -115,9 +105,6 @@ PODS:
   - GoogleMobileAdsMediationMintegral (8.0.3.0):
     - Google-Mobile-Ads-SDK (~> 12.0)
     - MintegralAdSDK/All (= 8.0.3)
-  - GoogleMobileAdsMediationPangle (7.8.0.5.0):
-    - Ads-Global (= 7.8.0.5)
-    - Google-Mobile-Ads-SDK (~> 12.0)
   - GoogleMobileAdsMediationVungle (7.6.2.0):
     - Google-Mobile-Ads-SDK (~> 12.0)
     - VungleAds (= 7.6.2)
@@ -214,7 +201,6 @@ DEPENDENCIES:
   - gma_mediation_liftoffmonetize (from `.symlinks/plugins/gma_mediation_liftoffmonetize/ios`)
   - gma_mediation_meta (from `.symlinks/plugins/gma_mediation_meta/ios`)
   - gma_mediation_mintegral (from `.symlinks/plugins/gma_mediation_mintegral/ios`)
-  - gma_mediation_pangle (from `.symlinks/plugins/gma_mediation_pangle/ios`)
   - google_mobile_ads (from `.symlinks/plugins/google_mobile_ads/ios`)
   - in_app_review (from `.symlinks/plugins/in_app_review/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
@@ -227,7 +213,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - Ads-Global
     - AppLovinSDK
     - DKImagePickerController
     - DKPhotoGallery
@@ -242,7 +227,6 @@ SPEC REPOS:
     - GoogleMobileAdsMediationAppLovin
     - GoogleMobileAdsMediationFacebook
     - GoogleMobileAdsMediationMintegral
-    - GoogleMobileAdsMediationPangle
     - GoogleMobileAdsMediationVungle
     - GoogleUserMessagingPlatform
     - GoogleUtilities
@@ -276,8 +260,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/gma_mediation_meta/ios"
   gma_mediation_mintegral:
     :path: ".symlinks/plugins/gma_mediation_mintegral/ios"
-  gma_mediation_pangle:
-    :path: ".symlinks/plugins/gma_mediation_pangle/ios"
   google_mobile_ads:
     :path: ".symlinks/plugins/google_mobile_ads/ios"
   in_app_review:
@@ -298,7 +280,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter_wkwebview/darwin"
 
 SPEC CHECKSUMS:
-  Ads-Global: f4958eaa8e92b32a05fab125fed7822be81cf878
   app_tracking_transparency: 3d84f147f67ca82d3c15355c36b1fa6b66ca7c92
   AppLovinSDK: bf8974163120910e6b902e9610e7c5a2c0f577b6
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
@@ -319,14 +300,12 @@ SPEC CHECKSUMS:
   gma_mediation_liftoffmonetize: 75a6539fc99f30e2dc4505b6fb5c29613c6736fb
   gma_mediation_meta: b6d4555a5619bfe4d3b0600e73aa96f84dcfd62c
   gma_mediation_mintegral: 824053d6f644fdb1bd27548bc242fcb0bcae57f2
-  gma_mediation_pangle: 2a0af6fa53834f92f61d0973723140ee2dfecb79
   Google-Mobile-Ads-SDK: 1dfb0c3cb46c7e2b00b0f4de74a1e06d9ea25d67
   google_mobile_ads: 535223588a6791b7a3cc3513a1bc7b89d12f3e62
   GoogleDataTransport: aae35b7ea0c09004c3797d53c8c41f66f219d6a7
   GoogleMobileAdsMediationAppLovin: 56b7465bf2afc594982b7820d8db8ea092a57ffc
   GoogleMobileAdsMediationFacebook: a8379733e6e593e9a5ea278bdc16e747ec952a18
   GoogleMobileAdsMediationMintegral: 3be8b053b9414d26175acbff507d3252d7494806
-  GoogleMobileAdsMediationPangle: 8227d0d825db2f32cf800d9e378b2f7921cad9a9
   GoogleMobileAdsMediationVungle: 3cbd203d042b7b474a9dd8240bba9a707baf24e8
   GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
   GoogleUtilities: 00c88b9a86066ef77f0da2fab05f65d7768ed8e1
