@@ -16,8 +16,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        // AdMob 미디에이션: Mintegral SDK는 Maven Central에 없어 Mintegral 저장소에서 받음.
-        maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
     }
 }
 

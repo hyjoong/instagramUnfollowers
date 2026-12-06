@@ -317,30 +317,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.5.1"
-  gma_mediation_liftoffmonetize:
-    dependency: "direct main"
-    description:
-      name: gma_mediation_liftoffmonetize
-      sha256: "0e84a4dd4e1273c866a14716a1dd4d67aff2faead047d76919a3afa82ab47996"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.4.1"
-  gma_mediation_meta:
-    dependency: "direct main"
-    description:
-      name: gma_mediation_meta
-      sha256: "765367719c81043ee9cde12c854fae9c8de00c619bb0811fd8ce63541d962710"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.5.0"
-  gma_mediation_mintegral:
-    dependency: "direct main"
-    description:
-      name: gma_mediation_mintegral
-      sha256: "9950e9a2b23ce3ed50e4316780fcef6f2e5758de5f7c3618f98826afee999150"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.1"
   google_mobile_ads:
     dependency: "direct main"
     description:

@@ -40,9 +40,6 @@ dependencies:
   # google_mobile_ads 7+는 webview_flutter_android 4.10+를 끌어와서 이번엔 올리지 않음.
   # Flutter 3.38+로 올릴 때 google_mobile_ads 9.x와 최신 어댑터로 함께 올립니다.
   gma_mediation_applovin: 2.5.1
-  gma_mediation_meta: 1.5.0
-  gma_mediation_liftoffmonetize: 1.4.1
-  gma_mediation_mintegral: 2.0.1
   webview_flutter: ^4.10.0
   webview_flutter_android: ^4.3.2
   webview_flutter_wkwebview: ^3.18.4
