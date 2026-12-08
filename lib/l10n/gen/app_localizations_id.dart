@@ -467,7 +467,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Akun yang kamu sembunyikan dari hasil. Akun yang disembunyikan tidak muncul di daftar unfollower, penggemar, dan saling ikuti. Akun yang dinonaktifkan, dihapus, atau ganti nama pengguna juga tidak muncul di perbandingan riwayat, tetapi akun yang kamu sembunyikan dengan \'Hapus dari daftar saja\' muncul lagi di sana jika berhenti mengikutimu. Tampilkan lagi dan akun langsung kembali.';
+      'Akun yang disembunyikan tidak muncul di daftar unfollower, penggemar, dan saling ikuti. Ketuk username untuk membuka profil Instagram.';
 
   @override
   String get hiddenEmpty => 'Tidak ada akun tersembunyi';
@@ -483,16 +483,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get hiddenReasonTitle => 'Kenapa disembunyikan?';
 
   @override
-  String get hiddenReasonInactive => 'Dinonaktifkan atau dihapus';
+  String get hiddenReasonInactive => 'Kemungkinan nonaktif';
 
   @override
-  String get hiddenReasonRenamed => 'Ganti nama pengguna';
+  String get hiddenReasonRenamed => 'Ganti username';
 
   @override
-  String get hiddenReasonOther => 'Hapus dari daftar saja';
+  String get hiddenReasonOther => 'Disembunyikan dari daftar';
 
   @override
-  String get hiddenReasonUnknown => 'Tanpa alasan';
+  String get hiddenReasonUnknown => 'Disembunyikan sebelumnya';
 
   @override
   String hiddenToast(String username) {
@@ -527,6 +527,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Disembunyikan';
+
+  @override
+  String get hiddenListTitle => 'Hanya disembunyikan dari daftar';
+
+  @override
+  String get hiddenListNote =>
+      'Jika mereka berhenti mengikutimu, mereka muncul lagi di perbandingan catatan.';
+
+  @override
+  String get hiddenGoneTitle => 'Juga dikeluarkan dari perbandingan';
+
+  @override
+  String get hiddenGoneNote =>
+      'Akun ini tampak nonaktif, terhapus, atau berganti nama, jadi tidak dihitung sebagai unfollow di perbandingan catatan.';
 
   @override
   String get faqTitle => 'Pertanyaan Umum';

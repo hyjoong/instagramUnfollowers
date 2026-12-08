@@ -466,7 +466,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'नतीजों से आपने जो अकाउंट छिपाए हैं। छिपाए गए अकाउंट अनफ़ॉलोअर, फ़ैन और म्यूचुअल सूची में नहीं दिखते। निष्क्रिय, हटाए गए या यूज़रनेम बदल चुके अकाउंट इतिहास तुलना में भी नहीं दिखते, लेकिन \'बस सूची से हटाएँ\' से छिपाया गया अकाउंट आपको अनफ़ॉलो करने पर वहाँ फिर दिखेगा। फिर दिखाने पर तुरंत वापस आ जाते हैं।';
+      'छिपाए गए अकाउंट आपकी अनफ़ॉलोअर, फ़ैन और म्यूचुअल सूची में नहीं दिखते। Instagram प्रोफ़ाइल खोलने के लिए यूज़रनेम पर टैप करें।';
 
   @override
   String get hiddenEmpty => 'कोई छिपा अकाउंट नहीं';
@@ -482,16 +482,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hiddenReasonTitle => 'क्यों छिपा रहे हैं?';
 
   @override
-  String get hiddenReasonInactive => 'निष्क्रिय या हटाया गया';
+  String get hiddenReasonInactive => 'शायद निष्क्रिय';
 
   @override
   String get hiddenReasonRenamed => 'यूज़रनेम बदला';
 
   @override
-  String get hiddenReasonOther => 'बस सूची से हटाएँ';
+  String get hiddenReasonOther => 'सिर्फ़ सूची से छिपाया';
 
   @override
-  String get hiddenReasonUnknown => 'कोई कारण नहीं';
+  String get hiddenReasonUnknown => 'पहले छिपाया';
 
   @override
   String hiddenToast(String username) {
@@ -526,6 +526,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'छिपा हुआ';
+
+  @override
+  String get hiddenListTitle => 'सिर्फ़ सूची से छिपाए गए';
+
+  @override
+  String get hiddenListNote =>
+      'अगर वे आपको अनफ़ॉलो करें, तो रिकॉर्ड तुलना में फिर दिखेंगे।';
+
+  @override
+  String get hiddenGoneTitle => 'तुलना से भी हटाए गए';
+
+  @override
+  String get hiddenGoneNote =>
+      'ये निष्क्रिय, डिलीट या नाम बदले हुए लगते हैं, इसलिए रिकॉर्ड तुलना में अनफ़ॉलो नहीं गिने जाते।';
 
   @override
   String get faqTitle => 'अक्सर पूछे जाने वाले प्रश्न';

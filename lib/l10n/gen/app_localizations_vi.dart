@@ -467,7 +467,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Các tài khoản bạn đã ẩn khỏi kết quả. Tài khoản đã ẩn không xuất hiện trong danh sách không theo dõi lại, người hâm mộ và theo dõi lẫn nhau. Tài khoản đã vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng cũng không xuất hiện khi so sánh lịch sử, nhưng tài khoản bạn ẩn bằng \'Chỉ bỏ khỏi danh sách\' sẽ hiện lại ở đó nếu họ bỏ theo dõi bạn. Hiện lại thì tài khoản quay về ngay.';
+      'Tài khoản đã ẩn không xuất hiện trong danh sách hủy theo dõi, người hâm mộ và theo dõi lẫn nhau. Chạm vào tên người dùng để mở trang Instagram.';
 
   @override
   String get hiddenEmpty => 'Không có tài khoản đã ẩn';
@@ -483,16 +483,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hiddenReasonTitle => 'Vì sao ẩn?';
 
   @override
-  String get hiddenReasonInactive => 'Đã vô hiệu hóa hoặc xóa';
+  String get hiddenReasonInactive => 'Có thể đã vô hiệu hóa';
 
   @override
-  String get hiddenReasonRenamed => 'Đã đổi tên người dùng';
+  String get hiddenReasonRenamed => 'Đổi tên người dùng';
 
   @override
-  String get hiddenReasonOther => 'Chỉ bỏ khỏi danh sách';
+  String get hiddenReasonOther => 'Ẩn khỏi danh sách';
 
   @override
-  String get hiddenReasonUnknown => 'Không có lý do';
+  String get hiddenReasonUnknown => 'Đã ẩn trước đây';
 
   @override
   String hiddenToast(String username) {
@@ -527,6 +527,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Đã ẩn';
+
+  @override
+  String get hiddenListTitle => 'Chỉ ẩn khỏi danh sách';
+
+  @override
+  String get hiddenListNote =>
+      'Nếu họ hủy theo dõi bạn, họ sẽ xuất hiện lại khi so sánh bản ghi.';
+
+  @override
+  String get hiddenGoneTitle => 'Cũng bỏ khỏi so sánh';
+
+  @override
+  String get hiddenGoneNote =>
+      'Các tài khoản này có vẻ đã vô hiệu hóa, xóa hoặc đổi tên nên không bị tính là hủy theo dõi khi so sánh bản ghi.';
 
   @override
   String get faqTitle => 'Câu Hỏi Thường Gặp';

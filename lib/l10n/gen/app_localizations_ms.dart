@@ -467,7 +467,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Akaun yang anda sembunyikan daripada hasil. Akaun yang disembunyikan tidak muncul dalam senarai unfollower, peminat dan saling ikut. Akaun yang dinyahaktifkan, dipadam atau menukar nama pengguna juga tidak muncul dalam perbandingan sejarah, tetapi akaun yang anda sembunyikan dengan \'Buang dari senarai sahaja\' muncul semula di sana jika ia berhenti mengikut anda. Paparkan semula dan ia kembali serta-merta.';
+      'Akaun tersembunyi tidak muncul dalam senarai nyahikut, peminat dan saling ikut anda. Ketik nama pengguna untuk membuka profil Instagram.';
 
   @override
   String get hiddenEmpty => 'Tiada akaun tersembunyi';
@@ -483,16 +483,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get hiddenReasonTitle => 'Kenapa sembunyikan?';
 
   @override
-  String get hiddenReasonInactive => 'Dinyahaktifkan atau dipadam';
+  String get hiddenReasonInactive => 'Mungkin dinyahaktifkan';
 
   @override
   String get hiddenReasonRenamed => 'Tukar nama pengguna';
 
   @override
-  String get hiddenReasonOther => 'Buang dari senarai sahaja';
+  String get hiddenReasonOther => 'Disembunyikan daripada senarai';
 
   @override
-  String get hiddenReasonUnknown => 'Tiada sebab';
+  String get hiddenReasonUnknown => 'Disembunyikan sebelum ini';
 
   @override
   String hiddenToast(String username) {
@@ -527,6 +527,20 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Disembunyikan';
+
+  @override
+  String get hiddenListTitle => 'Disembunyikan daripada senarai sahaja';
+
+  @override
+  String get hiddenListNote =>
+      'Jika mereka nyahikut anda, mereka muncul semula dalam perbandingan rekod.';
+
+  @override
+  String get hiddenGoneTitle => 'Juga dikecualikan daripada perbandingan';
+
+  @override
+  String get hiddenGoneNote =>
+      'Akaun ini nampak dinyahaktifkan, dipadam atau ditukar nama, jadi tidak dikira sebagai nyahikut dalam perbandingan rekod.';
 
   @override
   String get faqTitle => 'Soalan Lazim';

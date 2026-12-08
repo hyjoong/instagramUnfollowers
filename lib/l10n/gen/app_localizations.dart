@@ -931,7 +931,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenIntro.
   ///
   /// In ko, this message translates to:
-  /// **'분석 결과에서 숨긴 계정이에요. 숨긴 계정은 언팔로워·팬·맞팔 목록에서 빠져요. 비활성화·탈퇴했거나 아이디를 바꾼 계정은 기록 비교에서도 빠지고, \'그냥 목록에서 빼기\'로 숨긴 계정은 나를 언팔하면 기록 비교에 다시 보여요. 다시 보이게 하면 바로 목록에 돌아와요.'**
+  /// **'숨긴 계정은 분석 결과의 언팔로워·팬·맞팔 목록에서 빠져요. 아이디를 누르면 인스타그램 프로필을 열어요.'**
   String get hiddenIntro;
 
   /// No description provided for @hiddenEmpty.
@@ -961,25 +961,25 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenReasonInactive.
   ///
   /// In ko, this message translates to:
-  /// **'비활성화·탈퇴한 계정'**
+  /// **'비활성·탈퇴 추정'**
   String get hiddenReasonInactive;
 
   /// No description provided for @hiddenReasonRenamed.
   ///
   /// In ko, this message translates to:
-  /// **'아이디를 바꾼 계정'**
+  /// **'아이디 변경'**
   String get hiddenReasonRenamed;
 
   /// No description provided for @hiddenReasonOther.
   ///
   /// In ko, this message translates to:
-  /// **'그냥 목록에서 빼기'**
+  /// **'목록에서만 숨김'**
   String get hiddenReasonOther;
 
   /// No description provided for @hiddenReasonUnknown.
   ///
   /// In ko, this message translates to:
-  /// **'이유 없음'**
+  /// **'예전에 숨김'**
   String get hiddenReasonUnknown;
 
   /// No description provided for @hiddenToast.
@@ -1029,6 +1029,30 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'숨긴 계정'**
   String get hiddenBadge;
+
+  /// No description provided for @hiddenListTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'목록에서만 숨긴 계정'**
+  String get hiddenListTitle;
+
+  /// No description provided for @hiddenListNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'나를 언팔하면 기록 비교에는 다시 보여요.'**
+  String get hiddenListNote;
+
+  /// No description provided for @hiddenGoneTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'비교에서도 뺀 계정'**
+  String get hiddenGoneTitle;
+
+  /// No description provided for @hiddenGoneNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성화·탈퇴했거나 아이디를 바꾼 것으로 보여, 기록 비교의 언팔 수에도 넣지 않아요.'**
+  String get hiddenGoneNote;
 
   /// No description provided for @faqTitle.
   ///

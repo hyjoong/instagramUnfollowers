@@ -460,7 +460,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'บัญชีที่คุณซ่อนจากผลลัพธ์ บัญชีที่ซ่อนจะไม่แสดงในรายชื่อผู้ที่ไม่ฟอลโลว์กลับ แฟน และฟอลโลว์กันและกัน บัญชีที่ปิดใช้งาน ถูกลบ หรือเปลี่ยนชื่อผู้ใช้จะไม่แสดงในการเปรียบเทียบประวัติด้วย แต่บัญชีที่คุณซ่อนด้วย \'แค่เอาออกจากรายการ\' จะกลับมาแสดงที่นั่นหากเลิกฟอลโลว์คุณ เมื่อแสดงอีกครั้งก็จะกลับมาทันที';
+      'บัญชีที่ซ่อนจะไม่แสดงในรายการคนเลิกติดตาม แฟน และติดตามกันและกัน แตะชื่อผู้ใช้เพื่อเปิดโปรไฟล์ Instagram';
 
   @override
   String get hiddenEmpty => 'ไม่มีบัญชีที่ซ่อน';
@@ -476,16 +476,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get hiddenReasonTitle => 'ซ่อนเพราะอะไร?';
 
   @override
-  String get hiddenReasonInactive => 'ปิดใช้งานหรือถูกลบ';
+  String get hiddenReasonInactive => 'น่าจะปิดใช้งาน';
 
   @override
   String get hiddenReasonRenamed => 'เปลี่ยนชื่อผู้ใช้';
 
   @override
-  String get hiddenReasonOther => 'แค่เอาออกจากรายการ';
+  String get hiddenReasonOther => 'ซ่อนจากรายการ';
 
   @override
-  String get hiddenReasonUnknown => 'ไม่ระบุเหตุผล';
+  String get hiddenReasonUnknown => 'ซ่อนไว้ก่อนหน้า';
 
   @override
   String hiddenToast(String username) {
@@ -520,6 +520,20 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'ซ่อนอยู่';
+
+  @override
+  String get hiddenListTitle => 'ซ่อนจากรายการเท่านั้น';
+
+  @override
+  String get hiddenListNote =>
+      'ถ้าเขาเลิกติดตามคุณ จะกลับมาแสดงในการเปรียบเทียบบันทึก';
+
+  @override
+  String get hiddenGoneTitle => 'ไม่นับในการเปรียบเทียบด้วย';
+
+  @override
+  String get hiddenGoneNote =>
+      'บัญชีเหล่านี้ดูเหมือนปิดใช้งาน ลบ หรือเปลี่ยนชื่อ จึงไม่นับเป็นการเลิกติดตามในการเปรียบเทียบบันทึก';
 
   @override
   String get faqTitle => 'คำถามที่พบบ่อย';

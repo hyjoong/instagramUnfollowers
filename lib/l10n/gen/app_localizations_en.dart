@@ -463,7 +463,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Accounts you hid from your results. Hidden accounts stay out of your unfollower, fan, and mutual lists. Deactivated, deleted, or renamed accounts also stay out of history comparisons, but an account you hid with \'Just remove from list\' shows up there again if it unfollows you. Show one again and it comes right back.';
+      'Hidden accounts are left out of your unfollowers, fans and mutuals. Tap a username to open the Instagram profile.';
 
   @override
   String get hiddenEmpty => 'No hidden accounts';
@@ -479,16 +479,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiddenReasonTitle => 'Why hide it?';
 
   @override
-  String get hiddenReasonInactive => 'Deactivated or deleted';
+  String get hiddenReasonInactive => 'Likely deactivated';
 
   @override
   String get hiddenReasonRenamed => 'Changed username';
 
   @override
-  String get hiddenReasonOther => 'Just remove from list';
+  String get hiddenReasonOther => 'Hidden from lists';
 
   @override
-  String get hiddenReasonUnknown => 'No reason';
+  String get hiddenReasonUnknown => 'Hidden earlier';
 
   @override
   String hiddenToast(String username) {
@@ -523,6 +523,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Hidden';
+
+  @override
+  String get hiddenListTitle => 'Hidden from lists only';
+
+  @override
+  String get hiddenListNote =>
+      'If they unfollow you, they still show up in record comparisons.';
+
+  @override
+  String get hiddenGoneTitle => 'Also left out of comparisons';
+
+  @override
+  String get hiddenGoneNote =>
+      'These look deactivated, deleted or renamed, so they don\'t count as unfollows in record comparisons.';
 
   @override
   String get faqTitle => 'Frequently Asked Questions';

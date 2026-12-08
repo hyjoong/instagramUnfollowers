@@ -447,7 +447,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      '分析結果で非表示にしたアカウントです。非表示にしたアカウントはアンフォロワー・ファン・相互フォローの一覧から除外されます。利用停止・削除されたアカウントやユーザーネームを変更したアカウントは記録の比較からも除外され、「リストから外すだけ」で非表示にしたアカウントはフォローを外されると記録の比較に再び表示されます。再表示するとすぐに一覧に戻ります。';
+      '非表示にしたアカウントは、分析結果のフォロー外し・ファン・相互フォローの一覧から外れます。ユーザーネームをタップするとInstagramのプロフィールを開きます。';
 
   @override
   String get hiddenEmpty => '非表示のアカウントはありません';
@@ -463,16 +463,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hiddenReasonTitle => '非表示にする理由';
 
   @override
-  String get hiddenReasonInactive => '利用停止・削除されたアカウント';
+  String get hiddenReasonInactive => '無効化・退会の可能性';
 
   @override
-  String get hiddenReasonRenamed => 'ユーザーネームを変更したアカウント';
+  String get hiddenReasonRenamed => 'ユーザーネーム変更';
 
   @override
-  String get hiddenReasonOther => 'リストから外すだけ';
+  String get hiddenReasonOther => 'リストのみ非表示';
 
   @override
-  String get hiddenReasonUnknown => '理由なし';
+  String get hiddenReasonUnknown => '以前に非表示';
 
   @override
   String hiddenToast(String username) {
@@ -507,6 +507,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hiddenBadge => '非表示中';
+
+  @override
+  String get hiddenListTitle => 'リストのみ非表示';
+
+  @override
+  String get hiddenListNote => 'フォローを外された場合は、記録の比較に再び表示されます。';
+
+  @override
+  String get hiddenGoneTitle => '比較からも除外';
+
+  @override
+  String get hiddenGoneNote => '無効化・退会またはユーザーネーム変更とみられるため、記録の比較でもフォロー外しに数えません。';
 
   @override
   String get faqTitle => 'よくある質問';

@@ -473,7 +473,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Konten, die Sie in Ihren Ergebnissen ausgeblendet haben. Ausgeblendete Konten fehlen in den Listen für Unfollower, Fans und gegenseitige Follower. Deaktivierte, gelöschte oder umbenannte Konten fehlen auch in Verlaufsvergleichen. Ein Konto, das Sie mit „Nur aus der Liste entfernen“ ausgeblendet haben, erscheint dort aber wieder, wenn es Ihnen entfolgt. Zeigen Sie eines wieder an, ist es sofort zurück.';
+      'Ausgeblendete Konten erscheinen nicht mehr in deinen Listen für Nicht-Follower, Fans und gegenseitige Follower. Tippe auf einen Namen, um das Instagram-Profil zu öffnen.';
 
   @override
   String get hiddenEmpty => 'Keine ausgeblendeten Konten';
@@ -489,16 +489,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hiddenReasonTitle => 'Warum ausblenden?';
 
   @override
-  String get hiddenReasonInactive => 'Deaktiviert oder gelöscht';
+  String get hiddenReasonInactive => 'Wohl deaktiviert';
 
   @override
-  String get hiddenReasonRenamed => 'Benutzername geändert';
+  String get hiddenReasonRenamed => 'Name geändert';
 
   @override
-  String get hiddenReasonOther => 'Nur aus der Liste entfernen';
+  String get hiddenReasonOther => 'Nur in Listen ausgeblendet';
 
   @override
-  String get hiddenReasonUnknown => 'Kein Grund';
+  String get hiddenReasonUnknown => 'Früher ausgeblendet';
 
   @override
   String hiddenToast(String username) {
@@ -533,6 +533,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Ausgeblendet';
+
+  @override
+  String get hiddenListTitle => 'Nur in Listen ausgeblendet';
+
+  @override
+  String get hiddenListNote =>
+      'Wenn sie dir entfolgen, erscheinen sie im Verlaufsvergleich wieder.';
+
+  @override
+  String get hiddenGoneTitle => 'Auch aus Vergleichen entfernt';
+
+  @override
+  String get hiddenGoneNote =>
+      'Diese Konten wirken deaktiviert, gelöscht oder umbenannt und zählen im Verlaufsvergleich nicht als Entfolgen.';
 
   @override
   String get faqTitle => 'Häufig gestellte Fragen';

@@ -471,7 +471,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Cuentas que ocultaste de tus resultados. Las cuentas ocultas no aparecen en tus listas de unfollowers, fans ni seguidores mutuos. Las cuentas desactivadas, eliminadas o que cambiaron de usuario tampoco aparecen en las comparaciones del historial, pero una cuenta que ocultaste con \'Solo quitar de la lista\' vuelve a aparecer ahí si deja de seguirte. Si vuelves a mostrar una, regresa al instante.';
+      'Las cuentas ocultas no aparecen en tus listas de no seguidores, fans y mutuos. Toca un usuario para abrir su perfil de Instagram.';
 
   @override
   String get hiddenEmpty => 'No hay cuentas ocultas';
@@ -487,16 +487,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hiddenReasonTitle => '¿Por qué ocultarla?';
 
   @override
-  String get hiddenReasonInactive => 'Desactivada o eliminada';
+  String get hiddenReasonInactive => 'Posiblemente desactivada';
 
   @override
   String get hiddenReasonRenamed => 'Cambió de usuario';
 
   @override
-  String get hiddenReasonOther => 'Solo quitar de la lista';
+  String get hiddenReasonOther => 'Oculta en listas';
 
   @override
-  String get hiddenReasonUnknown => 'Sin motivo';
+  String get hiddenReasonUnknown => 'Oculta antes';
 
   @override
   String hiddenToast(String username) {
@@ -531,6 +531,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Oculta';
+
+  @override
+  String get hiddenListTitle => 'Ocultas solo en listas';
+
+  @override
+  String get hiddenListNote =>
+      'Si dejan de seguirte, vuelven a aparecer en la comparación de registros.';
+
+  @override
+  String get hiddenGoneTitle => 'También fuera de las comparaciones';
+
+  @override
+  String get hiddenGoneNote =>
+      'Parecen desactivadas, eliminadas o renombradas, así que no cuentan como dejar de seguir en la comparación de registros.';
 
   @override
   String get faqTitle => 'Preguntas Frecuentes';

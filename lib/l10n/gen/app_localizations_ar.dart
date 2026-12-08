@@ -460,7 +460,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'حسابات أخفيتها من نتائجك. لا تظهر الحسابات المخفية في قوائم غير المتابعين والمعجبين والمتابعة المتبادلة. ولا تظهر الحسابات المعطّلة أو المحذوفة أو التي غيّرت اسم المستخدم في مقارنات السجل أيضًا، أما الحساب الذي أخفيته بخيار «إزالته من القائمة فقط» فيعود للظهور هناك إذا ألغى متابعتك. أظهِر أي حساب لتعود إليه فورًا.';
+      'الحسابات المخفية لا تظهر في قوائم غير المتابِعين والمعجبين والمتابعة المتبادلة. اضغط على اسم المستخدم لفتح ملف Instagram.';
 
   @override
   String get hiddenEmpty => 'لا توجد حسابات مخفية';
@@ -476,16 +476,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hiddenReasonTitle => 'لماذا تخفيه؟';
 
   @override
-  String get hiddenReasonInactive => 'حساب معطّل أو محذوف';
+  String get hiddenReasonInactive => 'غالبًا معطّل';
 
   @override
   String get hiddenReasonRenamed => 'غيّر اسم المستخدم';
 
   @override
-  String get hiddenReasonOther => 'إزالته من القائمة فقط';
+  String get hiddenReasonOther => 'مخفي من القوائم';
 
   @override
-  String get hiddenReasonUnknown => 'بلا سبب';
+  String get hiddenReasonUnknown => 'مخفي سابقًا';
 
   @override
   String hiddenToast(String username) {
@@ -520,6 +520,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'مخفي';
+
+  @override
+  String get hiddenListTitle => 'مخفية من القوائم فقط';
+
+  @override
+  String get hiddenListNote =>
+      'إذا ألغوا متابعتك فسيظهرون مجددًا في مقارنة السجلات.';
+
+  @override
+  String get hiddenGoneTitle => 'مستبعدة من المقارنات أيضًا';
+
+  @override
+  String get hiddenGoneNote =>
+      'تبدو معطّلة أو محذوفة أو بأسماء جديدة، لذلك لا تُحسب إلغاء متابعة في مقارنة السجلات.';
 
   @override
   String get faqTitle => 'الأسئلة الشائعة';

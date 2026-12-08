@@ -34,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('@gone.user'), findsOneWidget);
-    expect(find.text('비활성화·탈퇴한 계정 · 2026-12-04 숨김'), findsOneWidget);
+    expect(find.text('비활성·탈퇴 추정 · 2026-12-04 숨김'), findsOneWidget);
 
     await tester.tap(find.text('다시 보이기'));
     await tester.pumpAndSettle();
@@ -45,6 +45,24 @@ void main() {
     await tester.tap(find.text('되돌리기'));
     await tester.pumpAndSettle();
     expect(find.text('@gone.user'), findsOneWidget);
+  });
+
+  testWidgets('groups list-only hides apart from accounts left out of comparisons', (tester) async {
+    final store = HiddenAccountsStore();
+    await store.hide('instagram', 'gone.user', HideReason.inactive, now: DateTime(2026, 12, 4));
+    await store.hide('instagram', 'new.name', HideReason.renamed, now: DateTime(2026, 12, 4));
+    await store.hide('instagram', 'just.hide', HideReason.other, now: DateTime(2026, 12, 5));
+    await tester.pumpWidget(_app(HiddenAccountsScreen(store: store)));
+    await tester.pumpAndSettle();
+
+    expect(find.text('숨긴 계정 3'), findsOneWidget);
+    expect(find.text('비교에서도 뺀 계정'), findsOneWidget);
+    expect(find.text('목록에서만 숨긴 계정'), findsOneWidget);
+    expect(find.text('나를 언팔하면 기록 비교에는 다시 보여요.'), findsOneWidget);
+    expect(find.text('아이디 변경 · 2026-12-04 숨김'), findsOneWidget);
+    // 목록에서만 숨긴 계정은 이유 대신 날짜만 보여 줍니다.
+    expect(find.text('2026-12-05 숨김'), findsOneWidget);
+    expect(find.textContaining('그냥'), findsNothing);
   });
 
   testWidgets('comparison leaves hidden accounts out of the lost list and can hide more', (tester) async {

@@ -447,7 +447,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      '분석 결과에서 숨긴 계정이에요. 숨긴 계정은 언팔로워·팬·맞팔 목록에서 빠져요. 비활성화·탈퇴했거나 아이디를 바꾼 계정은 기록 비교에서도 빠지고, \'그냥 목록에서 빼기\'로 숨긴 계정은 나를 언팔하면 기록 비교에 다시 보여요. 다시 보이게 하면 바로 목록에 돌아와요.';
+      '숨긴 계정은 분석 결과의 언팔로워·팬·맞팔 목록에서 빠져요. 아이디를 누르면 인스타그램 프로필을 열어요.';
 
   @override
   String get hiddenEmpty => '숨긴 계정이 없어요';
@@ -463,16 +463,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hiddenReasonTitle => '왜 숨기나요?';
 
   @override
-  String get hiddenReasonInactive => '비활성화·탈퇴한 계정';
+  String get hiddenReasonInactive => '비활성·탈퇴 추정';
 
   @override
-  String get hiddenReasonRenamed => '아이디를 바꾼 계정';
+  String get hiddenReasonRenamed => '아이디 변경';
 
   @override
-  String get hiddenReasonOther => '그냥 목록에서 빼기';
+  String get hiddenReasonOther => '목록에서만 숨김';
 
   @override
-  String get hiddenReasonUnknown => '이유 없음';
+  String get hiddenReasonUnknown => '예전에 숨김';
 
   @override
   String hiddenToast(String username) {
@@ -507,6 +507,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hiddenBadge => '숨긴 계정';
+
+  @override
+  String get hiddenListTitle => '목록에서만 숨긴 계정';
+
+  @override
+  String get hiddenListNote => '나를 언팔하면 기록 비교에는 다시 보여요.';
+
+  @override
+  String get hiddenGoneTitle => '비교에서도 뺀 계정';
+
+  @override
+  String get hiddenGoneNote =>
+      '비활성화·탈퇴했거나 아이디를 바꾼 것으로 보여, 기록 비교의 언팔 수에도 넣지 않아요.';
 
   @override
   String get faqTitle => '자주 묻는 질문';

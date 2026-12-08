@@ -473,7 +473,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Comptes que vous avez masqués dans vos résultats. Les comptes masqués n’apparaissent plus dans vos listes d’unfollowers, de fans et d’abonnements mutuels. Les comptes désactivés, supprimés ou renommés sont aussi exclus des comparaisons d’historique, mais un compte masqué avec « Simplement retirer de la liste » y réapparaît s’il se désabonne de vous. Réaffichez-en un et il revient aussitôt.';
+      'Les comptes masqués n\'apparaissent plus dans vos listes de non-abonnés, fans et abonnements mutuels. Touchez un nom pour ouvrir le profil Instagram.';
 
   @override
   String get hiddenEmpty => 'Aucun compte masqué';
@@ -489,16 +489,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hiddenReasonTitle => 'Pourquoi le masquer ?';
 
   @override
-  String get hiddenReasonInactive => 'Désactivé ou supprimé';
+  String get hiddenReasonInactive => 'Probablement désactivé';
 
   @override
-  String get hiddenReasonRenamed => 'Nom d’utilisateur changé';
+  String get hiddenReasonRenamed => 'Nom d\'utilisateur changé';
 
   @override
-  String get hiddenReasonOther => 'Simplement retirer de la liste';
+  String get hiddenReasonOther => 'Masqué des listes';
 
   @override
-  String get hiddenReasonUnknown => 'Sans raison';
+  String get hiddenReasonUnknown => 'Masqué auparavant';
 
   @override
   String hiddenToast(String username) {
@@ -533,6 +533,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Masqué';
+
+  @override
+  String get hiddenListTitle => 'Masqués des listes uniquement';
+
+  @override
+  String get hiddenListNote =>
+      'S\'ils se désabonnent, ils réapparaissent dans la comparaison des relevés.';
+
+  @override
+  String get hiddenGoneTitle => 'Aussi exclus des comparaisons';
+
+  @override
+  String get hiddenGoneNote =>
+      'Ils semblent désactivés, supprimés ou renommés : ils ne comptent pas comme désabonnements dans la comparaison des relevés.';
 
   @override
   String get faqTitle => 'Questions Fréquentes';

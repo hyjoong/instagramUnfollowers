@@ -463,7 +463,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Аккаунты, которые вы скрыли в результатах. Скрытые аккаунты не показываются в списках отписчиков, фанатов и взаимных подписок. Деактивированные, удалённые или сменившие имя аккаунты не попадают и в сравнения истории, а аккаунт, скрытый через «Просто убрать из списка», снова появится там, если отпишется от вас. Покажите аккаунт снова — и он сразу вернётся.';
+      'Скрытые аккаунты не попадают в списки неподписавшихся, фанатов и взаимных подписок. Нажмите на имя, чтобы открыть профиль в Instagram.';
 
   @override
   String get hiddenEmpty => 'Скрытых аккаунтов нет';
@@ -479,16 +479,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hiddenReasonTitle => 'Почему скрываете?';
 
   @override
-  String get hiddenReasonInactive => 'Деактивирован или удалён';
+  String get hiddenReasonInactive => 'Вероятно, деактивирован';
 
   @override
-  String get hiddenReasonRenamed => 'Сменил имя пользователя';
+  String get hiddenReasonRenamed => 'Сменил имя';
 
   @override
-  String get hiddenReasonOther => 'Просто убрать из списка';
+  String get hiddenReasonOther => 'Скрыт из списков';
 
   @override
-  String get hiddenReasonUnknown => 'Без причины';
+  String get hiddenReasonUnknown => 'Скрыт ранее';
 
   @override
   String hiddenToast(String username) {
@@ -523,6 +523,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Скрыт';
+
+  @override
+  String get hiddenListTitle => 'Скрыты только из списков';
+
+  @override
+  String get hiddenListNote =>
+      'Если они отпишутся, то снова появятся в сравнении записей.';
+
+  @override
+  String get hiddenGoneTitle => 'Исключены и из сравнений';
+
+  @override
+  String get hiddenGoneNote =>
+      'Похоже, они деактивированы, удалены или переименованы, поэтому не считаются отписками в сравнении записей.';
 
   @override
   String get faqTitle => 'Часто задаваемые вопросы';

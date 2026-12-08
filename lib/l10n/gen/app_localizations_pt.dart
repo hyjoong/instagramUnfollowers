@@ -467,7 +467,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Contas que você ocultou dos resultados. Contas ocultas ficam fora das listas de unfollowers, fãs e seguidores mútuos. Contas desativadas, excluídas ou que mudaram de nome de usuário também ficam fora das comparações do histórico, mas uma conta que você ocultou com \'Só tirar da lista\' volta a aparecer ali se deixar de seguir você. Mostre uma de novo e ela volta na hora.';
+      'Contas ocultas ficam fora das suas listas de não seguidores, fãs e mútuos. Toque no usuário para abrir o perfil do Instagram.';
 
   @override
   String get hiddenEmpty => 'Nenhuma conta oculta';
@@ -483,16 +483,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hiddenReasonTitle => 'Por que ocultar?';
 
   @override
-  String get hiddenReasonInactive => 'Desativada ou excluída';
+  String get hiddenReasonInactive => 'Provavelmente desativada';
 
   @override
-  String get hiddenReasonRenamed => 'Mudou de nome de usuário';
+  String get hiddenReasonRenamed => 'Mudou de usuário';
 
   @override
-  String get hiddenReasonOther => 'Só tirar da lista';
+  String get hiddenReasonOther => 'Oculta nas listas';
 
   @override
-  String get hiddenReasonUnknown => 'Sem motivo';
+  String get hiddenReasonUnknown => 'Oculta antes';
 
   @override
   String hiddenToast(String username) {
@@ -527,6 +527,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Oculta';
+
+  @override
+  String get hiddenListTitle => 'Ocultas só nas listas';
+
+  @override
+  String get hiddenListNote =>
+      'Se deixarem de seguir você, voltam a aparecer na comparação de registros.';
+
+  @override
+  String get hiddenGoneTitle => 'Também fora das comparações';
+
+  @override
+  String get hiddenGoneNote =>
+      'Parecem desativadas, excluídas ou renomeadas, então não contam como deixar de seguir na comparação de registros.';
 
   @override
   String get faqTitle => 'Perguntas Frequentes';

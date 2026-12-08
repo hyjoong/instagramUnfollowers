@@ -464,7 +464,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hiddenIntro =>
-      'Sonuçlarınızdan gizlediğiniz hesaplar. Gizlenen hesaplar takip etmeyenler, hayranlar ve karşılıklı takip listelerinde görünmez. Devre dışı, silinmiş veya kullanıcı adını değiştirmiş hesaplar geçmiş karşılaştırmalarında da görünmez; ancak \'Sadece listeden çıkar\' ile gizlediğiniz bir hesap sizi takipten çıkarsa orada yeniden görünür. Tekrar gösterdiğinizde hemen geri gelir.';
+      'Gizlenen hesaplar takip etmeyenler, hayranlar ve karşılıklı takip listelerinde görünmez. Instagram profilini açmak için kullanıcı adına dokun.';
 
   @override
   String get hiddenEmpty => 'Gizlenen hesap yok';
@@ -480,16 +480,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hiddenReasonTitle => 'Neden gizliyorsunuz?';
 
   @override
-  String get hiddenReasonInactive => 'Devre dışı veya silinmiş';
+  String get hiddenReasonInactive => 'Muhtemelen devre dışı';
 
   @override
-  String get hiddenReasonRenamed => 'Kullanıcı adını değiştirmiş';
+  String get hiddenReasonRenamed => 'Kullanıcı adı değişti';
 
   @override
-  String get hiddenReasonOther => 'Sadece listeden çıkar';
+  String get hiddenReasonOther => 'Listelerden gizlendi';
 
   @override
-  String get hiddenReasonUnknown => 'Neden yok';
+  String get hiddenReasonUnknown => 'Önceden gizlendi';
 
   @override
   String hiddenToast(String username) {
@@ -524,6 +524,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hiddenBadge => 'Gizli';
+
+  @override
+  String get hiddenListTitle => 'Yalnızca listelerden gizlenenler';
+
+  @override
+  String get hiddenListNote =>
+      'Seni takipten çıkarlarsa kayıt karşılaştırmasında yeniden görünürler.';
+
+  @override
+  String get hiddenGoneTitle => 'Karşılaştırmalardan da çıkarılanlar';
+
+  @override
+  String get hiddenGoneNote =>
+      'Bu hesaplar devre dışı, silinmiş ya da adı değişmiş görünüyor; kayıt karşılaştırmasında takipten çıkma sayılmazlar.';
 
   @override
   String get faqTitle => 'Sık Sorulan Sorular';
