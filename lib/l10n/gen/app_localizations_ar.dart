@@ -269,7 +269,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'قد يكون بعض الحسابات التي اختفت من القائمة قد عطّل حسابه أو حذفه بدل إلغاء المتابعة. افتح الملف الشخصي للتأكد.';
+      'قد يكون بعض الحسابات التي اختفت من القائمة قد عطّل حسابه أو حذفه أو غيّر اسم المستخدم بدل إلغاء المتابعة. افتح الملف الشخصي للتأكد، وأخفِ هذه الحسابات.';
 
   @override
   String get compareNoChange => 'لا تغيير';
@@ -283,6 +283,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get compareLost => 'ألغوا المتابعة';
+
+  @override
+  String get compareVanishedTitle =>
+      'حسابات اختفت (على الأرجح معطّلة أو محذوفة)';
+
+  @override
+  String get compareVanishedNote =>
+      'اختفت هذه الحسابات المتبادلة من متابعيك ومن قائمة من تتابعهم معًا. الأرجح أنها عُطّلت أو حُذفت لا أنها ألغت متابعتك، لذلك لا تُحسب ضمن إلغاء المتابعة.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count منها حسابات لم تكن تتابعها، لذا لا يمكن التمييز بين إلغاء المتابعة والحساب المعطّل أو المحذوف. اضغط على الملف الشخصي للتحقق.';
+  }
 
   @override
   String get appSettingsTitle => 'إعدادات التطبيق';
@@ -443,6 +456,86 @@ class AppLocalizationsAr extends AppLocalizations {
       'نذكّرك بعد أسبوعين من التحليل لتتحقق مجددًا بملف جديد';
 
   @override
+  String get hiddenTitle => 'الحسابات المخفية';
+
+  @override
+  String get hiddenIntro =>
+      'الحسابات المخفية لا تظهر في قوائم غير المتابِعين والمعجبين والمتابعة المتبادلة. اضغط على اسم المستخدم لفتح ملف Instagram.';
+
+  @override
+  String get hiddenEmpty => 'لا توجد حسابات مخفية';
+
+  @override
+  String get hiddenEmptyBody =>
+      'ستظهر هنا الحسابات التي تخفيها من قائمة غير المتابعين أو المعجبين أو المتابعة المتبادلة، أو من مقارنة السجل.';
+
+  @override
+  String get hiddenHide => 'إخفاء';
+
+  @override
+  String get hiddenReasonTitle => 'لماذا تخفيه؟';
+
+  @override
+  String get hiddenReasonInactive => 'غالبًا معطّل';
+
+  @override
+  String get hiddenReasonRenamed => 'غيّر اسم المستخدم';
+
+  @override
+  String get hiddenReasonOther => 'مخفي من القوائم';
+
+  @override
+  String get hiddenReasonUnknown => 'مخفي سابقًا';
+
+  @override
+  String hiddenToast(String username) {
+    return 'تم إخفاء @$username. سيُستبعد من التحليلات القادمة أيضًا.';
+  }
+
+  @override
+  String get hiddenUndo => 'تراجع';
+
+  @override
+  String get hiddenUnhide => 'إظهار مجددًا';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'أصبح @$username ظاهرًا مجددًا.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'أُخفي في $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'الحسابات المخفية ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'تم استبعاد $count من الحسابات المخفية';
+  }
+
+  @override
+  String get hiddenBadge => 'مخفي';
+
+  @override
+  String get hiddenListTitle => 'مخفية من القوائم فقط';
+
+  @override
+  String get hiddenListNote =>
+      'إذا ألغوا متابعتك فسيظهرون مجددًا في مقارنة السجلات.';
+
+  @override
+  String get hiddenGoneTitle => 'مستبعدة من المقارنات أيضًا';
+
+  @override
+  String get hiddenGoneNote =>
+      'تبدو معطّلة أو محذوفة أو بأسماء جديدة، لذلك لا تُحسب إلغاء متابعة في مقارنة السجلات.';
+
+  @override
   String get faqTitle => 'الأسئلة الشائعة';
 
   @override
@@ -488,7 +581,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'تعكس النتائج القوائم الموجودة في ملفات التصدير وقد تختلف عن الحالة الحالية في Instagram. قد يؤثر وقت التصدير والفترة المحددة والحسابات المحذوفة أو المعطّلة في القوائم والأعداد.\n\nاختر كل الوقت عند التصدير وتحقق من تضمين جميع ملفات المتابعين والحسابات التي تتابعها. حتى التصدير الجديد لا يضمن مطابقة الحالة الحالية للحسابات.';
+      'تعكس النتائج القوائم الموجودة في ملفات التصدير وقد تختلف عن الحالة الحالية في Instagram. قد يؤثر وقت التصدير والفترة المحددة والحسابات المعطّلة أو المحذوفة أو التي غيّرت اسم المستخدم في القوائم والأعداد.\n\nاختر كل الوقت عند التصدير وتحقق من تضمين جميع ملفات المتابعين والحسابات التي تتابعها. حتى التصدير الجديد لا يضمن مطابقة الحالة الحالية للحسابات.';
 
   @override
   String get faqFileSelectErrorQuestion => 'لا يمكنني تحديد ملف ZIP';

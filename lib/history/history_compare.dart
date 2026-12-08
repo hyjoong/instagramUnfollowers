@@ -73,6 +73,8 @@ class HistoryDiff {
     required this.lostFollowers,
     required this.newFollowers,
     required this.renamed,
+    this.vanished = const [],
+    this.uncertainLost = const [],
   });
 
   final HistorySnapshot older;
@@ -80,6 +82,13 @@ class HistoryDiff {
   final List<String> lostFollowers;
   final List<String> newFollowers;
   final List<RenamedAccount> renamed;
+
+  /// 맞팔이던 계정이 내 팔로워와 팔로잉에서 함께 사라진 경우. 언팔보다 비활성화·탈퇴일 가능성이 높아
+  /// lostFollowers에서 빼고 따로 보여 줍니다.
+  final List<String> vanished;
+
+  /// lostFollowers 중 내가 팔로우하지 않던 계정. 언팔인지 비활성화·탈퇴인지 알 단서가 없습니다.
+  final List<String> uncertainLost;
 
   int get followerChange => newer.followers.length - older.followers.length;
 }
@@ -100,12 +109,26 @@ HistoryDiff compareSnapshots(HistorySnapshot a, HistorySnapshot b) {
   lost = lost.where((name) => !renamedFrom.contains(name)).toList();
   gained = gained.where((name) => !renamedTo.contains(name)).toList();
 
+  // 살아 있는 계정은 내 팔로잉 목록에 남아 있습니다. 내가 팔로우하던 계정이 팔로워와 팔로잉에서
+  // 함께 사라졌다면 계정이 비활성화·탈퇴로 안 보이게 된 경우로 봅니다.
+  final vanished = [
+    for (final name in lost)
+      if (older.following.contains(name) && !newer.following.contains(name)) name,
+  ];
+  lost = lost.where((name) => !vanished.contains(name)).toList();
+  final uncertainLost = [
+    for (final name in lost)
+      if (!older.following.contains(name)) name,
+  ];
+
   return HistoryDiff(
     older: older,
     newer: newer,
     lostFollowers: lost,
     newFollowers: gained,
     renamed: renamed,
+    vanished: vanished,
+    uncertainLost: uncertainLost,
   );
 }
 

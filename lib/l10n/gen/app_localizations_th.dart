@@ -270,7 +270,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'บัญชีที่หายไปจากรายชื่อบางส่วนอาจไม่ได้เลิกติดตาม แต่ปิดใช้งานหรือลบบัญชีไปแล้ว ลองแตะโปรไฟล์เพื่อตรวจสอบ';
+      'บัญชีที่หายไปจากรายชื่อบางส่วนอาจไม่ได้เลิกติดตาม แต่ปิดใช้งาน ลบบัญชี หรือเปลี่ยนชื่อผู้ใช้ ลองแตะโปรไฟล์เพื่อตรวจสอบ แล้วซ่อนบัญชีเหล่านั้นไว้';
 
   @override
   String get compareNoChange => 'ไม่มีการเปลี่ยนแปลง';
@@ -283,6 +283,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get compareLost => 'เลิกติดตาม';
+
+  @override
+  String get compareVanishedTitle => 'บัญชีที่หายไป (น่าจะปิดใช้งานหรือลบแล้ว)';
+
+  @override
+  String get compareVanishedNote =>
+      'บัญชีที่เคยติดตามกันและกันหายไปทั้งจากผู้ติดตามและรายการที่คุณติดตาม มีแนวโน้มว่าถูกปิดใช้งานหรือลบมากกว่าเลิกติดตามคุณ จึงไม่นับเป็นการเลิกติดตาม';
+
+  @override
+  String compareUncertainNote(String count) {
+    return 'ในจำนวนนี้ $count บัญชีเป็นบัญชีที่คุณไม่ได้ติดตาม จึงแยกไม่ได้ว่าเลิกติดตามหรือปิดใช้งาน/ลบบัญชี แตะที่โปรไฟล์เพื่อตรวจสอบ';
+  }
 
   @override
   String get appSettingsTitle => 'การตั้งค่าแอป';
@@ -444,6 +456,86 @@ class AppLocalizationsTh extends AppLocalizations {
       'เตือนให้ตรวจสอบอีกครั้งด้วยไฟล์ใหม่ในอีก 2 สัปดาห์หลังการวิเคราะห์';
 
   @override
+  String get hiddenTitle => 'บัญชีที่ซ่อน';
+
+  @override
+  String get hiddenIntro =>
+      'บัญชีที่ซ่อนจะไม่แสดงในรายการคนเลิกติดตาม แฟน และติดตามกันและกัน แตะชื่อผู้ใช้เพื่อเปิดโปรไฟล์ Instagram';
+
+  @override
+  String get hiddenEmpty => 'ไม่มีบัญชีที่ซ่อน';
+
+  @override
+  String get hiddenEmptyBody =>
+      'บัญชีที่คุณซ่อนจากรายชื่อผู้ที่ไม่ฟอลโลว์กลับ แฟน หรือฟอลโลว์กันและกัน หรือจากการเปรียบเทียบประวัติจะแสดงที่นี่';
+
+  @override
+  String get hiddenHide => 'ซ่อน';
+
+  @override
+  String get hiddenReasonTitle => 'ซ่อนเพราะอะไร?';
+
+  @override
+  String get hiddenReasonInactive => 'น่าจะปิดใช้งาน';
+
+  @override
+  String get hiddenReasonRenamed => 'เปลี่ยนชื่อผู้ใช้';
+
+  @override
+  String get hiddenReasonOther => 'ซ่อนจากรายการ';
+
+  @override
+  String get hiddenReasonUnknown => 'ซ่อนไว้ก่อนหน้า';
+
+  @override
+  String hiddenToast(String username) {
+    return 'ซ่อน @$username แล้ว จะไม่แสดงในการวิเคราะห์ครั้งต่อไปด้วย';
+  }
+
+  @override
+  String get hiddenUndo => 'เลิกทำ';
+
+  @override
+  String get hiddenUnhide => 'แสดงอีกครั้ง';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'แสดง @$username อีกครั้งแล้ว';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'ซ่อนเมื่อ $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'บัญชีที่ซ่อน ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'ไม่นับบัญชีที่ซ่อน $count บัญชี';
+  }
+
+  @override
+  String get hiddenBadge => 'ซ่อนอยู่';
+
+  @override
+  String get hiddenListTitle => 'ซ่อนจากรายการเท่านั้น';
+
+  @override
+  String get hiddenListNote =>
+      'ถ้าเขาเลิกติดตามคุณ จะกลับมาแสดงในการเปรียบเทียบบันทึก';
+
+  @override
+  String get hiddenGoneTitle => 'ไม่นับในการเปรียบเทียบด้วย';
+
+  @override
+  String get hiddenGoneNote =>
+      'บัญชีเหล่านี้ดูเหมือนปิดใช้งาน ลบ หรือเปลี่ยนชื่อ จึงไม่นับเป็นการเลิกติดตามในการเปรียบเทียบบันทึก';
+
+  @override
   String get faqTitle => 'คำถามที่พบบ่อย';
 
   @override
@@ -487,7 +579,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'ผลลัพธ์อ้างอิงรายชื่อในไฟล์ส่งออกและอาจต่างจาก Instagram ในปัจจุบัน เวลาที่ส่งออก ช่วงเวลาที่เลือก และบัญชีที่ถูกลบหรือปิดใช้งานอาจส่งผลต่อรายชื่อและจำนวน\n\nเลือกช่วงเวลาทั้งหมดเมื่อส่งออก และตรวจสอบว่ามีไฟล์ผู้ติดตามและบัญชีที่คุณติดตามครบทุกไฟล์ แม้ไฟล์ส่งออกใหม่ก็ไม่รับประกันว่าจะตรงกับสถานะบัญชีปัจจุบัน';
+      'ผลลัพธ์อ้างอิงรายชื่อในไฟล์ส่งออกและอาจต่างจาก Instagram ในปัจจุบัน เวลาที่ส่งออก ช่วงเวลาที่เลือก และบัญชีที่ปิดใช้งาน ถูกลบ หรือเปลี่ยนชื่อผู้ใช้อาจส่งผลต่อรายชื่อและจำนวน\n\nเลือกช่วงเวลาทั้งหมดเมื่อส่งออก และตรวจสอบว่ามีไฟล์ผู้ติดตามและบัญชีที่คุณติดตามครบทุกไฟล์ แม้ไฟล์ส่งออกใหม่ก็ไม่รับประกันว่าจะตรงกับสถานะบัญชีปัจจุบัน';
 
   @override
   String get faqFileSelectErrorQuestion => 'ฉันไม่สามารถเลือกไฟล์ ZIP ได้';

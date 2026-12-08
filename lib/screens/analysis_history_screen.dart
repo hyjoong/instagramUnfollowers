@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'dart:async';
 import 'analysis_visualization_screen.dart';
 import 'history_compare_screen.dart';
+import 'hidden_accounts_screen.dart';
+import '../hidden/hidden_accounts.dart';
 import '../history/history_compare.dart';
 import 'package:share_plus/share_plus.dart';
 import '../ads/ad_consent_controller.dart';
@@ -54,6 +56,20 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
     super.initState();
     _loadHistory();
     _setupAutoRefresh();
+    _hidden.addListener(_hiddenChanged);
+    _hidden.load().then((_) => _hiddenChanged());
+  }
+
+  final _hidden = HiddenAccountsStore.instance;
+
+  void _hiddenChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _openHidden() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const HiddenAccountsScreen()),
+    );
   }
 
   Future<void> _setupAutoRefresh() async {
@@ -72,6 +88,7 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
   @override
   void dispose() {
     _refreshTimer?.cancel();
+    _hidden.removeListener(_hiddenChanged);
     super.dispose();
   }
 
@@ -80,7 +97,8 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
       final prefs = await SharedPreferences.getInstance();
       final historyJson = prefs.getStringList('analysis_history') ?? [];
       // 5초마다 다시 읽으므로, 내용이 그대로면 비교를 다시 계산하지 않습니다.
-      final signature = '${historyJson.length}:${historyJson.isEmpty ? '' : historyJson.first.hashCode}';
+      final signature =
+          '${historyJson.length}:${historyJson.isEmpty ? '' : historyJson.first.hashCode}';
       if (signature == _loadedSignature && !_isLoading) return;
 
       final decoded = historyJson
@@ -114,7 +132,6 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
         _selectedIds.removeWhere((id) => !_history.any((r) => r.id == id));
         _isLoading = false;
       });
-
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -255,6 +272,35 @@ ${l10n.historyShareFooter}
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        // 숨긴 계정이 있을 때만 제목 아래에 개수 칩을 보여 줍니다. 설정에서는 항상 들어갈 수 있습니다.
+        bottom: _hidden.count > 0 && !_selecting
+            ? PreferredSize(
+                preferredSize: const Size.fromHeight(44),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: ActionChip(
+                      avatar: const Icon(Icons.visibility_off_outlined,
+                          size: 16, color: Color(0xFFEC4899)),
+                      label: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Text(_l10n.hiddenEntry('${_hidden.count}')),
+                        const Icon(Icons.chevron_right,
+                            size: 16, color: Colors.black45),
+                      ]),
+                      labelStyle:
+                          const TextStyle(fontSize: 13, color: Colors.black87),
+                      backgroundColor: const Color(0xFFFDF2F8),
+                      side: BorderSide.none,
+                      shape: const StadiumBorder(),
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      onPressed: _openHidden,
+                    ),
+                  ),
+                ),
+              )
+            : null,
         actions: [
           if (_history.length >= 2)
             TextButton(
@@ -262,7 +308,8 @@ ${l10n.historyShareFooter}
                 _selecting = !_selecting;
                 _selectedIds.clear();
               }),
-              child: Text(_selecting ? _l10n.commonCancel : _l10n.historyCompare,
+              child: Text(
+                  _selecting ? _l10n.commonCancel : _l10n.historyCompare,
                   style: const TextStyle(color: Color(0xFFEC4899))),
             ),
         ],
@@ -436,7 +483,8 @@ ${l10n.historyShareFooter}
                 children: [
                   Text(
                     snapshot.dateFromFileName
-                        ? _l10n.historyExportedOn(formatSnapshotDate(snapshot, _l10n))
+                        ? _l10n.historyExportedOn(
+                            formatSnapshotDate(snapshot, _l10n))
                         : formatSnapshotDate(snapshot, _l10n),
                     style: const TextStyle(
                       fontSize: 17,
@@ -446,7 +494,10 @@ ${l10n.historyShareFooter}
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    _l10n.historyCounts('${result.totalFollowers}', '${result.totalFollowing}', '${result.unfollowersCount}'),
+                    _l10n.historyCounts(
+                        '${result.totalFollowers}',
+                        '${result.totalFollowing}',
+                        '${result.unfollowersCount}'),
                     style: const TextStyle(fontSize: 13, color: Colors.black54),
                   ),
                   const SizedBox(height: 8),
@@ -475,11 +526,14 @@ ${l10n.historyShareFooter}
                   }
                 },
                 itemBuilder: (_) => [
-                  PopupMenuItem(value: 'stats', child: Text(_l10n.historyViewStats)),
-                  PopupMenuItem(value: 'share', child: Text(_l10n.historyShare)),
+                  PopupMenuItem(
+                      value: 'stats', child: Text(_l10n.historyViewStats)),
+                  PopupMenuItem(
+                      value: 'share', child: Text(_l10n.historyShare)),
                   PopupMenuItem(
                     value: 'delete',
-                    child: Text(_l10n.commonDelete, style: const TextStyle(color: Colors.red)),
+                    child: Text(_l10n.commonDelete,
+                        style: const TextStyle(color: Colors.red)),
                   ),
                 ],
               ),
@@ -495,7 +549,12 @@ ${l10n.historyShareFooter}
       return Text(_l10n.historyFirstRecord,
           style: const TextStyle(fontSize: 12, color: Colors.grey));
     }
-    final lost = diff.lostFollowers.length;
+    // 언팔이 아닌 숨긴 계정(비활성화·탈퇴, 아이디 변경)은 언팔 수에서 뺍니다. 비교 화면과 같은 기준입니다.
+    final excluded =
+        _hidden.notUnfollowNames('instagram', newer: diff.newer.date);
+    final lost = diff.lostFollowers
+        .where((name) => !excluded.contains(name.toLowerCase()))
+        .length;
     final gained = diff.newFollowers.length;
     final noChange = lost == 0 && gained == 0 && diff.renamed.isEmpty;
     return Container(
@@ -539,7 +598,6 @@ ${l10n.historyShareFooter}
       ),
     );
   }
-
 }
 
 class AnalysisResult {

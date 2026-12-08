@@ -271,7 +271,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Sesetengah akaun yang hilang daripada senarai mungkin menyahaktifkan atau memadam akaun, bukan unfollow. Ketik profil untuk menyemak.';
+      'Sesetengah akaun yang hilang daripada senarai mungkin menyahaktifkan, memadam atau menukar nama pengguna akaun, bukan unfollow. Ketik profil untuk menyemak dan sembunyikan akaun tersebut.';
 
   @override
   String get compareNoChange => 'Tiada perubahan';
@@ -285,6 +285,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get compareLost => 'Unfollow';
+
+  @override
+  String get compareVanishedTitle =>
+      'Akaun yang hilang (mungkin dinyahaktifkan atau dipadam)';
+
+  @override
+  String get compareVanishedNote =>
+      'Akaun saling ikut ini hilang daripada pengikut dan senarai yang anda ikuti. Kemungkinan besar akaun itu dinyahaktifkan atau dipadam, bukan berhenti mengikuti anda, jadi ia tidak dikira sebagai unfollow.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count daripadanya ialah akaun yang anda tidak ikuti, jadi kami tidak dapat membezakan unfollow dengan akaun yang dinyahaktifkan atau dipadam. Ketik profil untuk menyemak.';
+  }
 
   @override
   String get appSettingsTitle => 'Tetapan aplikasi';
@@ -450,6 +463,86 @@ class AppLocalizationsMs extends AppLocalizations {
       'Mengingatkan untuk menyemak semula dengan fail baharu 2 minggu selepas analisis';
 
   @override
+  String get hiddenTitle => 'Akaun tersembunyi';
+
+  @override
+  String get hiddenIntro =>
+      'Akaun tersembunyi tidak muncul dalam senarai nyahikut, peminat dan saling ikut anda. Ketik nama pengguna untuk membuka profil Instagram.';
+
+  @override
+  String get hiddenEmpty => 'Tiada akaun tersembunyi';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Akaun yang anda sembunyikan daripada senarai unfollower, peminat atau saling ikut, atau perbandingan sejarah akan muncul di sini.';
+
+  @override
+  String get hiddenHide => 'Sembunyikan';
+
+  @override
+  String get hiddenReasonTitle => 'Kenapa sembunyikan?';
+
+  @override
+  String get hiddenReasonInactive => 'Mungkin dinyahaktifkan';
+
+  @override
+  String get hiddenReasonRenamed => 'Tukar nama pengguna';
+
+  @override
+  String get hiddenReasonOther => 'Disembunyikan daripada senarai';
+
+  @override
+  String get hiddenReasonUnknown => 'Disembunyikan sebelum ini';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username disembunyikan. Ia tidak akan muncul dalam analisis seterusnya.';
+  }
+
+  @override
+  String get hiddenUndo => 'Buat asal';
+
+  @override
+  String get hiddenUnhide => 'Paparkan semula';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username dipaparkan semula.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Disembunyikan $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Akaun tersembunyi ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count tersembunyi dikecualikan';
+  }
+
+  @override
+  String get hiddenBadge => 'Disembunyikan';
+
+  @override
+  String get hiddenListTitle => 'Disembunyikan daripada senarai sahaja';
+
+  @override
+  String get hiddenListNote =>
+      'Jika mereka nyahikut anda, mereka muncul semula dalam perbandingan rekod.';
+
+  @override
+  String get hiddenGoneTitle => 'Juga dikecualikan daripada perbandingan';
+
+  @override
+  String get hiddenGoneNote =>
+      'Akaun ini nampak dinyahaktifkan, dipadam atau ditukar nama, jadi tidak dikira sebagai nyahikut dalam perbandingan rekod.';
+
+  @override
   String get faqTitle => 'Soalan Lazim';
 
   @override
@@ -496,7 +589,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Hasil mencerminkan senarai dalam fail eksport dan mungkin berbeza daripada Instagram sekarang. Masa eksport, julat tarikh yang dipilih, serta akaun yang dipadam atau dinyahaktifkan boleh mempengaruhi senarai dan bilangannya.\n\nPilih Sepanjang masa semasa mengeksport dan pastikan semua fail pengikut serta akaun yang anda ikuti disertakan. Eksport baharu juga tidak menjamin padanan dengan status akaun semasa.';
+      'Hasil mencerminkan senarai dalam fail eksport dan mungkin berbeza daripada Instagram sekarang. Masa eksport, julat tarikh yang dipilih, serta akaun yang dinyahaktifkan, dipadam atau menukar nama pengguna boleh mempengaruhi senarai dan bilangannya.\n\nPilih Sepanjang masa semasa mengeksport dan pastikan semua fail pengikut serta akaun yang anda ikuti disertakan. Eksport baharu juga tidak menjamin padanan dengan status akaun semasa.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Saya tidak dapat memilih fail ZIP';

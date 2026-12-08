@@ -595,7 +595,7 @@ abstract class AppLocalizations {
   /// No description provided for @compareDisappearedNote.
   ///
   /// In ko, this message translates to:
-  /// **'목록에서 사라진 계정 중에는 언팔 대신 계정을 비활성화·삭제한 경우도 있어요. 프로필을 눌러 확인해 보세요.'**
+  /// **'목록에서 사라진 계정 중에는 언팔 대신 비활성화·탈퇴했거나 아이디를 바꾼 계정도 있어요. 프로필을 눌러 확인하고, 그런 계정은 숨겨 두세요.'**
   String get compareDisappearedNote;
 
   /// No description provided for @compareNoChange.
@@ -621,6 +621,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'언팔'**
   String get compareLost;
+
+  /// No description provided for @compareVanishedTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'사라진 계정 (비활성·탈퇴 추정)'**
+  String get compareVanishedTitle;
+
+  /// No description provided for @compareVanishedNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'맞팔이던 계정이 내 팔로워와 팔로잉에서 함께 사라졌어요. 언팔보다는 비활성화·탈퇴했을 가능성이 높아 언팔 수에서 뺐어요.'**
+  String get compareVanishedNote;
+
+  /// No description provided for @compareUncertainNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 중 {count}명은 내가 팔로우하지 않던 계정이라 언팔인지 비활성화·탈퇴인지 알 수 없어요. 프로필을 눌러 확인해 보세요.'**
+  String compareUncertainNote(String count);
 
   /// No description provided for @appSettingsTitle.
   ///
@@ -904,6 +922,138 @@ abstract class AppLocalizations {
   /// **'분석 후 2주 뒤에 새 파일로 다시 확인하라고 알려 드려요'**
   String get reminderChannelDescription;
 
+  /// No description provided for @hiddenTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정'**
+  String get hiddenTitle;
+
+  /// No description provided for @hiddenIntro.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정은 분석 결과의 언팔로워·팬·맞팔 목록에서 빠져요. 아이디를 누르면 인스타그램 프로필을 열어요.'**
+  String get hiddenIntro;
+
+  /// No description provided for @hiddenEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정이 없어요'**
+  String get hiddenEmpty;
+
+  /// No description provided for @hiddenEmptyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'분석 결과의 언팔로워·팬·맞팔 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.'**
+  String get hiddenEmptyBody;
+
+  /// No description provided for @hiddenHide.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨기기'**
+  String get hiddenHide;
+
+  /// No description provided for @hiddenReasonTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'왜 숨기나요?'**
+  String get hiddenReasonTitle;
+
+  /// No description provided for @hiddenReasonInactive.
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성·탈퇴 추정'**
+  String get hiddenReasonInactive;
+
+  /// No description provided for @hiddenReasonRenamed.
+  ///
+  /// In ko, this message translates to:
+  /// **'아이디 변경'**
+  String get hiddenReasonRenamed;
+
+  /// No description provided for @hiddenReasonOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'목록에서만 숨김'**
+  String get hiddenReasonOther;
+
+  /// No description provided for @hiddenReasonUnknown.
+  ///
+  /// In ko, this message translates to:
+  /// **'예전에 숨김'**
+  String get hiddenReasonUnknown;
+
+  /// No description provided for @hiddenToast.
+  ///
+  /// In ko, this message translates to:
+  /// **'@{username} 계정을 숨겼어요. 다음 분석에서도 빠져요.'**
+  String hiddenToast(String username);
+
+  /// No description provided for @hiddenUndo.
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get hiddenUndo;
+
+  /// No description provided for @hiddenUnhide.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 보이기'**
+  String get hiddenUnhide;
+
+  /// No description provided for @hiddenUnhidden.
+  ///
+  /// In ko, this message translates to:
+  /// **'@{username} 계정을 다시 보이게 했어요.'**
+  String hiddenUnhidden(String username);
+
+  /// No description provided for @hiddenOn.
+  ///
+  /// In ko, this message translates to:
+  /// **'{date} 숨김'**
+  String hiddenOn(String date);
+
+  /// No description provided for @hiddenEntry.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정 {count}개'**
+  String hiddenEntry(String count);
+
+  /// No description provided for @hiddenExcluded.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정 {count}개 제외'**
+  String hiddenExcluded(String count);
+
+  /// No description provided for @hiddenBadge.
+  ///
+  /// In ko, this message translates to:
+  /// **'숨긴 계정'**
+  String get hiddenBadge;
+
+  /// No description provided for @hiddenListTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'목록에서만 숨긴 계정'**
+  String get hiddenListTitle;
+
+  /// No description provided for @hiddenListNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'나를 언팔하면 기록 비교에는 다시 보여요.'**
+  String get hiddenListNote;
+
+  /// No description provided for @hiddenGoneTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'비교에서도 뺀 계정'**
+  String get hiddenGoneTitle;
+
+  /// No description provided for @hiddenGoneNote.
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성화·탈퇴했거나 아이디를 바꾼 것으로 보여, 기록 비교의 언팔 수에도 넣지 않아요.'**
+  String get hiddenGoneNote;
+
   /// No description provided for @faqTitle.
   ///
   /// In ko, this message translates to:
@@ -979,7 +1129,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqIncorrectListAnswer.
   ///
   /// In ko, this message translates to:
-  /// **'분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 삭제·비활성화 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.'**
+  /// **'분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 비활성화·탈퇴, 아이디 변경 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.'**
   String get faqIncorrectListAnswer;
 
   /// No description provided for @faqFileSelectErrorQuestion.

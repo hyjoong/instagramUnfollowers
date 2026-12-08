@@ -266,7 +266,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      '목록에서 사라진 계정 중에는 언팔 대신 계정을 비활성화·삭제한 경우도 있어요. 프로필을 눌러 확인해 보세요.';
+      '목록에서 사라진 계정 중에는 언팔 대신 비활성화·탈퇴했거나 아이디를 바꾼 계정도 있어요. 프로필을 눌러 확인하고, 그런 계정은 숨겨 두세요.';
 
   @override
   String get compareNoChange => '변화 없음';
@@ -279,6 +279,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get compareLost => '언팔';
+
+  @override
+  String get compareVanishedTitle => '사라진 계정 (비활성·탈퇴 추정)';
+
+  @override
+  String get compareVanishedNote =>
+      '맞팔이던 계정이 내 팔로워와 팔로잉에서 함께 사라졌어요. 언팔보다는 비활성화·탈퇴했을 가능성이 높아 언팔 수에서 뺐어요.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '이 중 $count명은 내가 팔로우하지 않던 계정이라 언팔인지 비활성화·탈퇴인지 알 수 없어요. 프로필을 눌러 확인해 보세요.';
+  }
 
   @override
   String get appSettingsTitle => '앱 설정';
@@ -431,6 +443,85 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reminderChannelDescription => '분석 후 2주 뒤에 새 파일로 다시 확인하라고 알려 드려요';
 
   @override
+  String get hiddenTitle => '숨긴 계정';
+
+  @override
+  String get hiddenIntro =>
+      '숨긴 계정은 분석 결과의 언팔로워·팬·맞팔 목록에서 빠져요. 아이디를 누르면 인스타그램 프로필을 열어요.';
+
+  @override
+  String get hiddenEmpty => '숨긴 계정이 없어요';
+
+  @override
+  String get hiddenEmptyBody =>
+      '분석 결과의 언팔로워·팬·맞팔 목록이나 기록 비교에서 \'숨기기\'를 누른 계정이 여기에 모여요.';
+
+  @override
+  String get hiddenHide => '숨기기';
+
+  @override
+  String get hiddenReasonTitle => '왜 숨기나요?';
+
+  @override
+  String get hiddenReasonInactive => '비활성·탈퇴 추정';
+
+  @override
+  String get hiddenReasonRenamed => '아이디 변경';
+
+  @override
+  String get hiddenReasonOther => '목록에서만 숨김';
+
+  @override
+  String get hiddenReasonUnknown => '예전에 숨김';
+
+  @override
+  String hiddenToast(String username) {
+    return '@$username 계정을 숨겼어요. 다음 분석에서도 빠져요.';
+  }
+
+  @override
+  String get hiddenUndo => '되돌리기';
+
+  @override
+  String get hiddenUnhide => '다시 보이기';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username 계정을 다시 보이게 했어요.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return '$date 숨김';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return '숨긴 계정 $count개';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '숨긴 계정 $count개 제외';
+  }
+
+  @override
+  String get hiddenBadge => '숨긴 계정';
+
+  @override
+  String get hiddenListTitle => '목록에서만 숨긴 계정';
+
+  @override
+  String get hiddenListNote => '나를 언팔하면 기록 비교에는 다시 보여요.';
+
+  @override
+  String get hiddenGoneTitle => '비교에서도 뺀 계정';
+
+  @override
+  String get hiddenGoneNote =>
+      '비활성화·탈퇴했거나 아이디를 바꾼 것으로 보여, 기록 비교의 언팔 수에도 넣지 않아요.';
+
+  @override
   String get faqTitle => '자주 묻는 질문';
 
   @override
@@ -472,7 +563,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      '분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 삭제·비활성화 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.';
+      '분석 결과는 내보내기 파일에 담긴 목록을 기준으로 하며 현재 인스타그램 화면과 다를 수 있습니다. 내보내기 시점, 선택한 기간, 계정의 비활성화·탈퇴, 아이디 변경 등이 목록과 집계에 영향을 줄 수 있습니다.\n\n내보내기 기간을 전체 기간으로 선택하고 팔로워·팔로잉 파일이 모두 포함되어 있는지 확인하세요. 새 파일을 받아도 현재 계정 상태와 일치한다고 보장할 수는 없습니다.';
 
   @override
   String get faqFileSelectErrorQuestion => 'ZIP 파일을 선택할 수 없어요';

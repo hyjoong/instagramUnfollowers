@@ -274,7 +274,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Một số tài khoản biến mất khỏi danh sách có thể đã vô hiệu hóa hoặc xóa tài khoản thay vì bỏ theo dõi. Hãy nhấn vào hồ sơ để kiểm tra.';
+      'Một số tài khoản biến mất khỏi danh sách có thể đã vô hiệu hóa, xóa tài khoản hoặc đổi tên người dùng thay vì bỏ theo dõi. Hãy nhấn vào hồ sơ để kiểm tra và ẩn những tài khoản đó.';
 
   @override
   String get compareNoChange => 'Không thay đổi';
@@ -288,6 +288,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get compareLost => 'Bỏ theo dõi';
+
+  @override
+  String get compareVanishedTitle =>
+      'Tài khoản biến mất (có thể đã vô hiệu hóa hoặc xóa)';
+
+  @override
+  String get compareVanishedNote =>
+      'Các tài khoản theo dõi lẫn nhau này đã biến mất khỏi cả người theo dõi và danh sách bạn theo dõi. Nhiều khả năng họ đã vô hiệu hóa hoặc xóa tài khoản hơn là bỏ theo dõi bạn, nên không được tính là bỏ theo dõi.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count tài khoản trong số này là tài khoản bạn không theo dõi, nên không thể phân biệt bỏ theo dõi với tài khoản đã vô hiệu hóa hoặc xóa. Nhấn vào hồ sơ để kiểm tra.';
+  }
 
   @override
   String get appSettingsTitle => 'Cài đặt ứng dụng';
@@ -450,6 +463,86 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhắc bạn kiểm tra lại bằng tệp mới sau 2 tuần kể từ lần phân tích';
 
   @override
+  String get hiddenTitle => 'Tài khoản đã ẩn';
+
+  @override
+  String get hiddenIntro =>
+      'Tài khoản đã ẩn không xuất hiện trong danh sách hủy theo dõi, người hâm mộ và theo dõi lẫn nhau. Chạm vào tên người dùng để mở trang Instagram.';
+
+  @override
+  String get hiddenEmpty => 'Không có tài khoản đã ẩn';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Tài khoản bạn ẩn khỏi danh sách không theo dõi lại, người hâm mộ, theo dõi lẫn nhau hoặc khi so sánh lịch sử sẽ hiện ở đây.';
+
+  @override
+  String get hiddenHide => 'Ẩn';
+
+  @override
+  String get hiddenReasonTitle => 'Vì sao ẩn?';
+
+  @override
+  String get hiddenReasonInactive => 'Có thể đã vô hiệu hóa';
+
+  @override
+  String get hiddenReasonRenamed => 'Đổi tên người dùng';
+
+  @override
+  String get hiddenReasonOther => 'Ẩn khỏi danh sách';
+
+  @override
+  String get hiddenReasonUnknown => 'Đã ẩn trước đây';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Đã ẩn @$username. Tài khoản sẽ không xuất hiện ở các lần phân tích sau.';
+  }
+
+  @override
+  String get hiddenUndo => 'Hoàn tác';
+
+  @override
+  String get hiddenUnhide => 'Hiện lại';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return 'Đã hiện lại @$username.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ẩn ngày $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Tài khoản đã ẩn ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return 'Không tính $count tài khoản đã ẩn';
+  }
+
+  @override
+  String get hiddenBadge => 'Đã ẩn';
+
+  @override
+  String get hiddenListTitle => 'Chỉ ẩn khỏi danh sách';
+
+  @override
+  String get hiddenListNote =>
+      'Nếu họ hủy theo dõi bạn, họ sẽ xuất hiện lại khi so sánh bản ghi.';
+
+  @override
+  String get hiddenGoneTitle => 'Cũng bỏ khỏi so sánh';
+
+  @override
+  String get hiddenGoneNote =>
+      'Các tài khoản này có vẻ đã vô hiệu hóa, xóa hoặc đổi tên nên không bị tính là hủy theo dõi khi so sánh bản ghi.';
+
+  @override
   String get faqTitle => 'Câu Hỏi Thường Gặp';
 
   @override
@@ -496,7 +589,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Kết quả phản ánh danh sách trong tệp xuất và có thể khác với Instagram hiện tại. Thời điểm xuất, khoảng thời gian đã chọn và tài khoản bị xóa hoặc vô hiệu hóa có thể ảnh hưởng đến danh sách và số lượng.\n\nChọn Toàn bộ thời gian khi xuất và kiểm tra xem đã có đủ các tệp người theo dõi và đang theo dõi chưa. Ngay cả bản xuất mới cũng không đảm bảo khớp với trạng thái hiện tại của tài khoản.';
+      'Kết quả phản ánh danh sách trong tệp xuất và có thể khác với Instagram hiện tại. Thời điểm xuất, khoảng thời gian đã chọn và tài khoản bị vô hiệu hóa, đã xóa hoặc đã đổi tên người dùng có thể ảnh hưởng đến danh sách và số lượng.\n\nChọn Toàn bộ thời gian khi xuất và kiểm tra xem đã có đủ các tệp người theo dõi và đang theo dõi chưa. Ngay cả bản xuất mới cũng không đảm bảo khớp với trạng thái hiện tại của tài khoản.';
 
   @override
   String get faqFileSelectErrorQuestion => 'Tôi không thể chọn tệp ZIP';

@@ -273,7 +273,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compareDisappearedNote =>
-      'Algunas cuentas que desaparecieron de la lista pueden haberse desactivado o eliminado en lugar de dejar de seguirte. Toca el perfil para comprobarlo.';
+      'Algunas cuentas que desaparecieron de la lista pueden haberse desactivado, eliminado o cambiado de nombre de usuario en lugar de dejar de seguirte. Toca el perfil para comprobarlo y oculta esas cuentas.';
 
   @override
   String get compareNoChange => 'Sin cambios';
@@ -287,6 +287,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compareLost => 'Dejaron de seguirte';
+
+  @override
+  String get compareVanishedTitle =>
+      'Cuentas desaparecidas (probablemente desactivadas o eliminadas)';
+
+  @override
+  String get compareVanishedNote =>
+      'Estas cuentas mutuas desaparecieron de tus seguidores y de tus seguidos. Es más probable que se hayan desactivado o eliminado que dejado de seguirte, así que no se cuentan como unfollows.';
+
+  @override
+  String compareUncertainNote(String count) {
+    return '$count de estas son cuentas que no seguías, así que no podemos distinguir un unfollow de una cuenta desactivada o eliminada. Toca un perfil para comprobarlo.';
+  }
 
   @override
   String get appSettingsTitle => 'Ajustes de la app';
@@ -454,6 +467,86 @@ class AppLocalizationsEs extends AppLocalizations {
       'Te avisa 2 semanas después de analizar para que vuelvas a comprobar con un archivo nuevo';
 
   @override
+  String get hiddenTitle => 'Cuentas ocultas';
+
+  @override
+  String get hiddenIntro =>
+      'Las cuentas ocultas no aparecen en tus listas de no seguidores, fans y mutuos. Toca un usuario para abrir su perfil de Instagram.';
+
+  @override
+  String get hiddenEmpty => 'No hay cuentas ocultas';
+
+  @override
+  String get hiddenEmptyBody =>
+      'Aquí aparecerán las cuentas que ocultes de la lista de unfollowers, fans o mutuos, o de una comparación del historial.';
+
+  @override
+  String get hiddenHide => 'Ocultar';
+
+  @override
+  String get hiddenReasonTitle => '¿Por qué ocultarla?';
+
+  @override
+  String get hiddenReasonInactive => 'Posiblemente desactivada';
+
+  @override
+  String get hiddenReasonRenamed => 'Cambió de usuario';
+
+  @override
+  String get hiddenReasonOther => 'Oculta en listas';
+
+  @override
+  String get hiddenReasonUnknown => 'Oculta antes';
+
+  @override
+  String hiddenToast(String username) {
+    return 'Ocultaste a @$username. Tampoco aparecerá en próximos análisis.';
+  }
+
+  @override
+  String get hiddenUndo => 'Deshacer';
+
+  @override
+  String get hiddenUnhide => 'Volver a mostrar';
+
+  @override
+  String hiddenUnhidden(String username) {
+    return '@$username vuelve a mostrarse.';
+  }
+
+  @override
+  String hiddenOn(String date) {
+    return 'Ocultada el $date';
+  }
+
+  @override
+  String hiddenEntry(String count) {
+    return 'Cuentas ocultas ($count)';
+  }
+
+  @override
+  String hiddenExcluded(String count) {
+    return '$count ocultas excluidas';
+  }
+
+  @override
+  String get hiddenBadge => 'Oculta';
+
+  @override
+  String get hiddenListTitle => 'Ocultas solo en listas';
+
+  @override
+  String get hiddenListNote =>
+      'Si dejan de seguirte, vuelven a aparecer en la comparación de registros.';
+
+  @override
+  String get hiddenGoneTitle => 'También fuera de las comparaciones';
+
+  @override
+  String get hiddenGoneNote =>
+      'Parecen desactivadas, eliminadas o renombradas, así que no cuentan como dejar de seguir en la comparación de registros.';
+
+  @override
   String get faqTitle => 'Preguntas Frecuentes';
 
   @override
@@ -500,7 +593,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      'Los resultados reflejan las listas de tu exportación y pueden diferir de Instagram actualmente. El momento de la exportación, el período elegido y las cuentas eliminadas o desactivadas pueden afectar a las listas y los recuentos.\n\nElige «Desde el principio» al exportar y comprueba que se incluyan todos los archivos de seguidores y seguidos. Una nueva exportación tampoco garantiza que coincida con el estado actual de las cuentas.';
+      'Los resultados reflejan las listas de tu exportación y pueden diferir de Instagram actualmente. El momento de la exportación, el período elegido y las cuentas desactivadas, eliminadas o que cambiaron de nombre de usuario pueden afectar a las listas y los recuentos.\n\nElige «Desde el principio» al exportar y comprueba que se incluyan todos los archivos de seguidores y seguidos. Una nueva exportación tampoco garantiza que coincida con el estado actual de las cuentas.';
 
   @override
   String get faqFileSelectErrorQuestion =>

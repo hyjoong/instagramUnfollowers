@@ -110,4 +110,25 @@ void main() {
     expect(looksLikeSameAccount(a, b), isTrue);
     expect(looksLikeSameAccount(a, other), isFalse);
   });
+
+  test('mutuals gone from both lists are vanished, not lost', () {
+    final before = HistorySnapshot.fromJson(entry(
+      id: '1',
+      exportDate: '2026-10-01',
+      unfollowers: ['celeb'],
+      fans: {'fan': '2026-01-03T00:00:00Z'},
+      mutuals: {'gone': '2026-01-01T00:00:00Z', 'left': '2026-01-02T00:00:00Z', 'stay': '2026-01-04T00:00:00Z'},
+    ));
+    // left는 나를 언팔했지만 내 팔로잉에는 남아 있고, gone은 양쪽에서 사라졌습니다.
+    final after = HistorySnapshot.fromJson(entry(
+      id: '2',
+      exportDate: '2026-11-01',
+      unfollowers: ['celeb', 'left'],
+      mutuals: {'stay': '2026-01-04T00:00:00Z'},
+    ));
+    final diff = compareSnapshots(before, after);
+    expect(diff.vanished, ['gone']);
+    expect(diff.lostFollowers, ['fan', 'left']);
+    expect(diff.uncertainLost, ['fan']);
+  });
 }
