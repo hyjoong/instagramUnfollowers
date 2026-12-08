@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:file_picker/file_picker.dart';
@@ -16,6 +17,7 @@ import 'recap/recap_haptic.dart';
 import 'recap/recap_share.dart';
 import 'hidden/hidden_accounts.dart';
 import 'webview_recovery.dart';
+import 'pull_to_refresh.dart';
 
 class WebViewService {
   /// Web origin; development builds point it elsewhere with
@@ -100,6 +102,10 @@ class WebViewService {
               appVersion,
               hiddenAccounts: hidden == null ? null : hiddenAccountsToJson(hidden),
             ));
+            // 맨 위에서 아래로 당기면 새로고침합니다.
+            await controller
+                ?.runJavaScript(pullToRefreshScript)
+                .catchError((Object e) => debugPrint('PullToRefresh: $e'));
             await controller?.runJavaScript('''
               if (!window.isFlutterWebView) {
                 window.isFlutterWebView = true;
@@ -132,7 +138,8 @@ class WebViewService {
             return NavigationDecision.prevent;
           },
           onWebResourceError: (WebResourceError error) {
-            debugPrint('WebView error: ${error.errorCode} ${error.errorType} ${error.description}');
+            debugPrint(
+                'WebView error: ${error.errorCode} ${error.errorType} ${error.description}');
             switch (classifyWebError(
               type: error.errorType,
               code: error.errorCode,
@@ -199,6 +206,14 @@ class WebViewService {
                       debugPrint('RecapShare: result not delivered: $e'));
             }
           }());
+        },
+      )
+      ..addJavaScriptChannel(
+        pullToRefreshChannelName,
+        onMessageReceived: (JavaScriptMessage message) {
+          debugPrint('PullToRefresh: reload');
+          unawaited(HapticFeedback.mediumImpact());
+          unawaited(reloadPage());
         },
       )
       ..addJavaScriptChannel(
@@ -270,12 +285,16 @@ class WebViewService {
   /// - App Store / Play Store pages open in the store app.
   /// - Other web pages open in an in-app browser that has a close button.
   /// - Other schemes (mailto:, tel:, itms-apps:, market:, intent:) go to the app that handles them.
-  static LaunchMode? externalLaunchMode(String url, {String origin = webOrigin}) {
+  static LaunchMode? externalLaunchMode(String url,
+      {String origin = webOrigin}) {
     final uri = Uri.tryParse(url);
     if (uri == null) return null;
     final scheme = uri.scheme.toLowerCase();
-    if (scheme == 'about' || scheme == 'data' || scheme == 'blob' ||
-        scheme == 'javascript' || scheme.isEmpty) {
+    if (scheme == 'about' ||
+        scheme == 'data' ||
+        scheme == 'blob' ||
+        scheme == 'javascript' ||
+        scheme.isEmpty) {
       return null;
     }
     if (scheme != 'http' && scheme != 'https') {
