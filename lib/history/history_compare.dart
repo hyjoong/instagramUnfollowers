@@ -26,10 +26,10 @@ class HistorySnapshot {
   final Set<String> followers;
   final Set<String> following;
 
-  /// 팬이 나를 팔로우한 시각(분 단위). 아이디가 바뀌어도 그대로라 짝을 찾는 데 씁니다.
+  /// 팬이 나를 팔로우한 시각(초 단위). 아이디가 바뀌어도 그대로라 짝을 찾는 데 씁니다.
   final Map<String, int> fanTimes;
 
-  /// 맞팔 계정을 내가 팔로우한 시각(분 단위)
+  /// 맞팔 계정을 내가 팔로우한 시각(초 단위)
   final Map<String, int> mutualTimes;
 
   static HistorySnapshot fromJson(Map<String, dynamic> json) {
@@ -149,32 +149,41 @@ bool looksLikeSameAccount(HistorySnapshot a, HistorySnapshot b) {
   return shared / smaller.length >= 0.3;
 }
 
-// 같은 분에 사라진 아이디 하나와 생긴 아이디 하나만 있을 때 같은 계정으로 봅니다.
+// 같은 시각에 사라진 아이디 하나와 생긴 아이디 하나만 있을 때 같은 계정으로 봅니다.
+// 두 기록이 모두 JSON처럼 초까지 있으면 초로, 하나라도 HTML(분 단위)이면 분으로 맞춥니다.
 List<RenamedAccount> _matchRenames(
   List<String> lost,
   List<String> gained,
   Map<String, int> olderTimes,
   Map<String, int> newerTimes,
 ) {
-  final lostByMinute = _uniqueByMinute(lost, olderTimes);
-  final gainedByMinute = _uniqueByMinute(gained, newerTimes);
+  final unit = _hasSeconds(olderTimes) && _hasSeconds(newerTimes) ? 1 : 60;
+  final lostByTime = _uniqueByTime(lost, olderTimes, unit);
+  final gainedByTime = _uniqueByTime(gained, newerTimes, unit);
   final result = <RenamedAccount>[];
-  lostByMinute.forEach((minute, from) {
-    final to = gainedByMinute[minute];
+  lostByTime.forEach((key, from) {
+    final to = gainedByTime[key];
     if (to != null) result.add(RenamedAccount(from, to));
   });
   return result;
 }
 
-Map<int, String> _uniqueByMinute(List<String> names, Map<String, int> times) {
-  final byMinute = <int, String?>{};
+// HTML 내보내기는 초가 늘 0입니다. 초가 0이 아닌 시각이 하나라도 있으면 초까지 있는 기록으로 봅니다.
+bool _hasSeconds(Map<String, int> times) =>
+    times.values.any((seconds) => seconds % 60 != 0);
+
+// 같은 시각에 둘 이상이면 누가 누군지 알 수 없어 짝짓지 않습니다.
+Map<int, String> _uniqueByTime(
+    List<String> names, Map<String, int> times, int unit) {
+  final byTime = <int, String?>{};
   for (final name in names) {
-    final minute = times[name];
-    if (minute == null) continue;
-    byMinute[minute] = byMinute.containsKey(minute) ? null : name;
+    final seconds = times[name];
+    if (seconds == null) continue;
+    final key = seconds ~/ unit;
+    byTime[key] = byTime.containsKey(key) ? null : name;
   }
   return {
-    for (final entry in byMinute.entries)
+    for (final entry in byTime.entries)
       if (entry.value != null) entry.key: entry.value!,
   };
 }
@@ -198,7 +207,7 @@ Map<String, int> _times(List<Map<String, dynamic>> items, String key) {
     final date = DateTime.tryParse('${item[key] ?? ''}');
     final name = '${item['username'] ?? ''}';
     if (date == null || name.isEmpty) continue;
-    times[name] = date.millisecondsSinceEpoch ~/ 60000;
+    times[name] = date.millisecondsSinceEpoch ~/ 1000;
   }
   return times;
 }
