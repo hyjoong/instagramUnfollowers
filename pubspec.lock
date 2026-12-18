@@ -309,6 +309,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.3"
+  gma_mediation_applovin:
+    dependency: "direct main"
+    description:
+      name: gma_mediation_applovin
+      sha256: da261506c474650b51d941c237e2d2825ebea71a4dc3356fbe16fa8c43cc4226
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.1"
   google_mobile_ads:
     dependency: "direct main"
     description:
