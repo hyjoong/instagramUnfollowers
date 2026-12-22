@@ -9,7 +9,7 @@ void main() {
     test('passes platform and version to the web', () {
       expect(
         WebViewService.appContextScript('android', '1.3.1+46', recapStory: false),
-        'window.trackFollowsContext = {"platform":"android","appVersion":"1.3.1+46","recapSave":true,"hiddenAccountsSync":true};$_event',
+        'window.trackFollowsContext = {"platform":"android","appVersion":"1.3.1+46","recapSave":true,"folderPick":true,"hiddenAccountsSync":true};$_event',
       );
       expect(
         WebViewService.appContextScript('ios', '1.3.1+46', recapStory: false),
@@ -39,11 +39,11 @@ void main() {
     test('drops a missing or malformed version but keeps the platform', () {
       expect(
         WebViewService.appContextScript('android', '', recapStory: false),
-        'window.trackFollowsContext = {"platform":"android","recapSave":true,"hiddenAccountsSync":true};$_event',
+        'window.trackFollowsContext = {"platform":"android","recapSave":true,"folderPick":true,"hiddenAccountsSync":true};$_event',
       );
       expect(
         WebViewService.appContextScript('android', "1.0'; alert(1)//", recapStory: false),
-        'window.trackFollowsContext = {"platform":"android","recapSave":true,"hiddenAccountsSync":true};$_event',
+        'window.trackFollowsContext = {"platform":"android","recapSave":true,"folderPick":true,"hiddenAccountsSync":true};$_event',
       );
     });
 

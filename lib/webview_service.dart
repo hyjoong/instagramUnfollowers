@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'dart:io';
 import 'ads/admob_config.dart';
+import 'export_folder.dart';
 import 'l10n/app_locale.dart';
 import 'recap/recap_haptic.dart';
 import 'recap/recap_share.dart';
@@ -244,6 +245,16 @@ class WebViewService {
           controller!.platform as AndroidWebViewController;
       androidController
           .setOnShowFileSelector((FileSelectorParams params) async {
+        if (ExportFolder.isFolderRequest(params.acceptTypes)) {
+          try {
+            final zip = await ExportFolder.pick();
+            return [if (zip != null) Uri.file(zip.path).toString()];
+          } on PlatformException catch (e) {
+            debugPrint('ExportFolder: $e');
+            // 폴더 선택 창이 없는 기기에서만 아래의 파일 선택 창으로 넘어갑니다.
+            if (e.code != 'no_picker') return [];
+          }
+        }
         // 웹의 accept(.zip,.json,.html)를 따라 선택 창을 거릅니다.
         // 필터가 없으면 사진·PDF까지 보여서 잘못된 파일 업로드가 잦았습니다(iOS는 accept를 따름).
         final extensions = allowedExtensionsFromAccept(params.acceptTypes);
@@ -346,6 +357,8 @@ class WebViewService {
       // RecapShare가 type "story"(인스타 스토리 바로 열기)를 받는다는 표시. 빌드에 인스타그램용
       // 앱 ID가 있을 때만 넣습니다. 인스타그램이 없는 기기에서는 앱이 공유 시트로 대신 엽니다.
       if (recapStory) 'recapStory': true,
+      // 압축을 푼 폴더를 통째로 고를 수 있다는 표시. 웹은 이게 있을 때만 앱에서 폴더 고르기 버튼을 보여 줍니다.
+      if (safePlatform == 'android') 'folderPick': true,
       // 숨긴 계정을 앱이 저장한다는 표시. 앱에 저장된 목록이 아직 없으면 웹이 웹뷰 저장소의 목록을 한 번 보냅니다.
       'hiddenAccountsSync': true,
       if (hiddenAccounts != null) 'hiddenAccounts': hiddenAccounts,
