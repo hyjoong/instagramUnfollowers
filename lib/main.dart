@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:file_picker/file_picker.dart';
@@ -342,6 +343,23 @@ class _TrackFollowsPageState extends State<TrackFollowsPage>
     _lastHistoryIndex = index;
   }
 
+  /// Android 뒤로가기. IndexedStack은 보이지 않는 탭도 살려 두어서, 어느 탭에서
+  /// 눌러도 이 함수로 옵니다.
+  Future<void> _handleBack() async {
+    // 다른 탭에서는 보이지 않는 웹 화면을 건드리지 않고 분석 탭으로 돌아갑니다.
+    if (_currentIndex != 0) {
+      _onTabTapped(0);
+      return;
+    }
+    if (await _webViewService!.canGoBack()) {
+      await _webViewService!.goBack();
+      return;
+    }
+    if (!mounted || !await _showExitDialog()) return;
+    // 첫 화면을 Navigator로 닫으면 앱은 남고 빈 화면만 보입니다.
+    await SystemNavigator.pop();
+  }
+
   void _refreshHistoryIfNeeded() {
     // 히스토리 화면이 현재 표시되어 있다면 갱신
     if (_currentIndex == 1) {
@@ -409,19 +427,8 @@ class _TrackFollowsPageState extends State<TrackFollowsPage>
           // 메인 웹뷰 화면
           PopScope(
             canPop: false,
-            onPopInvokedWithResult: (didPop, result) async {
-              if (didPop) return;
-              // 웹뷰에서 뒤로갈 수 있는지 확인
-              final canGoBack = await _webViewService!.canGoBack();
-              if (canGoBack) {
-                // 웹뷰에서 뒤로가기
-                await _webViewService!.goBack();
-              } else {
-                final shouldExit = await _showExitDialog();
-                if (shouldExit && context.mounted) {
-                  Navigator.of(context).pop();
-                }
-              }
+            onPopInvokedWithResult: (didPop, result) {
+              if (!didPop) unawaited(_handleBack());
             },
             child: Scaffold(
               appBar: AppBar(

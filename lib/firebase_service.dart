@@ -26,25 +26,8 @@ class FirebaseService {
         await initializeFirebase();
       }
 
-      // FCM 권한 요청
-      FirebaseMessaging messaging = FirebaseMessaging.instance;
-      NotificationSettings settings = await messaging.requestPermission(
-        alert: true,
-        announcement: false,
-        badge: true,
-        carPlay: false,
-        criticalAlert: false,
-        provisional: false,
-        sound: true,
-      );
-
-      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        // FCM 토큰 가져오기
-        String? token = await messaging.getToken();
-        if (token != null) {
-          // 토큰을 서버에 전송하거나 로컬에 저장
-        }
-      }
+      // 알림 권한은 여기서 묻지 않습니다. 사용자가 재분석 알림을 켤 때만
+      // RecheckReminderController가 묻습니다.
 
       // 포그라운드 메시지 핸들러
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {

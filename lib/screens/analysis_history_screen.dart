@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
 import 'dart:async';
 import 'analysis_visualization_screen.dart';
 import 'history_compare_screen.dart';
 import '../history/history_compare.dart';
+import '../history/history_record.dart';
 import 'package:share_plus/share_plus.dart';
 import '../ads/ad_consent_controller.dart';
 import '../ads/admob_native_card.dart';
@@ -83,13 +83,18 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
       final signature = '${historyJson.length}:${historyJson.isEmpty ? '' : historyJson.first.hashCode}';
       if (signature == _loadedSignature && !_isLoading) return;
 
-      final decoded = historyJson
-          .map((json) => Map<String, dynamic>.from(jsonDecode(json)))
-          .toList();
-      final pairs = [
-        for (final json in decoded)
-          (AnalysisResult.fromJson(json), HistorySnapshot.fromJson(json))
-      ];
+      final pairs = <(AnalysisResult, HistorySnapshot)>[];
+      for (final raw in historyJson) {
+        final json = decodeHistoryRecord(raw);
+        if (json == null) continue;
+        try {
+          pairs.add(
+              (AnalysisResult.fromJson(json), HistorySnapshot.fromJson(json)));
+        } catch (e) {
+          // 값의 형식이 다른 기록 하나 때문에 나머지까지 숨기지 않습니다.
+          debugPrint('Skipped an unreadable history record: $e');
+        }
+      }
       pairs.sort((a, b) => a.$2.isEarlierThan(b.$2) ? 1 : -1);
 
       final snapshots = [for (final p in pairs) p.$2];
@@ -182,7 +187,7 @@ class _AnalysisHistoryScreenState extends State<AnalysisHistoryScreen>
       final prefs = await SharedPreferences.getInstance();
       final targetId = _history[index].id;
       final historyJson = (prefs.getStringList('analysis_history') ?? [])
-          .where((json) => '${jsonDecode(json)['id']}' != targetId)
+          .where((raw) => '${decodeHistoryRecord(raw)?['id']}' != targetId)
           .toList();
 
       await prefs.setStringList('analysis_history', historyJson);
