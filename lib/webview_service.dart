@@ -392,11 +392,12 @@ class WebViewService {
       const AndroidInitializationSettings initializationSettingsAndroid =
           AndroidInitializationSettings('@mipmap/ic_launcher');
 
+      // true로 두면 초기화하는 순간 권한 창이 뜹니다. 권한은 재분석 알림을 켤 때 묻습니다.
       const DarwinInitializationSettings initializationSettingsIOS =
           DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
 
       const InitializationSettings initializationSettings =
@@ -450,12 +451,6 @@ class WebViewService {
       final prefs = await SharedPreferences.getInstance();
       const historyKey = 'analysis_history';
 
-      // 기존 히스토리 가져오기
-      final existingHistoryJson = prefs.getStringList(historyKey) ?? [];
-      final existingHistory = existingHistoryJson
-          .map((json) => Map<String, dynamic>.from(jsonDecode(json)))
-          .toList();
-
       // 새로운 분석 결과 생성
       final newAnalysis = {
         'id': DateTime.now().millisecondsSinceEpoch.toString(),
@@ -472,17 +467,12 @@ class WebViewService {
         if (data['exportDate'] is String) 'exportDate': data['exportDate'],
       };
 
-      // 새 분석을 맨 앞에 추가
-      existingHistory.insert(0, newAnalysis);
-
-      // 최대 50개까지만 유지
-      if (existingHistory.length > 50) {
-        existingHistory.removeRange(50, existingHistory.length);
-      }
-
-      // JSON으로 변환하여 저장
-      final historyJson =
-          existingHistory.map((item) => jsonEncode(item)).toList();
+      // 새 분석을 맨 앞에 두고 최대 50개까지만 유지합니다. 기존 기록은 풀지 않고
+      // 그대로 옮겨서, 읽을 수 없는 기록이 있어도 새 분석이 저장됩니다.
+      final historyJson = [
+        jsonEncode(newAnalysis),
+        ...?prefs.getStringList(historyKey),
+      ].take(50).toList();
 
       await prefs.setStringList(historyKey, historyJson);
 

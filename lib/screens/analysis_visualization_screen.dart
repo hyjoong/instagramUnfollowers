@@ -3,7 +3,7 @@ import '../l10n/app_locale.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
+import '../history/history_record.dart';
 
 class AnalysisVisualizationScreen extends StatefulWidget {
   final String analysisId;
@@ -36,9 +36,9 @@ class _AnalysisVisualizationScreenState
       final prefs = await SharedPreferences.getInstance();
       final historyJson = prefs.getStringList('analysis_history') ?? [];
 
-      for (final json in historyJson) {
-        final data = jsonDecode(json);
-        if (data['id'] == widget.analysisId) {
+      for (final raw in historyJson) {
+        final data = decodeHistoryRecord(raw);
+        if (data?['id'] == widget.analysisId) {
           setState(() {
             _analysisData = data;
             _isLoading = false;
