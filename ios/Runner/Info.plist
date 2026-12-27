@@ -232,6 +232,7 @@
 		<string>th</string>
 		<string>id</string>
 		<string>ms</string>
+		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Trackfollows</string>
