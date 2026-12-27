@@ -33,7 +33,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonTotalFollowers => '粉絲總數';
 
   @override
-  String get commonTotalFollowing => '追蹤中總數';
+  String get commonTotalFollowing => '追蹤總數';
 
   @override
   String get commonNewFollowers => '新粉絲';
@@ -360,7 +360,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsNotificationsSection => '通知';
 
   @override
-  String get settingsRecheckTitle => '再次查看提醒';
+  String get settingsRecheckTitle => '重新分析提醒';
 
   @override
   String get settingsRecheckBody => '分析 2 週後，提醒你用新檔案再查一次';
@@ -424,13 +424,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adConsentStatusFailed => '無法確認隱私設定狀態，請稍後再試。';
 
   @override
-  String get reminderTitle => '該看看誰退追你了';
+  String get reminderTitle => '來看看誰退追你了';
 
   @override
   String get reminderBody => '距離上次分析已經 2 週。用新檔案再分析一次，看看這段期間誰退追了你。';
 
   @override
-  String get reminderChannelName => '再次查看提醒';
+  String get reminderChannelName => '重新分析提醒';
 
   @override
   String get reminderChannelDescription => '分析 2 週後，提醒你用新檔案再查一次';
@@ -537,7 +537,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '不一定。「沒回追我」是指在你提供的檔案中，出現在追蹤名單、但不在粉絲名單裡的帳號，也可能包含從來沒追蹤過你的人。只有一份匯出檔，看不出對方以前有沒有追蹤過你，也看不出是什麼時候退追的。想知道 IG 上誰退追了你，之後在同一個瀏覽器分析新的匯出檔，我們會和上次的結果比對。';
 
   @override
-  String get faqThreadsQuestion => '也能查 Threads 誰沒回追嗎？';
+  String get faqThreadsQuestion => '也能查 Threads（脆）誰沒回追嗎？';
 
   @override
   String get faqThreadsAnswer =>
@@ -554,7 +554,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faqIncorrectListAnswer =>
-      '結果以匯出檔裡的名單為準，可能和目前 Instagram 上看到的不同。匯出時間、選擇的日期範圍，以及帳號停用、刪除或改名，都可能影響名單和人數。\n\n匯出時請選「所有時間」，並確認包含所有粉絲和追蹤中檔案。即使是剛匯出的檔案，也無法保證和帳號目前的狀態完全相同。';
+      '結果以匯出檔裡的名單為準，可能和目前 Instagram 上看到的不同。匯出時間、選擇的日期範圍，以及帳號停用、刪除或改名，都可能影響名單和人數。\n\n匯出時請選「所有時間」，並確認包含所有粉絲和追蹤名單檔案。即使是剛匯出的檔案，也無法保證和帳號目前的狀態完全相同。';
 
   @override
   String get faqFileSelectErrorQuestion => '無法選取 ZIP 檔';
@@ -568,5 +568,5 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faqDataSecurityAnswer =>
-      'Instagram 原始檔案、帳號名稱和粉絲名單都不會傳送到伺服器分析。為了和上次的結果比較，粉絲和追蹤中的用戶名稱只會存在這台裝置（瀏覽器或 App）上，隨時可以在結果畫面點「刪除紀錄」刪除。使用狀況診斷和廣告服務的相關資訊，請參閱隱私權政策。';
+      'Instagram 原始檔案、帳號名稱和粉絲名單都不會傳送到伺服器分析。為了和上次的結果比較，粉絲和追蹤名單的用戶名稱只會儲存在這台裝置（瀏覽器或 App）上，隨時可以在結果畫面點「刪除紀錄」刪除。使用狀況診斷和廣告服務的相關資訊，請參閱隱私權政策。';
 }
