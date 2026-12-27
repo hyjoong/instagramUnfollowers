@@ -25,7 +25,10 @@ class ChannelPlatformAppLocale implements PlatformAppLocale {
   Future<String?> read() => _channel.invokeMethod<String>('get');
 
   @override
-  Future<void> write(String? code) => _channel.invokeMethod<void>('set', code);
+  Future<void> write(String? code) => _channel.invokeMethod<void>(
+        'set',
+        code == null ? null : displayLocale(Locale(code)).toLanguageTag(),
+      );
 }
 
 /// Keeps [AppLocaleStore] and the OS per-app language as one setting, so the

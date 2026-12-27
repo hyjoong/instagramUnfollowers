@@ -20,6 +20,7 @@ import 'app_localizations_ru.dart';
 import 'app_localizations_th.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -121,7 +122,8 @@ abstract class AppLocalizations {
     Locale('ru'),
     Locale('th'),
     Locale('tr'),
-    Locale('vi')
+    Locale('vi'),
+    Locale('zh')
   ];
 
   /// No description provided for @commonCancel.
@@ -1182,7 +1184,8 @@ class _AppLocalizationsDelegate
         'ru',
         'th',
         'tr',
-        'vi'
+        'vi',
+        'zh'
       ].contains(locale.languageCode);
 
   @override
@@ -1222,6 +1225,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsTr();
     case 'vi':
       return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

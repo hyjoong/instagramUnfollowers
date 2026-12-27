@@ -10,6 +10,13 @@ final supportedAppLocales = List<Locale>.unmodifiable(
   supportedLanguageCodes.map(Locale.new),
 );
 
+/// The app's only Chinese is Traditional, saved and used in web addresses as
+/// plain `zh`. Flutter and the OS read a bare `zh` as Simplified, so anything
+/// handed to them needs the script spelled out.
+Locale displayLocale(Locale locale) => locale.languageCode == 'zh'
+    ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
+    : locale;
+
 /// Used when none of the device languages is supported.
 const fallbackLocale = Locale('en');
 

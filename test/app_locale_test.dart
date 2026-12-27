@@ -19,10 +19,22 @@ void main() {
       expect(resolve(const [Locale('es', 'MX')]), const Locale('es'));
     });
 
+    test('Chinese devices get Traditional Chinese', () {
+      for (final device in const [
+        Locale.fromSubtags(
+            languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW'),
+        Locale('zh', 'HK'),
+        Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+      ]) {
+        expect(resolve([device]), const Locale('zh'));
+      }
+      expect(displayLocale(const Locale('zh')).toLanguageTag(), 'zh-Hant');
+      expect(displayLocale(const Locale('ja')), const Locale('ja'));
+    });
+
     test('falls back to English for unsupported or empty lists', () {
       expect(
-        resolve(
-            const [Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans')]),
+        resolve(const [Locale('it', 'IT')]),
         const Locale('en'),
       );
       expect(resolve(const []), const Locale('en'));
@@ -30,7 +42,7 @@ void main() {
 
     test('takes the first supported language in device order', () {
       expect(
-        resolve(const [Locale('zh'), Locale('it'), Locale('de'), Locale('ko')]),
+        resolve(const [Locale('nl'), Locale('it'), Locale('de'), Locale('ko')]),
         const Locale('de'),
       );
     });

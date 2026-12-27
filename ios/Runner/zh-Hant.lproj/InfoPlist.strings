@@ -1,0 +1,5 @@
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "你的選擇只會影響看到的廣告。TrackFollows 絕不會分享你的 Instagram 資料，檔案只在你的裝置上分析。";
+
+/* Save the year-in-review card to Photos */
+"NSPhotoLibraryAddUsageDescription" = "用來將年度回顧卡片儲存到「照片」。";

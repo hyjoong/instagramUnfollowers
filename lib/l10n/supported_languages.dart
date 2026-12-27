@@ -3,7 +3,7 @@
 /// screens always agree. Pure Dart so tool/sync_l10n.dart can import it.
 const supportedLanguageCodes = <String>[
   'ko', 'en', 'ja', 'es', 'fr', 'de', 'pt', 'hi', //
-  'ru', 'ar', 'tr', 'vi', 'th', 'id', 'ms',
+  'ru', 'ar', 'tr', 'vi', 'th', 'id', 'ms', 'zh',
 ];
 
 /// Each language in its own name, as the web shows it (`localName` in
@@ -24,4 +24,5 @@ const languageNativeNames = <String, String>{
   'th': 'ไทย',
   'id': 'Bahasa Indonesia',
   'ms': 'Bahasa Melayu',
+  'zh': '繁體中文',
 };

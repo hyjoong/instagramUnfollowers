@@ -67,8 +67,8 @@ class MyApp extends StatelessWidget {
       builder: (context, locale, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
         onGenerateTitle: (context) => 'TrackFollows',
-        locale: locale,
-        supportedLocales: AppLocalizations.supportedLocales,
+        locale: displayLocale(locale),
+        supportedLocales: supportedAppLocales.map(displayLocale),
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
